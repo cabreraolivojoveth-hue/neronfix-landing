@@ -93,7 +93,7 @@ p,li{text-wrap:pretty}
 .liga:hover::after{transform:translateX(3px)}
 
 /* Secciones: título con una rayita dorada */
-section{padding:76px 0}
+section{padding:62px 0}
 .soft{background:var(--soft)}
 h1,h2,h3{letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(2.25rem,6.6vw,4.25rem);font-weight:700;letter-spacing:-.04em;line-height:1.03}
@@ -131,11 +131,13 @@ h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
 .conexion h3{font-size:1.125rem}
 .conexion p{color:var(--ink2);font-size:.9375rem;line-height:1.45}
 .conexion .conexion__nota{margin-top:8px;color:var(--wine);font-size:.8125rem;font-weight:600}
-#funciones .tarjetas{margin-top:0}
+.funciones-tienda{background:#fff;border:1px solid var(--line);border-radius:16px}
+.funciones-tienda summary{min-height:48px;padding:12px 16px;color:var(--wine);font-weight:650;cursor:pointer}
+#funciones .tarjetas{margin:4px 12px 12px}
 @media (max-width:700px){.conexiones{grid-template-columns:1fr;gap:8px}}
 .tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.tarjeta{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh1);transition:transform .25s var(--out),box-shadow .25s var(--out),border-color .25s var(--out)}
-.tarjeta .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--wine-07);color:var(--wine);margin-bottom:14px;transition:background-color .25s var(--out),color .25s var(--out)}
+.tarjeta{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh1);transition:transform .25s var(--out),box-shadow .25s var(--out),border-color .25s var(--out)}
+.tarjeta .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--wine-07);color:var(--wine);margin-bottom:8px;transition:background-color .25s var(--out),color .25s var(--out)}
 .tarjeta p{color:var(--ink2);font-size:.96875rem;line-height:1.5}
 @media (hover:hover){.tarjeta:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:rgba(199,154,62,.55)}.tarjeta:hover .ic{background:var(--wine);color:#fff}}
 .tras{margin-top:28px;text-align:center}
@@ -323,12 +325,12 @@ a.resena__autor:hover{color:var(--wine)}
   .tarjetas,.grid{grid-template-columns:1fr 1fr}
   .grid{gap:28px 32px}
 }
-@media (max-width:900px) and (min-width:601px){section{padding:72px 0}.hero{padding-top:64px}}
+@media (max-width:900px) and (min-width:601px){section{padding:60px 0}.hero{padding-top:64px}}
 @media (max-width:360px){.wrap{padding:0 16px}.planes{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px}.btn{padding:12px 14px;font-size:.96875rem}.plan{padding:24px 18px}.plan--rec{padding:23px 17px}.precio b{font-size:2.375rem}.tarjeta{padding:16px}}
 @media (max-width:600px){.pasos{grid-template-columns:1fr;max-width:560px}}
 /* Teléfono: lo de arriba compacto */
 @media (max-width:600px){
-  section{padding:60px 0}
+  section{padding:52px 0}
   .hero{padding:36px 0 0}
   .hero .lead{margin-top:14px}
   .cta{margin-top:22px;gap:10px}
@@ -610,22 +612,25 @@ a.resena__autor:hover{color:var(--wine)}
         <p class="conexion__nota">Incluido desde Normal</p>
       </article>
       <article class="conexion">
-        <h3 id="catalogo-whatsapp">Catálogo de WhatsApp</h3>
+        <h3 id="catalogo">Catálogo de WhatsApp</h3>
         <p>Sincroniza fotos, precios y existencias de StorePhone con Meta. Elige qué inventario mostrar.</p>
         <p class="conexion__nota">Servicio adicional por sucursal</p>
       </article>
     </div>
-    <div class="tarjetas">
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/></svg></span><h3>Control por IMEI</h3><p>Rastrea cada equipo desde la compra hasta la venta. Encuéntralo con la cámara o con los últimos 4 dígitos del IMEI.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><h3>Inventario</h3><p>Lleva compras, proveedores, equipos y accesorios. Guarda costo, batería y condición. Exporta tu inventario a Excel.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><h3>Créditos y cobranza</h3><p>Da crédito propio con enganche, pagos semanales, abonos y recordatorios por WhatsApp. Consulta el historial de tus clientes.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg></span><h3>Apartados y equipo a cuenta</h3><p>Aparta con anticipo y recibe el celular del cliente como parte de pago. Desde el plan Premium.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.3 2.3 4.4-4.6"/></svg></span><h3>Garantías y reparaciones</h3><p>Registra garantías, cambios y devoluciones. Sigue cada reparación desde recepción hasta cobro y entrega.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg></span><h3>Corte de caja</h3><p>Cobra en pesos, dólares o con pagos mixtos. Registra gastos, ingresos y cortes por persona.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg></span><h3>Tickets y etiquetas</h3><p>Imprime tickets y etiquetas. Comparte el comprobante por WhatsApp o en PDF.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.5 14.6c1.8.7 3 2.4 3.5 4.9"/></svg></span><h3>Tu equipo, con permisos</h3><p>Roles de cajero, técnico y gerente en todos los planes. Los permisos a medida y comisionistas están desde el plan Premium.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 9.5L5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v7.5h14V12M10 19.5v-4.5h4v4.5"/></svg></span><h3>Sucursales y Auditoría</h3><p>Con el plan Pro ves el inventario de todas las sucursales y haces traspasos. Con Auditoría del plan Premium ves quién hizo cada movimiento.</p></div>
-    </div>
+    <details class="funciones-tienda">
+      <summary>Ver todas las funciones de tienda</summary>
+      <div class="tarjetas">
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/></svg></span><h3>Control por IMEI</h3><p>Rastrea cada equipo desde la compra hasta la venta. Encuéntralo con la cámara o con los últimos 4 dígitos del IMEI.</p></div>
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><h3>Inventario</h3><p>Lleva compras, proveedores, equipos y accesorios. Guarda costo, batería y condición. Exporta tu inventario a Excel.</p></div>
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><h3>Créditos y cobranza</h3><p>Da crédito propio con enganche, pagos semanales, abonos y recordatorios por WhatsApp. Consulta el historial de tus clientes.</p></div>
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg></span><h3>Apartados y equipo a cuenta</h3><p>Aparta con anticipo y recibe el celular del cliente como parte de pago. Desde el plan Premium.</p></div>
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.3 2.3 4.4-4.6"/></svg></span><h3>Garantías y reparaciones</h3><p>Registra garantías, cambios y devoluciones. Sigue cada reparación desde recepción hasta cobro y entrega.</p></div>
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg></span><h3>Corte de caja</h3><p>Cobra en pesos, dólares o con pagos mixtos. Registra gastos, ingresos y cortes por persona.</p></div>
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg></span><h3>Tickets y etiquetas</h3><p>Imprime tickets y etiquetas. Comparte el comprobante por WhatsApp o en PDF.</p></div>
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.5 14.6c1.8.7 3 2.4 3.5 4.9"/></svg></span><h3>Tu equipo, con permisos</h3><p>Roles de cajero, técnico y gerente en todos los planes. Los permisos a medida y comisionistas están desde el plan Premium.</p></div>
+        <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 9.5L5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v7.5h14V12M10 19.5v-4.5h4v4.5"/></svg></span><h3>Sucursales y Auditoría</h3><p>Con el plan Pro ves el inventario de todas las sucursales y haces traspasos. Con Auditoría del plan Premium ves quién hizo cada movimiento.</p></div>
+      </div>
+    </details>
     <p class="tras rv"><a class="liga" href="#planes">Ver planes y precios</a></p>
   </div>
 </section>
@@ -766,7 +771,7 @@ a.resena__autor:hover{color:var(--wine)}
             <tr><th scope="row">Neri, ayuda con IA para el dueño</th><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="si">Sí</td></tr>
           </tbody>
         </table>
-        <p class="comparar__nota"><a href="#revision-imei">Revisión por IMEI</a> con saldo de chequeos.<br><a href="#catalogo-whatsapp">Catálogo de WhatsApp</a> como servicio adicional.</p>
+        <p class="comparar__nota"><a href="#revision-imei">Revisión por IMEI</a> con saldo de chequeos.<br><a href="#catalogo">Catálogo de WhatsApp</a> como servicio adicional.</p>
       </div>
     </details>
     <p class="planes-nota rv">¿Empresa más grande? Lo adaptamos a la medida.
