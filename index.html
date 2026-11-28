@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StorePhone por Neron Fix | Sistema para tiendas de celulares</title>
-<meta name="description" content="Neron Fix: StorePhone, punto de venta para tiendas de celulares: IMEI, inventario, créditos y corte de caja. Desde $650 al mes con IVA. Prueba gratis 30 días.">
+<meta name="description" content="Neron Fix: StorePhone, punto de venta para tiendas de celulares con revisión por IMEI, PayJoy y catálogo de WhatsApp. Desde $650 al mes con IVA.">
 <link rel="canonical" href="https://www.neronfix.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#7a1225">
@@ -19,14 +19,14 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://www.neronfix.com/">
 <meta property="og:title" content="StorePhone por Neron Fix | Sistema para tiendas de celulares">
-<meta property="og:description" content="Neron Fix: punto de venta con IMEI, inventario, créditos y cobranza, garantías, reparaciones y corte de caja. Desde $650 al mes con IVA.">
+<meta property="og:description" content="Neron Fix: StorePhone, punto de venta para tiendas de celulares con revisión por IMEI, PayJoy y catálogo de WhatsApp. Desde $650 al mes con IVA.">
 <meta property="og:image" content="https://www.neronfix.com/og-storephone.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="StorePhone, sistema para tiendas de celulares, por Neron">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="StorePhone por Neron Fix | Sistema para tiendas de celulares">
-<meta name="twitter:description" content="Neron Fix: punto de venta con IMEI, inventario, créditos y cobranza, garantías, reparaciones y corte de caja. Desde $650 al mes con IVA.">
+<meta name="twitter:description" content="Neron Fix: StorePhone, punto de venta para tiendas de celulares con revisión por IMEI, PayJoy y catálogo de WhatsApp. Desde $650 al mes con IVA.">
 <meta name="twitter:image" content="https://www.neronfix.com/og-storephone.jpg">
 <meta name="twitter:image:alt" content="StorePhone, sistema para tiendas de celulares, por Neron">
 <!-- Google Search Console (ACUERDO #10): cuando Joveth pase el código, va aquí, tal cual:
@@ -126,6 +126,13 @@ h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
 @media (hover:none){.cinta{cursor:pointer}}
 
 /* Lo que resuelve: tarjetas con icono */
+.conexiones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
+.conexion{background:#fff;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:16px;padding:18px 20px}
+.conexion h3{font-size:1.125rem}
+.conexion p{color:var(--ink2);font-size:.9375rem;line-height:1.45}
+.conexion .conexion__nota{margin-top:8px;color:var(--wine);font-size:.8125rem;font-weight:600}
+#funciones .tarjetas{margin-top:0}
+@media (max-width:700px){.conexiones{grid-template-columns:1fr;gap:8px}}
 .tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .tarjeta{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh1);transition:transform .25s var(--out),box-shadow .25s var(--out),border-color .25s var(--out)}
 .tarjeta .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--wine-07);color:var(--wine);margin-bottom:14px;transition:background-color .25s var(--out),color .25s var(--out)}
@@ -161,11 +168,28 @@ h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
 .plan li{padding-left:24px;position:relative}
 .plan li::before{content:"";position:absolute;left:3px;top:.42em;width:10px;height:6px;border-left:2px solid var(--wine);border-bottom:2px solid var(--wine);transform:rotate(-45deg)}
 .plan .btn{margin-top:auto}
-.planes-nota{margin-top:32px;color:var(--ink2);text-align:center}
+.comparar{max-width:860px;margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px}
+.comparar summary{min-height:48px;padding:12px 16px;color:var(--wine);font-weight:650;cursor:pointer}
+.comparar__tabla{padding:0 12px 12px}
+.comparar table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9375rem;line-height:1.35}
+.comparar th,.comparar td{padding:9px 6px;text-align:center;overflow-wrap:anywhere}
+.comparar th:first-child{width:46%;padding-left:8px;text-align:left}
+.comparar tbody th,.comparar td{border-top:1px solid var(--line)}
+.comparar tbody th{font-weight:500}
+.comparar .si{color:var(--wine);font-weight:650}
+.comparar .no{color:var(--ink3)}
+.comparar__nota{margin:8px 8px 2px;color:var(--ink2);font-size:.875rem}
+.comparar__nota a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:420px){
+  .comparar__tabla{padding-inline:5px}
+  .comparar table{font-size:.8125rem}
+  .comparar th,.comparar td{padding-inline:2px}
+}
+.planes-nota{margin-top:24px;color:var(--ink2);text-align:center}
 
 /* Preguntas */
 .faq{max-width:760px;margin:32px auto 0;border-top:1px solid var(--line)}
-@media (min-width:1000px){.faq{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);column-gap:48px;align-items:start;border-top:0}.faq details:nth-child(1),.faq details:nth-child(5){border-top:1px solid var(--line)}}
+@media (min-width:1000px){.faq{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(6,auto);column-gap:48px;align-items:start;border-top:0}.faq details:nth-child(1),.faq details:nth-child(7){border-top:1px solid var(--line)}}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;min-height:44px;font-weight:600;position:relative;transition:color .2s var(--out)}
 .faq summary:hover{color:var(--wine)}
@@ -455,8 +479,8 @@ a.resena__autor:hover{color:var(--wine)}
       "operatingSystem": "Web",
       "url": "https://www.neronfix.com/",
       "inLanguage": "es-MX",
-      "description": "Sistema y punto de venta para tiendas de celulares: venta con IMEI, inventario con utilidad por pieza, créditos y cobranza, garantías, reparaciones y corte de caja.",
-      "featureList": ["Inventario por IMEI", "Reparaciones", "Garantías", "Créditos y cobranza", "Caja y corte de caja", "Funciona sin internet para cobrar de contado lo que no lleva IMEI y abrir caja"],
+      "description": "Sistema para tiendas de celulares con venta e inventario por IMEI, crédito propio y registro de ventas con financieras como PayJoy. Ofrece consultas de IMEI por saldo y catálogo de WhatsApp como servicio adicional.",
+      "featureList": ["Inventario y venta por IMEI", "Revisión por IMEI: lista negra y Buscar mi iPhone, con saldo de chequeos", "Crédito propio y control de ventas con PayJoy desde Normal", "Catálogo de WhatsApp como servicio adicional por sucursal", "Reparaciones y garantías", "Caja y corte de caja", "Cobro en efectivo de artículos sin IMEI y apertura de caja sin internet"],
       "audience": { "@type": "BusinessAudience", "audienceType": "Tiendas de celulares, técnicos en reparación y negocios de accesorios en México" },
       "publisher": { "@id": "https://www.neronfix.com/#organizacion" },
       "offers": [
@@ -465,7 +489,7 @@ a.resena__autor:hover{color:var(--wine)}
           "name": "Normal",
           "price": "650",
           "priceCurrency": "MXN",
-          "description": "2 usuarios · 1 sucursal. Pago mensual, IVA incluido.",
+          "description": "2 usuarios y 1 sucursal. Inventario y Excel del inventario, compras, clientes, caja, crédito propio y financieras como PayJoy, reparaciones y garantías. Pago mensual, IVA incluido.",
           "url": "https://www.neronfix.com/#planes",
           "priceSpecification": { "@type": "UnitPriceSpecification", "price": "650", "priceCurrency": "MXN", "unitCode": "MON", "valueAddedTaxIncluded": true }
         },
@@ -474,7 +498,7 @@ a.resena__autor:hover{color:var(--wine)}
           "name": "Premium",
           "price": "850",
           "priceCurrency": "MXN",
-          "description": "5 usuarios · 1 sucursal. Pago mensual, IVA incluido.",
+          "description": "5 usuarios y 1 sucursal. Suma equipo a cuenta, apartados, anticipos, afiliados, comisionistas, permisos a medida, Auditoría y reportes avanzados. Pago mensual, IVA incluido.",
           "url": "https://www.neronfix.com/#planes",
           "priceSpecification": { "@type": "UnitPriceSpecification", "price": "850", "priceCurrency": "MXN", "unitCode": "MON", "valueAddedTaxIncluded": true }
         },
@@ -483,7 +507,7 @@ a.resena__autor:hover{color:var(--wine)}
           "name": "Pro",
           "price": "1350",
           "priceCurrency": "MXN",
-          "description": "Desde $1,350 al mes: usuarios ilimitados · 2 sucursales incluidas; +$280 al mes por cada sucursal extra. IVA incluido.",
+          "description": "Desde $1,350 al mes. Usuarios ilimitados y 2 sucursales incluidas. Suma inventario consolidado, traspasos, alertas de adeudos y Neri. +$280 al mes por cada sucursal extra. IVA incluido.",
           "url": "https://www.neronfix.com/#planes",
           "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": "1350", "price": "1350", "priceCurrency": "MXN", "unitCode": "MON", "valueAddedTaxIncluded": true }
         }
@@ -493,9 +517,13 @@ a.resena__autor:hover{color:var(--wine)}
       "@type": "FAQPage",
       "@id": "https://www.neronfix.com/#preguntas",
       "mainEntity": [
+        {"@type": "Question", "name": "¿Cómo funciona una venta con PayJoy?", "acceptedAnswer": {"@type": "Answer", "text": "Registra la venta y el enganche en StorePhone. Después concilia lo que PayJoy debe depositarte con el importe que recibiste. PayJoy gestiona la aprobación del crédito y las restricciones del equipo."}},
+        {"@type": "Question", "name": "¿Qué muestra una revisión por IMEI?", "acceptedAnswer": {"@type": "Answer", "text": "Consulta si el equipo aparece reportado y el estado de Buscar mi iPhone en equipos Apple. Cada revisión completa usa un chequeo. Si la consulta queda incompleta, se conserva tu saldo."}},
+        {"@type": "Question", "name": "¿El catálogo de WhatsApp viene en el plan?", "acceptedAnswer": {"@type": "Answer", "text": "Se ofrece como servicio adicional por sucursal. Al activarlo, Meta actualiza fotos, precios y existencias desde StorePhone. Tú eliges qué productos se publican."}},
+        {"@type": "Question", "name": "¿Emite CFDI 4.0?", "acceptedAnswer": {"@type": "Answer", "text": "StorePhone emite notas de venta y tickets. Los CFDI 4.0 se tramitan con un sistema fiscal externo."}},
         { "@type": "Question", "name": "¿Cómo empiezo?", "acceptedAnswer": { "@type": "Answer", "text": "El alta es por invitación. Elige tu plan, contesta unas preguntas rápidas y se abre WhatsApp (646 287 5283) con tu mensaje listo para platicar con el equipo. Entras a StorePhone con tu correo." } },
         { "@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": { "@type": "Answer", "text": "Normal $650 al mes, Premium $850 y Pro desde $1,350 (incluye 2 sucursales; cada una extra, +$280 al mes). Precios con IVA incluido y pago mes con mes. El primer mes es gratis (30 días de prueba). Tienes atención directa con los programadores." } },
-        { "@type": "Question", "name": "¿Atienden en todo México?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, en todo México y muy pronto en Latinoamérica. Nos ponemos de acuerdo por llamada, Google Meet o mensaje." } },
+        { "@type": "Question", "name": "¿Atienden en todo México?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, en todo México y muy pronto en Latinoamérica. Te atendemos por WhatsApp." } },
         { "@type": "Question", "name": "¿Necesito instalar algo?", "acceptedAnswer": { "@type": "Answer", "text": "No. Funciona en el navegador de tu computadora, tablet o celular. Solo necesitas internet." } },
         { "@type": "Question", "name": "¿Hay plazo forzoso?", "acceptedAnswer": { "@type": "Answer", "text": "No. Pagas mes con mes, sigues mientras te sirva y puedes cambiar de plan cuando lo necesites." } },
         { "@type": "Question", "name": "¿De quién es la información?", "acceptedAnswer": { "@type": "Answer", "text": "Tuya. Cada negocio ve solo su información, guardada y respaldada en nuestros servidores, y disponible para ti siempre." } },
@@ -534,7 +562,7 @@ a.resena__autor:hover{color:var(--wine)}
 <section class="hero">
   <div class="wrap">
     <div class="e"><h1>El sistema para tiendas de celulares</h1></div>
-    <p class="lead e e2">Vende con IMEI, controla tu inventario, cobra tus créditos y cierra la caja sin hojas sueltas. Funciona en computadora, tablet o celular, sin instalar nada.</p>
+    <p class="lead e e2">Vende y revisa equipos por IMEI, cuadra tu caja y lleva el control de tus ventas con crédito propio o PayJoy.</p>
     <div class="cta e e3">
       <a class="btn btn--vino" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20acceso%20a%20StorePhone" rel="noopener">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
@@ -568,18 +596,35 @@ a.resena__autor:hover{color:var(--wine)}
   <div class="wrap">
     <div class="cabeza rv">
       <h2>Lo que resuelve</h2>
-      <p class="sub">Lo de todos los días, en un solo lugar: sin hojas sueltas ni cuentas a mano.</p>
+      <p class="sub">Del equipo que recibes al corte de caja.</p>
+    </div>
+    <div class="conexiones">
+      <article class="conexion">
+        <h3 id="revision-imei">Revisión por IMEI</h3>
+        <p>Antes de comprar, consulta si el equipo aparece reportado y si Buscar mi iPhone está activado en equipos Apple.</p>
+        <p class="conexion__nota">Usa saldo de chequeos</p>
+      </article>
+      <article class="conexion">
+        <h3 id="payjoy">Ventas con PayJoy</h3>
+        <p>Registra la venta y el enganche. Controla comisiones, depósitos pendientes y diferencias al recibir el pago.</p>
+        <p class="conexion__nota">Incluido desde Normal</p>
+      </article>
+      <article class="conexion">
+        <h3 id="catalogo-whatsapp">Catálogo de WhatsApp</h3>
+        <p>Sincroniza fotos, precios y existencias de StorePhone con Meta. Elige qué inventario mostrar.</p>
+        <p class="conexion__nota">Servicio adicional por sucursal</p>
+      </article>
     </div>
     <div class="tarjetas">
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/></svg></span><h3>Control por IMEI</h3><p>Cada equipo con su IMEI: no se vende dos veces, aunque dos cajas lo intenten al mismo tiempo. Búscalo con los últimos 4 dígitos o con la cámara.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><h3>Inventario</h3><p>Equipos y accesorios con su costo, la ganancia de cada pieza, la batería y la condición de cada equipo. Lo bajas en Excel cuando quieras.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><h3>Créditos y cobranza</h3><p>Enganche, plan de pagos semanal y abonos con su ticket. El recordatorio de pago se manda por WhatsApp en un toque.</p></div>
+      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/></svg></span><h3>Control por IMEI</h3><p>Rastrea cada equipo desde la compra hasta la venta. Encuéntralo con la cámara o con los últimos 4 dígitos del IMEI.</p></div>
+      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><h3>Inventario</h3><p>Lleva compras, proveedores, equipos y accesorios. Guarda costo, batería y condición. Exporta tu inventario a Excel.</p></div>
+      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><h3>Créditos y cobranza</h3><p>Da crédito propio con enganche, pagos semanales, abonos y recordatorios por WhatsApp. Consulta el historial de tus clientes.</p></div>
       <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg></span><h3>Apartados y equipo a cuenta</h3><p>Aparta con anticipo y recibe el celular del cliente como parte de pago. Desde el plan Premium.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.3 2.3 4.4-4.6"/></svg></span><h3>Garantías y reparaciones</h3><p>Garantías, devoluciones e incidencias. Reparaciones con su recepción, el paso del técnico y el cobro y la entrega en caja.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg></span><h3>Corte de caja</h3><p>Conteo de billetes, gastos e ingresos, y el corte de cada persona. Cobra en pesos, en dólares o combinando formas de pago.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg></span><h3>Tickets y etiquetas</h3><p>Imprime tickets y etiquetas desde la computadora o el celular, o manda el ticket por WhatsApp o en PDF.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.5 14.6c1.8.7 3 2.4 3.5 4.9"/></svg></span><h3>Tu equipo, con permisos</h3><p>Cajero, técnico y gerente, cada quien con su rol, en todos los planes. Desde el plan Premium: roles a tu gusto con los permisos que tú decides, y comisionistas con sus comisiones y metas.</p></div>
-      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 9.5L5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v7.5h14V12M10 19.5v-4.5h4v4.5"/></svg></span><h3>Sucursales y Auditoría</h3><p>Con el plan Pro, el inventario de cada sucursal y de todas juntas, y traspasos entre tiendas. Desde el plan Premium, la Auditoría guarda quién hizo qué y cuándo.</p></div>
+      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.3 2.3 4.4-4.6"/></svg></span><h3>Garantías y reparaciones</h3><p>Registra garantías, cambios y devoluciones. Sigue cada reparación desde recepción hasta cobro y entrega.</p></div>
+      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg></span><h3>Corte de caja</h3><p>Cobra en pesos, dólares o con pagos mixtos. Registra gastos, ingresos y cortes por persona.</p></div>
+      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg></span><h3>Tickets y etiquetas</h3><p>Imprime tickets y etiquetas. Comparte el comprobante por WhatsApp o en PDF.</p></div>
+      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.5 14.6c1.8.7 3 2.4 3.5 4.9"/></svg></span><h3>Tu equipo, con permisos</h3><p>Roles de cajero, técnico y gerente en todos los planes. Los permisos a medida y comisionistas están desde el plan Premium.</p></div>
+      <div class="tarjeta rv"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 9.5L5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v7.5h14V12M10 19.5v-4.5h4v4.5"/></svg></span><h3>Sucursales y Auditoría</h3><p>Con el plan Pro ves el inventario de todas las sucursales y haces traspasos. Con Auditoría del plan Premium ves quién hizo cada movimiento.</p></div>
     </div>
     <p class="tras rv"><a class="liga" href="#planes">Ver planes y precios</a></p>
   </div>
@@ -650,11 +695,12 @@ a.resena__autor:hover{color:var(--wine)}
         <p class="limite">2 usuarios · 1 sucursal</p>
         <ul>
           <li>IMEI, inventario y Excel del inventario</li>
-          <li>Crédito propio y financieras</li>
+          <li>Crédito propio y financieras como PayJoy</li>
           <li>Reparaciones, garantías e incidencias</li>
           <li>Cobro en dólares y cobro mixto</li>
           <li>Impresión, etiquetas y ticket por WhatsApp o PDF</li>
           <li>Corte de caja, corte por persona y retiro de utilidades</li>
+          <li>Clientes, compras, proveedores, gastos e ingresos</li>
         </ul>
         <a class="btn btn--line" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20acceso%20a%20StorePhone%2C%20me%20interesa%20el%20plan%20Normal" data-encuesta="Normal" rel="noopener">Probar gratis 30 días</a>
       </article>
@@ -681,7 +727,7 @@ a.resena__autor:hover{color:var(--wine)}
         <p class="extra">+$280 al mes por cada sucursal extra</p>
         <ul>
           <li>Todo lo del Premium</li>
-          <li>Todas tus sucursales juntas y traspasos</li>
+          <li>Inventario por sucursal y consolidado, con traspasos</li>
           <li>Aviso si el cliente debe en otra sucursal</li>
           <li>Neri, tu ayudante con IA</li>
         </ul>
@@ -694,6 +740,35 @@ a.resena__autor:hover{color:var(--wine)}
       <div class="puntos" id="planes-puntos"></div>
       <button class="flecha" type="button" id="planes-despues" aria-label="Plan siguiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
+    <details class="comparar">
+      <summary>Comparar qué incluye cada plan</summary>
+      <div class="comparar__tabla">
+        <table>
+          <caption class="sr">Funciones incluidas en Normal, Premium y Pro</caption>
+          <thead>
+            <tr><th scope="col">Función</th><th scope="col">Normal</th><th scope="col">Premium</th><th scope="col">Pro</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">IMEI, inventario y Excel del inventario</th><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Crédito propio y financieras como PayJoy</th><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Reparaciones, garantías y devoluciones</th><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Pesos, dólares y pagos mixtos</th><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Cortes, gastos, ingresos y retiros</th><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Tickets y etiquetas. Ticket por WhatsApp o PDF</th><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Clientes, compras y proveedores</th><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Apertura de caja y cobro sin IMEI en efectivo sin internet</th><td class="si">Sí</td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Equipo a cuenta, apartados y anticipos</th><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Comisionistas, colaboradores y liquidaciones</th><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Inventario con negocios afiliados</th><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Roles a medida y Auditoría</th><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Ganancia, metas y Excel de ventas</th><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="si">Sí</td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Sucursales, traspasos y aviso de adeudos</th><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="si">Sí</td></tr>
+            <tr><th scope="row">Neri, ayuda con IA para el dueño</th><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr">No incluido</span></td><td class="si">Sí</td></tr>
+          </tbody>
+        </table>
+        <p class="comparar__nota"><a href="#revision-imei">Revisión por IMEI</a> con saldo de chequeos.<br><a href="#catalogo-whatsapp">Catálogo de WhatsApp</a> como servicio adicional.</p>
+      </div>
+    </details>
     <p class="planes-nota rv">¿Empresa más grande? Lo adaptamos a la medida.
       <a href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20acceso%20a%20StorePhone%2C%20me%20interesa%20una%20versi%C3%B3n%20a%20la%20medida%20para%20mi%20empresa" rel="noopener">Platícanos de tu negocio</a></p>
   </div>
@@ -713,7 +788,7 @@ a.resena__autor:hover{color:var(--wine)}
     <div class="grid">
       <div class="item rv"><h3>Se adapta a tu negocio</h3><p>StorePhone se personaliza a tu forma de trabajar. Para empresas más grandes, lo hacemos a la medida.</p></div>
       <div class="item rv"><h3>Con programadores</h3><p>Te atienden directamente programadores y especialistas del área.</p></div>
-      <div class="item rv"><h3>Como te acomode</h3><p>Por llamada, Google Meet o mensaje. Somos de México y te atendemos estés donde estés.</p></div>
+      <div class="item rv"><h3>Como te acomode</h3><p>Somos de México y te atendemos por WhatsApp.</p></div>
       <div class="item rv"><h3>Tu información es tuya</h3><p>Los datos de tu negocio te pertenecen y los tienes disponibles siempre.</p></div>
       <div class="item rv"><h3>Mes con mes</h3><p>Sin plazo forzoso: pagas mes con mes y sigues mientras te sirva.</p></div>
       <div class="item rv"><h3>Cada negocio ve solo lo suyo</h3><p>La información de tu tienda solo la ven tú y las personas que tú das de alta.</p></div>
@@ -761,6 +836,22 @@ a.resena__autor:hover{color:var(--wine)}
     <div class="cabeza rv"><h2>Preguntas frecuentes</h2></div>
     <div class="faq">
       <details>
+        <summary>¿Cómo funciona una venta con PayJoy?</summary>
+        <p>Registra la venta y el enganche en StorePhone. Después concilia lo que PayJoy debe depositarte con el importe que recibiste. PayJoy gestiona la aprobación del crédito y las restricciones del equipo.</p>
+      </details>
+      <details>
+        <summary>¿Qué muestra una revisión por IMEI?</summary>
+        <p>Consulta si el equipo aparece reportado y el estado de Buscar mi iPhone en equipos Apple. Cada revisión completa usa un chequeo. Si la consulta queda incompleta, se conserva tu saldo.</p>
+      </details>
+      <details>
+        <summary>¿El catálogo de WhatsApp viene en el plan?</summary>
+        <p>Se ofrece como servicio adicional por sucursal. Al activarlo, Meta actualiza fotos, precios y existencias desde StorePhone. Tú eliges qué productos se publican.</p>
+      </details>
+      <details>
+        <summary>¿Emite CFDI 4.0?</summary>
+        <p>StorePhone emite notas de venta y tickets. Los CFDI 4.0 se tramitan con un sistema fiscal externo.</p>
+      </details>
+      <details>
         <summary>¿Cómo empiezo?</summary>
         <p>El alta es por invitación. Elige tu plan, contesta unas preguntas rápidas y se abre WhatsApp (646 287 5283) con tu mensaje listo para platicar con el equipo. Entras a StorePhone con tu correo.</p>
       </details>
@@ -770,7 +861,7 @@ a.resena__autor:hover{color:var(--wine)}
       </details>
       <details>
         <summary>¿Atienden en todo México?</summary>
-        <p>Sí, en todo México y muy pronto en Latinoamérica. Nos ponemos de acuerdo por llamada, Google Meet o mensaje.</p>
+        <p>Sí, en todo México y muy pronto en Latinoamérica. Te atendemos por WhatsApp.</p>
       </details>
       <details>
         <summary>¿Necesito instalar algo?</summary>
