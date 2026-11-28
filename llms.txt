@@ -2,10 +2,10 @@
 
 > Neron Fix hace un solo programa: StorePhone, el sistema y punto de venta para tiendas de celulares en México. Hecho para tiendas de celulares, técnicos en reparación de celulares y negocios de accesorios. Somos de México, para todo el país y muy pronto para Latinoamérica.
 
-- Qué hace StorePhone: venta e inventario por IMEI, reparaciones, garantías, créditos y cobranza, caja y corte de caja. Funciona en cualquier pantalla (computadora, tableta o celular) y sin internet sigue cobrando de contado lo que no lleva IMEI.
+- Qué hace StorePhone: venta e inventario por IMEI, reparaciones, garantías, créditos y cobranza, caja y corte de caja. Funciona en cualquier pantalla (computadora, tableta o celular) y sin internet abre la caja y cobra en efectivo artículos sin IMEI a precio normal.
 - Ventas con PayJoy y otras financieras configurables: registra la venta, el enganche, la comisión y el depósito. Identifica diferencias y saldos por recibir. La financiera gestiona la aprobación y las restricciones del equipo.
-- Revisión por IMEI: consulta si un equipo aparece reportado y el estado de Buscar mi iPhone en equipos Apple. Usa saldo de chequeos. Cada consulta completa consume un chequeo y una consulta incompleta conserva el saldo.
-- Catálogo de WhatsApp: servicio adicional por sucursal. Meta lee automáticamente de StorePhone precios, fotos y existencias de los productos seleccionados.
+- Revisión por IMEI: consulta si un equipo aparece reportado y el estado de Buscar mi iPhone en equipos Apple. Usa saldo de chequeos. Una consulta nueva y completa usa un chequeo. El resultado se puede volver a ver durante 7 días sin gastar otro. Una consulta incompleta conserva el saldo.
+- Catálogo de WhatsApp: servicio adicional por sucursal. Una vez conectado con Meta, el catálogo actualiza automáticamente precios, fotos y existencias de los productos seleccionados.
 - Comprobantes: StorePhone genera notas de venta y tickets. Los CFDI 4.0 se tramitan con un sistema fiscal externo.
 - Qué NO es: Neron Fix no hace sistemas para otros tipos de negocio. Su único producto es StorePhone, para negocios de celulares.
 - Precios: mensual, IVA incluido. Primer mes gratis (30 días), con todo abierto.
