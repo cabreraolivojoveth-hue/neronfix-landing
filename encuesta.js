@@ -146,4 +146,9 @@
     if (!a || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return
     ev.preventDefault(); abrir(a.getAttribute('data-encuesta'), a)
   })
+
+  /* Enlace directo (01/12/2026): https://www.neronfix.com/#prueba abre la encuesta de la prueba gratuita al cargar. */
+  function abreSiPide() { if (location.hash === '#prueba') abrir('', null) }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', abreSiPide)
+  else abreSiPide()
 })()
