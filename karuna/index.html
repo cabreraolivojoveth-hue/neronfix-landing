@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datos bancarios | Espacio Karuna</title>
+<meta name="description" content="Datos bancarios de Espacio Karuna. Copia la tarjeta, CLABE o cuenta con un toque.">
+<!-- Página para mandar por WhatsApp (Joveth, 05/12/2026): no se anuncia en buscadores ni en el sitemap,
+     y no lleva la etiqueta de Google porque no es de Neron Fix. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/karuna/logo-karuna.png">
+<link rel="apple-touch-icon" href="/karuna/logo-karuna.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://www.neronfix.com/karuna/">
+<meta property="og:title" content="Datos bancarios · Espacio Karuna">
+<meta property="og:description" content="Copia la tarjeta, CLABE o cuenta con un toque.">
+<meta property="og:image" content="https://www.neronfix.com/karuna/logo-karuna.png">
+<style>
+/* Colores tomados de la foto que mandó Joveth: dorado del logo, café para el texto,
+   cajas crema. El copiar es el mismo de /pagos/ (la CSP no deja scripts en línea). */
+:root{
+  --oro:#c3a56e;--cafe:#7b5a24;--tinta:#2a2016;--crema:#efe0cc;--crema-osc:#e6d2b8;
+  --ok:#1f7a45;--okbg:#e8f6ee;--out:cubic-bezier(.22,.61,.36,1);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:1.0625rem/1.5 var(--sans);color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right))}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--cafe);outline-offset:3px;border-radius:8px}
+.tarjeta{width:100%;max-width:460px;border:1.5px solid var(--oro);border-radius:22px;padding:32px 22px 26px;text-align:center}
+.logo{width:200px;margin:0 auto 10px}
+h1{font-family:var(--serif);font-weight:500;color:var(--cafe);font-size:clamp(1.9rem,8vw,2.3rem);line-height:1.15;margin-bottom:12px}
+.banco{font-size:1.25rem;line-height:1.45;margin-bottom:22px}
+.datos{display:grid;gap:12px}
+.dato{display:block;width:100%;border:0;border-radius:12px;background:var(--crema);padding:12px 10px 10px;cursor:pointer;color:var(--tinta);font-family:var(--sans);transition:background-color .2s var(--out),transform .12s var(--out)}
+.dato:hover{background:var(--crema-osc)}
+.dato:active{transform:scale(.98)}
+.dato__eti{display:block;font-size:.9375rem;color:var(--cafe)}
+.dato__val{display:block;font-size:clamp(1.3rem,6.4vw,1.75rem);font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.dato__toca{display:block;font-size:.8125rem;color:var(--cafe);opacity:.8;margin-top:2px}
+.dato.listo{background:var(--okbg)}
+.dato.listo .dato__toca{color:var(--ok);opacity:1;font-weight:600}
+.lema{font-family:var(--serif);color:var(--cafe);font-size:1.25rem;margin-top:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="tarjeta">
+  <img class="logo" src="/karuna/logo-karuna.png" alt="Espacio Karuna · Quantum Healing" width="440" height="379">
+  <h1>Datos bancarios</h1>
+  <p class="banco">BBVA Bancomer<br>Anahí Olivo</p>
+
+  <div class="datos">
+    <button class="dato" type="button" data-copiar="4152314216349681" aria-label="Copiar número de tarjeta">
+      <span class="dato__eti">Tarjeta</span>
+      <span class="dato__val">4152 3142 1634 9681</span>
+      <span class="dato__toca" data-aviso>Toca para copiar</span>
+    </button>
+    <button class="dato" type="button" data-copiar="012022015049652409" aria-label="Copiar CLABE interbancaria">
+      <span class="dato__eti">CLABE interbancaria</span>
+      <span class="dato__val">012 022 01504965240 9</span>
+      <span class="dato__toca" data-aviso>Toca para copiar</span>
+    </button>
+    <button class="dato" type="button" data-copiar="1504965240" aria-label="Copiar número de cuenta">
+      <span class="dato__eti">Cuenta</span>
+      <span class="dato__val">150 496 5240</span>
+      <span class="dato__toca" data-aviso>Toca para copiar</span>
+    </button>
+  </div>
+
+  <p class="lema">El arte de sanar</p>
+</main>
+<script src="/karuna/copiar.js" defer></script>
+</body>
+</html>
