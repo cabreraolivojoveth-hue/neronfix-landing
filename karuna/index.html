@@ -92,9 +92,9 @@ h1{font-family:var(--serif);font-weight:500;color:var(--wine);font-size:clamp(2r
 
 .pie{border-top:1px solid var(--line);padding:22px 0;font-size:.875rem;color:var(--ink3)}
 .pie .wrap{display:flex;flex-wrap:wrap;gap:8px 18px}
-/* Celulares angostos (320 px): el número completo en un renglón y el botón debajo, nunca el número partido */
+/* Celulares de hasta 399 px (320, 360, 375, 390): el número completo en un renglón y el botón debajo, nunca el número partido */
 .dato__val--num{white-space:nowrap}
-@media (max-width:359px){.dato:not(.dato--clabe){flex-wrap:wrap}.dato:not(.dato--clabe) .dato__txt{flex-basis:100%}}
+@media (max-width:399px){.dato:not(.dato--clabe){flex-wrap:wrap}.dato:not(.dato--clabe) .dato__txt{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
