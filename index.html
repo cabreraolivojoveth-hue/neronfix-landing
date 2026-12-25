@@ -78,6 +78,8 @@ p,li{text-wrap:pretty}
 .nav a:hover{color:var(--wine);background:var(--wine-07)}
 .hdr__entrar{color:var(--ink2);text-decoration:none;font-size:.9375rem;font-weight:500;display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .hdr__entrar:hover{color:var(--wine)}
+.nav a,.hdr__entrar,.hdr__pedir{white-space:nowrap}
+@media (max-width:999px){.hdr .wrap{gap:10px}.nav{gap:0}.nav a{padding:8px 9px}}
 @media (max-width:900px){.nav{display:none}.hdr__entrar{margin-left:auto}}
 
 /* Botones: el principal es vino con el icono de WhatsApp */
@@ -360,8 +362,13 @@ a.resena__autor:hover{color:var(--wine)}
   .pieza--siete .pantalla{width:640px}
   .pieza--cinco .pieza__foto .cel{--w:246px}
 }
-/* Las cuatro de abajo: en fila si caben; si no, se recorren con el dedo */
-@media (max-width:999px){
+/* Las cuatro de abajo: en fila; en tableta, dos y dos; en celular se recorren con el dedo */
+@media (min-width:601px) and (max-width:999px){
+  .mas{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
+  .mas .pieza{grid-column:auto}
+  .mas .pieza__foto{height:226px}
+}
+@media (max-width:600px){
   .mas{margin:16px -20px 0;padding:0 20px 6px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .mas::-webkit-scrollbar{display:none}
   .mas:focus-visible{outline:2px solid var(--wine);outline-offset:-2px;border-radius:24px}
@@ -397,7 +404,7 @@ a.resena__autor:hover{color:var(--wine)}
   .dos .pieza__foto{justify-content:flex-start;gap:14px;margin-left:-24px;margin-right:-24px}
   .pieza--ancha.dos .pieza__foto{height:300px}
   .pieza--ancha.dos .pieza__foto .cel{--w:214px;margin-left:-20px}
-  .pieza--ancha.dos .pieza__foto .cel+.cel{margin:26px 0 0}
+  .pieza--ancha.dos .pieza__foto .cel+.cel{--w:232px;position:absolute;right:-8px;top:26px;margin:0}
   .catalogo{padding-top:32px}
   .catalogo .sub{font-size:1.0625rem}
   .catalogo .pieza--ancha{min-height:0}
@@ -506,7 +513,7 @@ a.resena__autor:hover{color:var(--wine)}
 @media (prefers-reduced-transparency:reduce){.hdr{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){:root{--ink2:#2e2725;--ink3:#3f3633;--line:#b9aea8}}
 /* Celulares muy angostos */
-@media (max-width:360px){.vitrina{margin-left:-16px;margin-right:-16px}.opinion__caja{padding:20px 16px}.opinion__caja .btn{padding-left:6px;padding-right:6px;font-size:.90625rem}}
+@media (max-width:360px){.vitrina{margin-left:-16px;margin-right:-16px}.opinion__caja{padding:20px 16px}.opinion__caja .btn{padding-left:6px;padding-right:6px;font-size:.90625rem}.pieza--ancha.dos .pieza__foto .cel+.cel{--w:200px}}
 </style>
 
 <script type="application/ld+json">
@@ -734,7 +741,7 @@ a.resena__autor:hover{color:var(--wine)}
         <div class="tarjeta"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg></span><h3>Tickets y etiquetas</h3><p>Imprime tickets y etiquetas, o manda el comprobante por WhatsApp o PDF.</p></div>
         <div class="tarjeta"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.5 14.6c1.8.7 3 2.4 3.5 4.9"/></svg></span><h3>Tu equipo, con permisos</h3><p>Cajero, técnico y gerente en todos los planes. Permisos a la medida y comisionistas, desde el plan Premium.</p></div>
         <div class="tarjeta"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 9.5L5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0"/><path d="M5 12v7.5h14V12M10 19.5v-4.5h4v4.5"/></svg></span><h3>Sucursales y Auditoría</h3><p>Con el plan Pro ves el inventario de todas las sucursales y haces traspasos. Con la Auditoría del plan Premium sabes quién hizo cada cambio.</p></div>
-        <div class="tarjeta"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.8 4.8 0 0 1 6.4 0"/><path d="M12 19.5h.01"/><path d="M3 3l18 18"/></svg></span><h3>Sigue sin internet</h3><p>Abre caja y cobra en efectivo lo que no lleva IMEI. Cuando vuelve la red, se sube solo.</p></div>
+        <div class="tarjeta"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.8 4.8 0 0 1 6.4 0"/><path d="M12 19.5h.01"/><path d="M3 3l18 18"/></svg></span><h3>Sigue sin internet</h3><p>Abre caja y cobra en efectivo, a precio normal, lo que no lleva IMEI. Cuando vuelve la red, se sube solo.</p></div>
         <div class="tarjeta"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4" width="13" height="10" rx="1.5"/><path d="M6 17.5h6"/><rect x="17" y="8" width="4.5" height="11" rx="1.2"/></svg></span><h3>En cualquier pantalla</h3><p>Computadora, tablet o celular. Sin instalar nada.</p></div>
       </div>
     </details>
