@@ -71,8 +71,15 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   storephone.) mandan `X-Robots-Tag: noindex` desde su servidor.
 - **El contenido vive en `index.html`, escrito en el HTML** (sin scripts), para
   que los buscadores lo lean tal cual. Ya no hay `assets/`: lo viejo está en git.
-- **Precios (Joveth, 19/11/2026, solo mensual, IVA incluido):** Normal $650 (2 usuarios ·
-  1 sucursal), Premium $850 (5 usuarios · 1 sucursal), Pro desde $1,350 (usuarios
+- **Qué va primero (Joveth, 24/12/2026):** hasta arriba «Tu catálogo en internet» (incluido en todos los
+  planes); luego «No compres un equipo malo», créditos y PayJoy, y caja y ganancia; después Neri,
+  colaboradores, sucursales y reparaciones. Lo demás en «Ver todas las funciones». Poca letra, estilo Apple,
+  fondo claro y fotos REALES del programa en `/programa/` (tienda de ejemplo «Celulares Demo» y catálogo de
+  ejemplo «Tu Tienda»: nunca de un cliente). Las fotos se guardan 7 días en el navegador: si cambias una,
+  ponle otro nombre o `?v=2`. El catálogo que sincronizaba con Meta se retiró el 08/12/2026:
+  no se menciona (la prueba lo vigila).
+- **Precios (Joveth, 24/12/2026, solo mensual, IVA incluido; antes $650/$850/$1,350):** Normal $550 (2 usuarios ·
+  1 sucursal), Premium $750 (5 usuarios · 1 sucursal), Pro desde $1,250 (usuarios
   ilimitados · 2 sucursales; +$280 por sucursal extra). Qué incluye cada plan (la oferta) está
   en `decisiones/DECISIONES.md` «2026-11-19 · Qué incluye cada plan»: Normal lo básico, Premium
   comisionistas/apartados/roles a tu gusto/Auditoría/reportes, Pro sucursales/traspasos/Neri. La app
@@ -84,8 +91,7 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   promesa nueva se comprueba antes en el código o la bitácora de NeronCell. La prueba vigila
   «tienda en línea», «contrato», «firma», «facturación», «dominio propio», «soporte prioritario»,
   «respaldo diario», «trato por escrito», «consignación», «se bloquea», «confidencialidad», «ya lo usan»,
-  «recomendar a una tienda» y los precios viejos en todas las páginas. El Excel del inventario no se
-  menciona en ningún plan hasta que Joveth decida (solo «Excel de ventas» en Premium). Aparecen en las tarjetas,
+  «recomendar a una tienda» y los precios viejos en todas las páginas. Los precios aparecen en las tarjetas,
   en la pregunta «¿Cuánto cuesta?» y en el JSON-LD: si cambian, se cambian en los
   tres; la prueba (`neron-landing/pruebas/prueba-landing.mjs`) vigila que
   coincidan, y que las preguntas del JSON-LD sean idénticas a las visibles.
