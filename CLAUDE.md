@@ -54,7 +54,12 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   flechas con ratón, arranca en Premium; en ≥1000px van los 3 juntos), el avance solo de
   los videos (4.5 s; se pausa con ratón, dedo, foco, fuera de pantalla o pestaña oculta)
   y el aparecer al bajar (`.rv`). Con «reducir movimiento» nada se mueve solo. Sin
-  efectos con rebote; solo opacidad y desplazamientos ≤12px.
+  efectos con rebote.
+- **Portada con el estilo de las páginas por servicio (Joveth, 26/12/2026: «me gustó el estilo de esas páginas»):**
+  recorridos mayores a 12px y piezas con `data-v="inicio,fin"` que avanzan (`--v` de 0 a 1) según lo que se ha bajado.
+  Sin JavaScript o con «reducir movimiento» se ve todo, completo y quieto. En celular siempre hay un botón de WhatsApp
+  a la vista: la barra solo se guarda mientras se ve el del final, y guardada no recibe toques. La página sigue corta:
+  el tope de alto de la prueba no se subió.
 - **Sin internet (StorePhone 1.20.0):** solo cobrar de contado lo que no lleva IMEI y
   abrir caja. Si la app cambia (paso B: IMEI sin red), se cambian la tarjeta y la
   pregunta «¿Funciona sin internet?» (visible y JSON-LD).

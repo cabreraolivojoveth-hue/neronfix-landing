@@ -1,12 +1,9 @@
-/* Movimiento de la página (02/11/2026, pedido de Joveth): «más limpio, no exagerado».
-   1. Aparecer al bajar: SOLO lo que está abajo de la pantalla al cargar se esconde
-      (nada parpadea) y entra escalonado: opacidad + 12px, 450 ms, sin rebote.
-   2. Carruseles: planes (puntitos + flechas con ratón; arranca en el Recomendado) y
-      videos (flechas con ratón; avanza solo una tarjeta cada 4.5 s y regresa al inicio).
-      El de videos se detiene al tocarlo, al pasar el ratón, con foco de teclado, fuera
-      de pantalla o con la pestaña oculta; sigue 4 s después de soltar.
-   Con «reducir movimiento» nada aparece ni avanza solo: todo se mueve con el dedo o flechas.
-   Sin este archivo la página se ve completa y los carruseles se deslizan con el dedo. */
+/* Movimiento de la portada. 26/12/2026 (Joveth): con el estilo de las páginas por servicio, sin rebotes.
+   1. Aparecer al bajar: SOLO lo de abajo de la pantalla al cargar se esconde y entra escalonado.
+   1b. Piezas con data-v: avanzan de 0 a 1 según lo que se ha bajado.
+   2. Carruseles: planes (arranca en el Recomendado) y videos (avanza solo cada 4.5 s; se detiene con dedo,
+      ratón, foco, fuera de pantalla o pestaña oculta; sigue 4 s después de soltar).
+   Con «reducir movimiento» nada se mueve solo. Sin este archivo la página se ve completa. */
 (function () {
   var mm = function (q) { return window.matchMedia ? matchMedia(q) : { matches: false } };
   var reduce = mm('(prefers-reduced-motion: reduce)');
@@ -25,11 +22,37 @@
         io.unobserve(e);
         e.style.transitionDelay = Math.min(i, 4) * 70 + 'ms';
         e.classList.add('rv-entra'); e.classList.remove('rv-espera');
-        setTimeout(function () { e.classList.remove('rv-entra'); e.style.transitionDelay = '' }, 450 + Math.min(i, 4) * 70 + 100);
+        setTimeout(function () { e.classList.remove('rv-entra'); e.style.transitionDelay = '' }, 650 + Math.min(i, 4) * 70 + 100);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     abajo.forEach(function (e) { e.classList.add('rv-espera'); io.observe(e) });
   }
+
+  /* ── 1b. Avance de 0 a 1 según lo que se ha bajado: data-v="inicio,fin" en partes de pantalla ── */
+  var piezas = reduce.matches ? [] : [].map.call(document.querySelectorAll('[data-v]'), function (e) {
+    var r = e.getAttribute('data-v').split(',').map(Number); return { e: e, a: r[0], b: r[1], v: -1 };
+  });
+  var corriendo = false, antes = 0;
+  function pinta(ahora) {
+    var vh = window.innerHeight, sigue = false, k = 1 - Math.exp(-Math.min(200, antes ? ahora - antes : 16) / 105);
+    antes = ahora;
+    piezas.map(function (p) { return p.e.getBoundingClientRect() }).forEach(function (c, i) {
+      var p = piezas[i]; if (p.v >= 0 && (c.bottom < -vh || c.top > vh * 2)) return;
+      var meta = Math.max(0, Math.min(1, (p.a * vh - c.top) / ((p.a - p.b) * vh)));
+      var nuevo = p.v < 0 ? meta : p.v + (meta - p.v) * k;
+      if (Math.abs(meta - nuevo) < 0.001) nuevo = meta; else sigue = true;
+      if (nuevo !== p.v) { p.v = nuevo; p.e.style.setProperty('--v', nuevo.toFixed(4)) }
+    });
+    if (sigue) requestAnimationFrame(pinta); else { corriendo = false; antes = 0 }
+  }
+  function pide() { if (!corriendo) { corriendo = true; requestAnimationFrame(pinta) } }
+  if (piezas.length) { window.addEventListener('scroll', pide, { passive: true }); window.addEventListener('resize', pide); corriendo = true; pinta(performance.now()) }
+
+  /* ── 1c. La barra de WhatsApp solo se guarda mientras se ve el botón del final: siempre hay uno a la mano ── */
+  var barra = document.querySelector('.barra'), final = document.querySelector('#empezar .cta a');
+  if (barra && final && 'IntersectionObserver' in window) new IntersectionObserver(function (l) {
+    barra.classList.toggle('fuera', l[l.length - 1].intersectionRatio >= 0.6);
+  }, { threshold: 0.6, rootMargin: '-62px 0px 0px 0px' }).observe(final);
 
   /* ── 2. Carruseles ── */
   function carrusel(pista, o) {
