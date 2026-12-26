@@ -364,7 +364,7 @@ a.resena__autor:hover{color:var(--wine)}
 .pieza--ancha.dos .pieza__foto .cel+.cel{--w:232px;position:absolute;right:-8px;top:26px;margin:0}
 .catalogo .sub{font-size:1.0625rem}
 .catalogo .pieza--ancha{min-height:0}
-.catalogo .pieza--ancha .pieza__foto{height:440px;padding:0}
+.catalogo .pieza--ancha .pieza__foto{padding:0}
 .catalogo .pieza--ancha .cel{--w:270px}
 .pasos3{text-align:left;gap:14px;margin-top:24px}
 .pasos3 p{margin:0}
@@ -477,10 +477,10 @@ h2{font-size:clamp(2rem,4.8vw,3.375rem);letter-spacing:-.04em;line-height:1.04}
 .luz{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .luz::before,.luz::after{content:"";position:absolute;border-radius:50%}
 /* Entrada */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--crema);padding:64px 0 0}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--crema);padding:56px 0 0}
 .hero .luz::before{width:980px;height:760px;left:50%;top:-300px;margin-left:-160px;background:radial-gradient(closest-side,rgba(199,154,62,.34),rgba(199,154,62,0))}
 .hero h1{max-width:940px}
-.vitrina{--x:84px;height:440px;margin:44px 0 0;padding-top:56px;perspective:1700px;background:radial-gradient(46% 62% at 50% 100%,rgba(199,154,62,.55),rgba(199,154,62,0)),radial-gradient(70% 100% at 50% 0,rgba(140,22,44,.95),rgba(122,18,37,0)),var(--noche);clip-path:inset(0 calc((1 - var(--v))*7%) round calc((1 - var(--v))*52px))}
+.vitrina{--x:84px;height:484px;margin:44px 0 0;padding-top:36px;perspective:1700px;background:radial-gradient(46% 62% at 50% 100%,rgba(199,154,62,.55),rgba(199,154,62,0)),radial-gradient(70% 100% at 50% 0,rgba(140,22,44,.95),rgba(122,18,37,0)),var(--noche);clip-path:inset(0 calc((1 - var(--v))*7%) round calc((1 - var(--v))*52px))}
 .vitrina .cel{transform:translateY(calc((1 - var(--v))*46px));box-shadow:inset 0 0 0 1.5px #5a5557,0 50px 90px -10px rgba(0,0,0,.75)}
 .vitrina .cel--izq{transform:translateX(calc((1 - var(--v))*var(--x) - var(--x)*.36)) rotateY(calc(30deg - var(--v)*14deg)) rotate(calc(var(--v)*-3deg))}
 .vitrina .cel--der{transform:translateX(calc((var(--v) - 1)*var(--x) + var(--x)*.36)) rotateY(calc(var(--v)*14deg - 30deg)) rotate(calc(var(--v)*3deg))}
@@ -557,8 +557,9 @@ h2{font-size:clamp(2rem,4.8vw,3.375rem);letter-spacing:-.04em;line-height:1.04}
 .pie{position:relative;overflow:hidden;padding:46px 0 0;border-top:0;background:var(--noche);color:rgba(255,255,255,.72)}
 .pie a,.pie .yt{color:rgba(255,255,255,.8);text-decoration-color:rgba(255,255,255,.32)}
 .pie a:hover,.pie .yt:hover{color:var(--gold-cl)}
-.pie::after{content:"StorePhone";content:"StorePhone" / "";display:block;margin:12px 0 -.14em;text-align:center;font-weight:700;font-size:17.6vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap;color:transparent;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.01));-webkit-background-clip:text;background-clip:text}
+.pie::after{pointer-events:none;content:"StorePhone";content:"StorePhone" / "";display:block;margin:12px 0 -.14em;text-align:center;font-weight:700;font-size:17.6vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap;color:transparent;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.01));-webkit-background-clip:text;background-clip:text}
 .catalogo :focus-visible,.dos :focus-visible,.plan--rec :focus-visible,.plan--rec~.plan :focus-visible,#contacto :focus-visible,.cierre :focus-visible,.pie :focus-visible{outline-color:var(--gold-cl)}
+@media (min-width:901px){.catalogo .pieza--ancha{min-height:560px}.catalogo .pieza--ancha .pieza__foto{height:506px}}
 @media (max-width:900px){
 .vitrina{--x:60px}
 .grid{gap:36px 32px}
@@ -566,10 +567,11 @@ h2{font-size:clamp(2rem,4.8vw,3.375rem);letter-spacing:-.04em;line-height:1.04}
 @media (max-width:900px) and (min-width:601px){section{padding:42px 0}}
 @media (max-width:600px){
 section{padding:48px 0}
-.hero{padding-top:44px}
+.hero{padding-top:36px}
 .hero .luz::before{width:620px;height:560px;margin-left:-120px;top:-200px}
-.vitrina{--x:46px;height:376px;margin:30px 0 0;padding-top:44px}
+.vitrina{--x:46px;height:400px;margin:30px 0 0;padding-top:30px}
 .catalogo{padding-top:40px}
+.catalogo .pieza--ancha .pieza__foto{height:424px}
 .pieza,.pieza--ancha{border-radius:30px}
 .grid{gap:26px;margin-top:38px}
 .item{padding-top:18px}
