@@ -55,6 +55,9 @@
   }
   function textoNuevo(t) {
     if (t === SALUDO) return 'Hola, vi su anuncio en ' + origen + ' y quiero acceso a StorePhone'
+    // 26/12/2026: las 3 páginas por servicio («Hola, quiero probar…», «Hola, quiero cambiar…»): sin «Hola» a media frase
+    var m = /^Hola, (quiero (?:probar|cambiar) .+)$/.exec(t)
+    if (m) return 'Hola, vi su anuncio en ' + origen + ' y ' + m[1]
     return 'Vi su anuncio en ' + origen + '. ' + t
   }
   function aplica(a) {
