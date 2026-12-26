@@ -36,9 +36,10 @@
   function pinta(ahora) {
     var vh = window.innerHeight, sigue = false, k = 1 - Math.exp(-Math.min(200, antes ? ahora - antes : 16) / 105);
     antes = ahora;
+    var fondo = window.scrollY + vh > document.documentElement.scrollHeight - 4; // hasta abajo ya no se puede bajar más: se completa
     piezas.map(function (p) { return p.e.getBoundingClientRect() }).forEach(function (c, i) {
       var p = piezas[i]; if (p.v >= 0 && (c.bottom < -vh || c.top > vh * 2)) return;
-      var meta = Math.max(0, Math.min(1, (p.a * vh - c.top) / ((p.a - p.b) * vh)));
+      var meta = fondo && c.top < vh ? 1 : Math.max(0, Math.min(1, (p.a * vh - c.top) / ((p.a - p.b) * vh)));
       var nuevo = p.v < 0 ? meta : p.v + (meta - p.v) * k;
       if (Math.abs(meta - nuevo) < 0.001) nuevo = meta; else sigue = true;
       if (nuevo !== p.v) { p.v = nuevo; p.e.style.setProperty('--v', nuevo.toFixed(4)) }
