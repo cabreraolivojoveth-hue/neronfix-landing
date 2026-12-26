@@ -18,15 +18,12 @@
 
   if (!('IntersectionObserver' in window)) return
 
-  // La barra de WhatsApp se guarda cuando ya se ve el botón del final
-  var barra = document.querySelector('.barra'), cerca = {}
-  if (barra) {
-    raiz.classList.add('barra-lista')
-    var ob = new IntersectionObserver(function (l) {
-      l.forEach(function (e) { cerca[e.target.className] = e.isIntersecting })
-      barra.classList.toggle('fuera', Object.keys(cerca).some(function (k) { return cerca[k] }))
-    }, { threshold: 0.15 })
-    document.querySelectorAll('.cierre, .pie').forEach(function (e) { ob.observe(e) })
+  // La barra de WhatsApp solo se guarda mientras el botón del final está a la vista: siempre hay uno a la mano
+  var barra = document.querySelector('.barra'), final = document.querySelector('#cierre a[href*="wa.me/"]')
+  if (barra && final) {
+    new IntersectionObserver(function (l) {
+      barra.classList.toggle('fuera', l[l.length - 1].intersectionRatio >= 0.6)
+    }, { threshold: 0.6, rootMargin: '-60px 0px 0px 0px' }).observe(final)
   }
 
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)')
