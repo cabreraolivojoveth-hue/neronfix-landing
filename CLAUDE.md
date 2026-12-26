@@ -124,6 +124,11 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   `/cambiar-de-sistema/`, una por grupo de anuncios de Google. Cada una con su enfoque, sus fotos (`/programa/paginas/`) y su
   mensaje de WhatsApp: nunca copias casi iguales (Google las castiga). Los anticipos de REPARACIÓN vienen en todos los
   planes (Joveth, 26/12/2026); los de apartados, desde Premium. No se promete pasar los datos de otro sistema.
+- **Rediseño de esas 3 páginas (Joveth, 26/12/2026):** las pidió más llamativas y elegantes, con animación sofisticada
+  pero limpia y sin perder el enfoque. Su movimiento vive en `servicios.js` (aparecer al bajar, pantallas que se
+  enderezan, camino de la reparación) y su CSS va en cada página. Aquí sí hay desplazamientos mayores a 12px; sigue sin
+  haber rebotes. Sin JavaScript o con «reducir movimiento» se ve todo, completo y quieto: la prueba lo vigila.
+  El mensaje que se enseña en el final (`data-mensaje`) es el mismo que lleva el botón de WhatsApp.
 - `faq.html` y `contacto.html` ya no existen: `vercel.json` los redirige a `/`.
 
 ## Después de desplegar

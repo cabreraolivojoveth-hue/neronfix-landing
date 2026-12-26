@@ -7,7 +7,7 @@
 <meta name="description" content="Programa para talleres de celulares: recibe equipos, asigna al técnico, sigue cada reparación y cobra al entregar. 30 días gratis, después desde $550 al mes.">
 <link rel="canonical" href="https://www.neronfix.com/sistema-para-taller-de-celulares/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#7a1225">
+<meta name="theme-color" content="#12090b">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2026110102">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2026110102">
 <meta property="og:type" content="website">
@@ -18,205 +18,376 @@
 <meta property="og:image" content="https://www.neronfix.com/og-storephone.jpg?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StorePhone","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://www.neronfix.com/sistema-para-taller-de-celulares/","offers":{"@type":"Offer","price":"550","priceCurrency":"MXN"},"publisher":{"@type":"Organization","@id":"https://www.neronfix.com/#organizacion","name":"Neron Fix","url":"https://www.neronfix.com/"}}</script>
 <style>
-/* Páginas por servicio de StorePhone. Mismos colores y botones que la portada
-   (vino, dorado, negro y blanco); cada página cambia su portada y su orden. */
+/* Páginas por servicio de StorePhone, versión 2 (26/12/2026).
+   Mismos colores y botones que la portada. Cada página tiene su propia entrada:
+   taller = noche y dorado · punto de venta = vino · cambio de sistema = crema.
+   Todo se ve completo sin servicios.js; el movimiento solo se suma (.mov). */
 :root{
-  --bg:#fff;--soft:#f7f5f3;--crema:#fbf6ec;--ink:#111;--ink2:#4f4744;--ink3:#6b625f;
-  --wine:#7a1225;--wine-osc:#5f0d1c;--wine-noche:#2a0910;--gold:#c79a3e;--gold-tx:#8a6620;
-  --line:#e8e1da;--out:cubic-bezier(.22,.61,.36,1);
+  --bg:#fff;--soft:#f6f3f0;--crema:#faf4e8;--ink:#141011;--ink2:#4f4744;--ink3:#6b625f;
+  --wine:#7a1225;--wine-osc:#5f0d1c;--noche:#12090b;--noche2:#1d0f12;--gold:#c79a3e;--gold-cl:#e3bf72;
+  --line:#e8e1da;--sale:cubic-bezier(.16,1,.3,1);--out:cubic-bezier(.22,.61,.36,1);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;interpolate-size:allow-keywords}
 body{font:1.0625rem/1.55 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--wine)}
 img{display:block;max-width:100%;height:auto}
 p,li,td{text-wrap:pretty}
 ul,ol{list-style:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:6px}
-h1,h2,h3{letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(2.125rem,6vw,3.625rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
-h2{font-size:clamp(1.625rem,3.8vw,2.375rem);font-weight:700;letter-spacing:-.03em}
-h3{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
-section{padding:80px 0}
-.soft{background:var(--soft)}
-.intro{max-width:620px}
-.intro p{color:var(--ink2);margin-top:12px}
+h1,h2,h3{line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6.4vw,4.75rem);font-weight:700;letter-spacing:-.045em;line-height:1}
+h2{font-size:clamp(1.95rem,4.8vw,3.375rem);font-weight:700;letter-spacing:-.04em}
+h3{font-size:1.1875rem;font-weight:600;letter-spacing:-.015em}
+section{padding:128px 0}
+.intro{max-width:720px}
+.intro p{color:var(--ink2);margin-top:18px;font-size:1.1875rem;line-height:1.5;max-width:600px}
+.lead{font-size:clamp(1.09rem,1.7vw,1.375rem);line-height:1.45}
+.chico{font-size:.9375rem;color:var(--ink3);margin-top:18px}
 
 /* Cabecera */
-.hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.hdr{position:sticky;top:0;z-index:20;background:rgba(250,244,232,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+.hdr .wrap{display:flex;align-items:center;gap:22px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{height:34px;width:auto}
+.brand img{height:32px;width:auto}
 .brand span{font-weight:700;font-size:1.125rem;letter-spacing:-.02em}
-.nav{display:flex;gap:22px;margin-left:auto}
-.nav a,.hdr__entrar{color:var(--ink2);text-decoration:none;font-size:.9375rem}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a,.hdr__entrar{color:var(--ink2);text-decoration:none;font-size:.9375rem;transition:color .2s}
 .nav a:hover,.hdr__entrar:hover{color:var(--wine)}
+.p-taller .hdr{background:rgba(18,9,11,.94)}
+.p-tienda .hdr{background:rgba(74,9,21,.94)}
+.p-taller .brand,.p-tienda .brand{color:#fff}
+.p-taller .brand img,.p-tienda .brand img{filter:brightness(0) invert(1)}
+.p-taller .nav a,.p-taller .hdr__entrar,.p-tienda .nav a,.p-tienda .hdr__entrar{color:rgba(255,255,255,.8)}
+.p-taller .nav a:hover,.p-taller .hdr__entrar:hover,.p-tienda .nav a:hover,.p-tienda .hdr__entrar:hover{color:#fff}
+.p-taller .hdr__pedir,.p-tienda .hdr__pedir{background:#fff;color:var(--wine)}
 
 /* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;text-align:center;transition:background-color .2s var(--out),box-shadow .2s var(--out),transform .12s var(--out)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:1.0625rem;text-decoration:none;text-align:center;transition:background-color .25s var(--out),box-shadow .3s var(--out),transform .3s var(--sale)}
 .btn:active{transform:scale(.97)}
-.btn svg{width:20px;height:20px;flex:none;fill:currentColor}
-.btn--vino{background:var(--wine);color:#fff;box-shadow:0 1px 2px rgba(122,18,37,.22),0 6px 18px rgba(122,18,37,.2)}
-.btn--vino:hover{background:var(--wine-osc)}
-.btn--line{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);background:#fff}
-.btn--line:hover{background:var(--soft);box-shadow:inset 0 0 0 1px var(--gold)}
-.btn--claro{background:#fff;color:var(--wine)}
-.btn--claro:hover{background:var(--crema)}
-.btn--borde{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
-.btn--borde:hover{box-shadow:inset 0 0 0 1px var(--gold)}
-.btn--sm{min-height:38px;padding:8px 16px;font-size:.9375rem;box-shadow:none}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.chico{font-size:.9375rem;color:var(--ink3);margin-top:14px}
+.btn svg{width:21px;height:21px;flex:none;fill:currentColor}
+.btn--vino{background:var(--wine);color:#fff;box-shadow:0 10px 30px -8px rgba(122,18,37,.5)}
+.btn--vino:hover{background:var(--wine-osc);transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(122,18,37,.55)}
+.btn--claro{background:#fff;color:var(--wine);box-shadow:0 14px 40px -12px rgba(0,0,0,.55)}
+.btn--claro:hover{background:var(--crema);transform:translateY(-2px)}
+.btn--liga{padding-inline:14px;color:var(--ink)}
+.btn--liga::after{content:"";width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s var(--sale)}
+.btn--liga:hover::after{transform:rotate(45deg) translate(2px,2px)}
+.p-taller .hero .btn--liga,.p-tienda .hero .btn--liga{color:#fff}
+.btn--sm{min-height:38px;padding:8px 18px;font-size:.9375rem;box-shadow:none}
+.cta{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:34px}
 
-/* Fotos del programa */
-.marco{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 1px 2px rgba(17,17,17,.05),0 24px 60px -18px rgba(42,9,16,.28)}
-.marco img{width:100%}
-.pieza{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 18px 46px -20px rgba(42,9,16,.3)}
-.pieza img{width:100%}
+/* ===== Portadas ===== */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.luz{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.luz::before,.luz::after{content:"";position:absolute;border-radius:50%}
 
-/* Texto y foto, lado a lado */
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.dos+.dos{margin-top:88px}
-.dos p{color:var(--ink2);margin-top:12px}
-.dos .pieza{max-width:420px;width:100%;justify-self:center}
-.dos .pieza--ancha{max-width:none}
-.dos--inv>:first-child{order:2}
-.lista{margin-top:20px}
-.lista li{position:relative;padding:11px 0 11px 24px;border-top:1px solid var(--line)}
-.lista li:last-child{border-bottom:1px solid var(--line)}
-.lista li::before{content:"";position:absolute;left:4px;top:20px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+/* Taller: noche, la pantalla se endereza al bajar */
+.h-taller{padding:92px 0 60px;text-align:center;color:#fff;background:var(--noche)}
+.h-taller .luz::before{width:900px;height:620px;left:50%;top:26%;margin-left:-450px;background:radial-gradient(closest-side,rgba(199,154,62,.34),rgba(199,154,62,0))}
+.h-taller .luz::after{width:1100px;height:700px;left:50%;top:-34%;margin-left:-550px;background:radial-gradient(closest-side,rgba(122,18,37,.75),rgba(122,18,37,0))}
+.h-taller h1{max-width:900px;margin:0 auto}
+.h-taller .lead{color:rgba(255,255,255,.8);max-width:620px;margin:24px auto 0;text-wrap:balance}
+.h-taller .cta{justify-content:center}
+.h-taller .chico{color:rgba(255,255,255,.68)}
+.escena{--v:1;position:relative;margin-top:64px;perspective:1500px}
+.pantalla{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 50px 120px -20px rgba(0,0,0,.8);transform-origin:50% 0;transform:rotateX(calc((1 - var(--v))*26deg)) scale(calc(.9 + var(--v)*.1))}
+.pantalla img{width:100%}
+.giro{position:absolute;right:24px;bottom:-26px;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 18px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;box-shadow:0 20px 50px -10px rgba(0,0,0,.6);text-align:left}
+.giro i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(199,154,62,.22)}
+.giro span{display:block}
+.giro small{display:block;font-weight:500;font-size:.8125rem;color:var(--ink3);line-height:1.2}
 
-/* Puntos cortos */
-.puntos{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:40px}
-.puntos li{border-top:2px solid var(--gold);padding-top:16px}
-.puntos p{color:var(--ink2);font-size:.96875rem;line-height:1.5;margin-top:6px}
+/* Punto de venta: vino, la pantalla de cobro flota de lado */
+.h-venta{padding:88px 0 96px;color:#fff;background:#4a0915}
+.h-venta .luz::before{width:900px;height:900px;right:-240px;top:-260px;background:radial-gradient(closest-side,rgba(199,154,62,.42),rgba(199,154,62,0))}
+.h-venta .luz::after{width:1000px;height:800px;left:-360px;bottom:-420px;background:radial-gradient(closest-side,rgba(168,28,55,.8),rgba(168,28,55,0))}
+.h-venta .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.h-venta .lead{color:rgba(255,255,255,.84);max-width:520px;margin-top:24px}
+.h-venta .chico{color:rgba(255,255,255,.78)}
+.flota{--v:0;position:relative;perspective:1400px;padding:0 34px 0 30px}
+.flota .pantalla{max-width:390px;margin:0 auto;border-radius:28px;transform-origin:50% 50%;transform:rotateY(calc(-16deg + var(--v)*16deg)) rotateX(calc(7deg - var(--v)*7deg));box-shadow:0 60px 110px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.2)}
+.ficha{position:absolute;padding:14px 18px;border-radius:18px;background:#fff;color:var(--ink);font-weight:600;font-size:.9375rem;line-height:1.3;box-shadow:0 26px 50px -14px rgba(0,0,0,.6)}
+.ficha small{display:block;font-weight:500;font-size:.8125rem;color:var(--ink3)}
+.ficha--a{left:-116px;top:44%;transform:translateY(calc(var(--v)*-34px))}
+.ficha--b{right:0;bottom:13%;transform:translateY(calc(var(--v)*40px))}
+.ficha--b b{color:#a3341f}
+.aviso{background:var(--crema);padding:20px 0;font-size:1rem;color:var(--ink2);text-align:center}
 
-/* Precios */
-.planes{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
-.planes li{padding:28px 26px}
-.planes li+li{border-left:1px solid var(--line)}
-.planes b{display:block;font-size:2rem;letter-spacing:-.03em;line-height:1.1;margin:8px 0 10px;font-variant-numeric:tabular-nums}
+/* Cambio de sistema: crema, StorePhone se desliza encima de lo de hoy */
+.h-cambio{padding:88px 0 112px;background:var(--crema)}
+.h-cambio .luz::before{width:900px;height:900px;right:-280px;top:-200px;background:radial-gradient(closest-side,rgba(199,154,62,.3),rgba(199,154,62,0))}
+.h-cambio .wrap{display:grid;grid-template-columns:1.16fr .84fr;gap:56px;align-items:center}
+.h-cambio h1{font-size:clamp(2.35rem,5.4vw,4.1rem)}
+.h-cambio .lead{color:var(--ink2);max-width:520px;margin-top:24px}
+.relevo{--v:1;position:relative;padding:0 0 74px 0}
+.viejo,.nuevo{border-radius:20px;overflow:hidden;background:#fff}
+.viejo{width:86%;border:1px solid #ddd2bd;background:#f1e9d8;padding:16px;transform:translateX(calc(var(--v)*-8px)) scale(calc(1 - var(--v)*.03));transform-origin:0 0}
+.viejo em,.nuevo em{display:block;font-style:normal;font-weight:600;font-size:.875rem;letter-spacing:-.005em}
+.viejo em{color:#665a45;margin-bottom:14px}
+.rejas{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:9px}
+.rejas i{height:19px;border-radius:5px;background:#dfd3bb}
+.rejas i:nth-child(3n+1){background:#d6c8ab}
+.nuevo{position:absolute;right:0;bottom:0;width:84%;box-shadow:0 40px 80px -24px rgba(74,50,10,.5),0 0 0 1px rgba(122,18,37,.1);transform:translate(calc((1 - var(--v))*14px),calc((1 - var(--v))*56px))}
+.nuevo em{display:flex;justify-content:space-between;padding:13px 18px;background:var(--wine);color:#fff}
+.nuevo img{width:100%}
+
+/* ===== Recorrido de la reparación (taller) ===== */
+.camino{--v:1;background:var(--noche);color:#fff;padding:96px 0 140px}
+.camino .intro p,.noche .intro p{color:rgba(255,255,255,.76)}
+.viaje{position:relative;margin-top:56px;padding-top:66px}
+.orden{position:absolute;top:0;left:calc(var(--v)*87.5%);transform:translateX(calc(var(--v)*-40%));width:214px;padding:10px 16px;border-radius:14px;background:var(--gold-cl);color:#241603;font-weight:600;font-size:.9375rem;line-height:1.25}
+.orden small{display:block;font-weight:500;font-size:.8125rem;color:#4c3508}
+.ruta{position:relative;display:grid;grid-template-columns:repeat(8,1fr)}
+.ruta::before,.ruta::after{content:"";position:absolute;left:0;top:9px;height:2px;width:calc(87.5% + 10px);background:rgba(255,255,255,.16)}
+.ruta::after{background:linear-gradient(90deg,var(--wine),var(--gold) 55%,var(--gold-cl));transform:scaleX(var(--v));transform-origin:0 0}
+.ruta li{position:relative;z-index:1;padding:40px 14px 0 0;font-weight:600;font-size:1rem;line-height:1.25;transition:color .5s var(--out)}
+.ruta li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--gold-cl);border:5px solid var(--noche);box-shadow:0 0 0 2px var(--gold-cl);transition:background-color .5s,box-shadow .5s,transform .6s var(--sale)}
+.mov .ruta li:not(.on){color:rgba(255,255,255,.6)}
+.mov .ruta li:not(.on)::before{background:var(--noche);box-shadow:0 0 0 2px rgba(255,255,255,.3);transform:scale(.8)}
+
+/* ===== Tarjetas que se apilan ===== */
+.pila{display:grid;gap:24px;margin-top:64px}
+.panel{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;border-radius:36px;overflow:hidden;background:var(--soft);padding:0 72px;min-height:560px}
+.panel h2{font-size:clamp(1.85rem,3.6vw,2.875rem)}
+.panel p{color:var(--ink2);margin-top:18px;font-size:1.125rem;line-height:1.5}
+.panel--crema{background:var(--crema)}
+.panel--vino{background:var(--wine-osc);color:#fff}
+.panel--vino p{color:rgba(255,255,255,.82)}
+.panel--noche{background:var(--noche);color:#fff}
+.panel--noche p{color:rgba(255,255,255,.78)}
+.panel .txt{padding:56px 0}
+.panel .foto{align-self:end;justify-self:center;width:100%;max-width:400px;margin-top:64px;border-radius:26px 26px 0 0;overflow:hidden;background:#fff;box-shadow:0 -10px 70px -10px rgba(42,9,16,.35)}
+.panel .foto img{width:100%}
+.panel .foto--ancha{align-self:center;max-width:none;margin:64px 0;border-radius:22px;width:calc(100% + 40px)}
+.lista{margin-top:26px}
+.lista li{position:relative;padding:13px 0 13px 34px;border-top:1px solid rgba(20,16,17,.12);font-weight:500}
+.lista li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:7px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+.panel--noche .lista li,.panel--vino .lista li{border-color:rgba(255,255,255,.18)}
+@media (min-width:901px) and (min-height:700px){
+  .pila{gap:32px}
+  .panel{position:sticky;top:84px;height:min(620px,calc(100vh - 124px));min-height:0;box-shadow:0 -14px 50px -20px rgba(20,16,17,.28)}
+  .panel:nth-child(2){top:98px}
+  .panel:nth-child(3){top:112px}
+}
+
+/* ===== Mosaico de funciones ===== */
+.mosaico{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.mosaico li{padding:28px 26px 30px;border-radius:26px;background:var(--soft);transition:background-color .35s var(--out),transform .5s var(--sale)}
+.mosaico li:hover{background:var(--crema);transform:translateY(-4px)}
+.mosaico svg{width:34px;height:34px;fill:none;stroke:var(--wine);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:44px}
+.mosaico p{color:var(--ink2);font-size:1rem;line-height:1.45;margin-top:8px}
+
+/* ===== Foto grande sobre negro ===== */
+.noche{position:relative;isolation:isolate;background:var(--noche);color:#fff;overflow:hidden}
+.noche .luz::before{width:1000px;height:640px;left:50%;bottom:-160px;margin-left:-500px;background:radial-gradient(closest-side,rgba(199,154,62,.3),rgba(199,154,62,0))}
+.noche .escena{margin-top:56px}
+.noche .pantalla{transform-origin:50% 100%;transform:translateY(calc((1 - var(--v))*50px)) scale(calc(.84 + var(--v)*.16))}
+
+/* ===== Cambio: pasos y respuestas ===== */
+.pasos{--v:1;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px;counter-reset:p}
+.pasos::before,.pasos::after{content:"";position:absolute;left:0;top:27px;width:100%;height:2px;background:var(--line)}
+.pasos::after{background:linear-gradient(90deg,var(--gold),var(--wine));transform:scaleX(var(--v));transform-origin:0 0}
+.pasos li{position:relative;z-index:1;counter-increment:p}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--wine);color:#fff;font-size:1.375rem;font-weight:700;box-shadow:0 0 0 10px #fff;margin-bottom:26px;transition:background-color .5s,color .5s}
+.mov .pasos li:not(.on)::before{background:#efe7da;color:var(--wine)}
+.pasos p{color:var(--ink2);margin-top:8px}
+.tabla{width:100%;border-collapse:collapse;margin-top:52px}
+.tabla th,.tabla td{text-align:left;vertical-align:baseline;padding:26px 0;border-top:1px solid #e2d8c5}
+.tabla th{width:44%;padding-right:40px;font-weight:600;font-size:1.25rem;letter-spacing:-.02em;line-height:1.25}
+.tabla td{position:relative;color:var(--ink2);padding-left:132px}
+.tabla strong{color:var(--ink)}
+.tabla .r{position:absolute;left:0;top:21px;min-width:104px;padding:5px 14px;border-radius:999px;text-align:center;background:var(--wine);color:#fff;font-size:.9375rem}
+.tabla .r--medio{background:var(--gold-cl);color:#2b1b04}
+.tabla .r--no{background:var(--ink);color:#fff}
+.crema{background:var(--crema)}
+.pegada{padding-top:0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.carta{display:flex;flex-direction:column;justify-content:space-between;border-radius:36px;overflow:hidden;background:var(--soft);padding:52px 0 0 48px}
+.carta--vino{background:var(--wine-osc);color:#fff}
+.carta .txt{padding-right:48px}
+.carta h2{font-size:clamp(1.75rem,3vw,2.5rem)}
+.carta p{color:var(--ink2);margin-top:14px}
+.carta--vino p{color:rgba(255,255,255,.84)}
+.carta .foto{margin-top:44px;border-radius:22px 0 0 0;overflow:hidden;background:#fff;box-shadow:0 -10px 60px -10px rgba(42,9,16,.35)}
+.carta .foto img{width:100%}
+
+/* ===== Precios ===== */
+.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.planes li{display:flex;flex-direction:column;padding:36px 34px 40px;border-radius:32px;background:var(--soft);min-height:330px;transition:transform .5s var(--sale),box-shadow .5s var(--sale)}
+.planes li:hover{transform:translateY(-6px);box-shadow:0 34px 60px -30px rgba(42,9,16,.45)}
+.planes li:nth-child(2){background:var(--wine);color:#fff}
+.planes li:nth-child(3){background:var(--noche);color:#fff}
+.planes h3{font-size:1.375rem}
+.planes b{display:block;font-size:clamp(2.75rem,5vw,3.75rem);letter-spacing:-.055em;line-height:1;margin:auto 0 18px;padding-top:44px;font-variant-numeric:tabular-nums}
 .planes b small{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--ink3)}
-.planes p{color:var(--ink2);font-size:.96875rem}
+.planes li:nth-child(n+2) b small,.planes li:nth-child(n+2) p{color:rgba(255,255,255,.84)}
+.planes p{color:var(--ink2);line-height:1.45;min-height:4.4em}
+#planes .chico{margin-top:28px}
 
-/* Preguntas */
-.faq{max-width:760px;margin-top:28px}
-.faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:600}
+/* ===== Preguntas ===== */
+.dudas .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.dudas{background:var(--crema)}
+.dudas h2{position:sticky;top:110px}
+.faq details{border-top:1px solid #e0d5c0}
+.faq details:last-child{border-bottom:1px solid #e0d5c0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-weight:600;font-size:1.25rem;letter-spacing:-.02em;line-height:1.25;transition:color .2s}
+.faq summary:hover{color:var(--wine)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:9px;height:9px;margin:6px 6px 0 0;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s var(--out)}
-.faq details[open] summary::after{transform:translateY(4px) rotate(225deg)}
-.faq p{color:var(--ink2);padding:0 32px 20px 0}
+.faq summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(var(--wine),var(--wine)) center/14px 2px no-repeat,linear-gradient(var(--wine),var(--wine)) center/2px 14px no-repeat,#fff;transition:transform .5s var(--sale)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq p{color:var(--ink2);padding:0 56px 28px 0}
+.faq details::details-content{height:0;overflow:clip;transition:height .5s var(--sale),content-visibility .5s allow-discrete}
+.faq details[open]::details-content{height:auto}
 
-/* Cierre */
-.cierre{background:var(--wine);color:#fff}
-.cierre .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.cierre p{color:rgba(255,255,255,.82);margin-top:10px}
-.cierre :focus-visible,.noche :focus-visible{outline-color:var(--gold)}
+/* ===== Final ===== */
+.cierre{position:relative;isolation:isolate;overflow:hidden;background:var(--wine-osc);color:#fff;padding:150px 0 160px;text-align:center}
+.cierre .luz::before{width:1000px;height:760px;left:50%;top:-300px;margin-left:-760px;background:radial-gradient(closest-side,rgba(190,34,64,.8),rgba(190,34,64,0))}
+.cierre .luz::after{width:900px;height:720px;left:50%;bottom:-340px;margin-left:-160px;background:radial-gradient(closest-side,rgba(199,154,62,.5),rgba(199,154,62,0))}
+.cierre h2{font-size:clamp(2.5rem,7.4vw,5.5rem);line-height:.98;letter-spacing:-.05em;max-width:900px;margin:0 auto}
+.cierre p{color:rgba(255,255,255,.86);margin:22px auto 0;font-size:1.1875rem;max-width:560px}
+.chat{max-width:430px;margin:52px auto 30px;text-align:left}
+.chat .burbuja{position:relative;margin:0;padding:18px 22px;border-radius:24px 24px 6px 24px;background:#fff;color:var(--ink);font-size:1.125rem;line-height:1.4;font-weight:500;box-shadow:0 34px 70px -22px rgba(0,0,0,.6);transform-origin:100% 100%}
+.cierre .nota{font-size:.9375rem;margin-top:20px;color:rgba(255,255,255,.8)}
+.cierre .btn{min-height:62px;padding:18px 36px;font-size:1.1875rem}
+.cierre :focus-visible,.noche :focus-visible,.camino :focus-visible,.p-taller .hero :focus-visible,.p-tienda .hero :focus-visible{outline-color:var(--gold-cl)}
 
-/* Pie */
-.pie{padding:28px 0 32px;background:var(--ink);color:rgba(255,255,255,.7);font-size:.875rem}
-.pie .wrap{display:flex;flex-wrap:wrap;gap:10px 24px}
-.pie .wrap+.wrap{margin-top:14px}
-.pie a{color:var(--gold);text-decoration-color:rgba(199,154,62,.45);text-underline-offset:3px}
-.pie a:hover{color:#fff}
-.pie :focus-visible{outline-color:var(--gold)}
+/* ===== Pie ===== */
+.pie{position:relative;overflow:hidden;padding:72px 0 0;background:var(--noche);color:rgba(255,255,255,.7);font-size:.9375rem}
+.pie .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.pie .marca{color:#fff;font-weight:600;font-size:1.25rem;letter-spacing:-.02em;line-height:1.3;max-width:300px}
+.pie .marca img{height:44px;width:auto;margin-bottom:20px;filter:brightness(0) invert(1)}
+.pie nav{display:grid;gap:12px;align-content:start}
+.pie a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .2s;justify-self:start;padding:2px 0}
+.pie a:hover{color:var(--gold-cl)}
+.pie :focus-visible{outline-color:var(--gold-cl)}
+.pie .wrap+.wrap{display:block}.pie .fin{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.pie::after{content:"StorePhone";content:"StorePhone" / "";display:block;margin:34px 0 -.14em;text-align:center;font-weight:700;font-size:17.6vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap;color:transparent;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.01));-webkit-background-clip:text;background-clip:text}
 .barra{display:none}
 
-/* ===== Talleres: portada clara, con el tablero de reparaciones ===== */
-.h-taller{padding:76px 0 0;text-align:center;background:radial-gradient(70% 55% at 50% 0%,rgba(122,18,37,.08),rgba(122,18,37,0) 70%),linear-gradient(#fff 72%,var(--soft) 72%)}
-.h-taller h1{max-width:800px;margin:0 auto}
-.h-taller .lead{font-size:clamp(1.0625rem,2.2vw,1.25rem);color:var(--ink2);max-width:620px;margin:18px auto 0;text-wrap:balance}
-.h-taller .cta{justify-content:center}
-.h-taller .marco{margin-top:52px;text-align:left}
-.ruta{display:grid;grid-template-columns:repeat(8,1fr);margin-top:44px}
-.ruta li{position:relative;padding:26px 10px 0 0;font-weight:600;font-size:.9375rem;line-height:1.3}
-.ruta li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
-.ruta li::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
-.ruta li:last-child::before{display:none}
-.ruta li:last-child::after{background:var(--wine);border-color:var(--wine)}
-
-/* ===== Punto de venta: portada oscura, con el cobro a un lado ===== */
-.h-venta{padding:72px 0 0;color:#fff;background:radial-gradient(60% 90% at 88% 10%,rgba(199,154,62,.2),rgba(199,154,62,0) 70%),linear-gradient(160deg,var(--wine-osc),var(--wine-noche) 70%);background-color:var(--wine-noche);overflow:hidden}
-.h-venta .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
-.h-venta .lead{font-size:clamp(1.0625rem,2.2vw,1.25rem);color:rgba(255,255,255,.82);max-width:520px;margin-top:18px}
-.h-venta .chico{color:rgba(255,255,255,.7)}
-.h-venta .foto{align-self:end;max-height:520px;overflow:hidden;border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -10px 60px rgba(0,0,0,.35)}
-.h-venta .txt{padding-bottom:72px}
-.aviso{border-bottom:1px solid var(--line);background:var(--crema);padding:16px 0;font-size:.96875rem;color:var(--ink2)}
-
-/* ===== Cambio de sistema: portada crema, a la izquierda, con los pasos ===== */
-.h-cambio{padding:84px 0 72px;background:var(--crema)}
-.h-cambio h1{max-width:820px}
-.h-cambio .lead{font-size:clamp(1.0625rem,2.2vw,1.3125rem);color:var(--ink2);max-width:600px;margin-top:20px}
-.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px;counter-reset:p}
-.pasos li{counter-increment:p;border-top:1px solid #dccfb5;padding-top:18px}
-.pasos li::before{content:counter(p);display:block;font-size:2.25rem;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--wine);margin-bottom:14px}
-.pasos p{color:var(--ink2);font-size:.96875rem;margin-top:6px}
-.tabla{width:100%;border-collapse:collapse;margin-top:32px}
-.tabla th,.tabla td{text-align:left;vertical-align:top;padding:18px 0;border-top:1px solid var(--line)}
-.tabla tr:last-child th,.tabla tr:last-child td{border-bottom:1px solid var(--line)}
-.tabla th{width:42%;padding-right:32px;font-weight:600}
-.tabla td{color:var(--ink2)}
-.tabla strong{color:var(--ink)}
-.noche{background:var(--ink);color:#fff}
-.noche .intro p{color:rgba(255,255,255,.72)}
-.noche .marco{border-color:rgba(255,255,255,.14);margin-top:40px}
-
-@media (max-width:900px){
+@media (max-width:1180px){.ficha--a{left:0;top:-14px}}
+@media (max-width:1000px){
   .nav{display:none}.hdr__entrar{margin-left:auto}
-  .dos,.h-venta .wrap{gap:40px}
-  .puntos,.pasos{grid-template-columns:1fr 1fr}
-  .ruta{grid-template-columns:repeat(4,1fr);row-gap:28px}
+  .panel{padding:0 40px;gap:36px}
+  .mosaico{grid-template-columns:1fr 1fr}
+  .mosaico svg{margin-bottom:28px}
+  .ruta{grid-template-columns:repeat(4,1fr);row-gap:44px}
+  .ruta::before,.ruta::after,.orden{display:none}
+  .viaje{padding-top:0}
+  .pasos{grid-template-columns:1fr 1fr;row-gap:48px}
+  .pasos::before,.pasos::after{display:none}
+  .h-venta .wrap,.h-cambio .wrap{gap:36px}
+  .planes li{padding:30px 26px 32px}
 }
-@media (max-width:720px){
-  .dos,.h-venta .wrap{grid-template-columns:1fr}
-  .dos--inv>:first-child{order:0}
-  .dos+.dos{margin-top:64px}
-  .planes{grid-template-columns:1fr}
-  .planes li+li{border-left:0;border-top:1px solid var(--line)}
-  .h-venta .txt{padding-bottom:0}
-  .h-venta .foto{max-height:380px;margin:0 12px}
+@media (max-width:760px){
+  .h-venta .wrap,.h-cambio .wrap,.par,.dudas .wrap{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr;gap:0;padding:0 28px;min-height:0;border-radius:30px}
+  .panel .txt{padding:44px 0 0}
+  .panel .foto{margin-top:36px;max-width:340px}
+  .panel .foto--ancha{margin:36px 0 40px;width:100%;max-width:none}
+  .planes{grid-template-columns:1fr;gap:14px}
+  .planes li{min-height:0}
+  .planes p{min-height:0}
+  .dudas .wrap{gap:36px}
+  .dudas h2{position:static}
+  .pie .wrap{grid-template-columns:1fr 1fr;gap:40px 24px}
+  .pie .marca{grid-column:1/-1}
 }
 @media (max-width:600px){
-  .solo-pc{display:none}
-  section{padding:56px 0}
-  .h-taller{padding:40px 0 0}
-  .h-taller .marco{margin:36px auto 0;max-width:330px}
-  .h-venta{padding:44px 0 0}
-  .h-cambio{padding:48px 0 48px}
-  .cta{gap:10px;margin-top:22px}
+  .solo-pc{display:none!important}
+  .panel:has(.solo-pc) .txt{padding-bottom:40px}
+  .wrap{padding:0 20px}
+  section{padding:88px 0}
+  .intro p{font-size:1.0625rem}
+  .cta{gap:6px;margin-top:28px}
   .cta .btn{width:100%}
-  .puntos,.pasos{grid-template-columns:1fr;gap:24px}
-  .pasos{margin-top:40px}
-  .ruta{grid-template-columns:1fr;row-gap:0;margin-top:28px}
-  .ruta li{padding:0 0 22px 30px;font-size:1rem}
-  .ruta li::before{left:6px;right:auto;top:4px;bottom:-4px;width:2px;height:auto}
-  .ruta li::after{top:4px}
+  .cta .btn--liga{min-height:46px}
+  .chico{margin-top:14px}
+  .h-taller{padding:52px 0 60px}
+  .escena{margin-top:40px}
+  .h-taller .escena{max-width:320px;margin-inline:auto}
+  .h-taller .pantalla{border-radius:24px}
+  .giro{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
+  .camino{padding:56px 0 96px}
+  .viaje{margin-top:44px}
+  .ruta{grid-template-columns:1fr;row-gap:0}
+  .ruta::before,.ruta::after{display:block;left:9px;top:10px;width:2px;height:calc(100% - 44px)}
+  .ruta::after{background:linear-gradient(var(--wine),var(--gold) 55%,var(--gold-cl));transform:scaleY(var(--v))}
+  .ruta li{padding:0 0 34px 44px;font-size:1.375rem;letter-spacing:-.025em;line-height:1.1}
+  .ruta li:last-child{padding-bottom:10px}
+  .h-venta{padding:52px 0 72px}
+  .h-venta .luz::before{width:620px;height:620px;right:-330px;top:auto;bottom:-60px}
+  .flota{margin-top:12px;padding:0 14px}
+  .flota .pantalla{max-width:290px}
+  .h-cambio{padding:52px 0 80px}
+  .relevo{margin-top:8px}
+  .pila{margin-top:44px;margin-inline:-8px}
+  .mosaico{grid-template-columns:1fr;gap:12px;margin-top:40px}
+  .mosaico li{display:grid;grid-template-columns:34px 1fr;column-gap:20px;padding:24px 22px}
+  .mosaico svg{grid-row:1/3;margin:2px 0 0}
+  .noche .escena{margin:40px -8px 0}
+  .pasos{grid-template-columns:1fr;row-gap:0;margin-top:44px}
+  .pasos::before,.pasos::after{display:block;left:21px;top:0;width:2px;height:calc(100% - 70px)}
+  .pasos::after{background:linear-gradient(var(--gold),var(--wine));transform:scaleY(var(--v))}
+  .pasos li{padding:4px 0 40px 68px}
+  .pasos li:last-child{padding-bottom:0}
+  .pasos li::before{position:absolute;left:0;top:0;width:44px;height:44px;font-size:1.125rem;box-shadow:0 0 0 7px #fff}
   .tabla,.tabla tbody,.tabla tr,.tabla th,.tabla td{display:block;width:100%}
-  .tabla th{padding:16px 0 4px}
-  .tabla td{border-top:0;padding:0 0 16px}
-  .tabla tr:last-child th{border-bottom:0}
+  .tabla{margin-top:36px}
+  .tabla th{padding:24px 0 12px;font-size:1.1875rem}
+  .tabla td{border-top:0;padding:4px 0 28px 118px}
+  .tabla .r{top:0;min-width:98px}
+  .par{margin-inline:-8px}
+  .carta{border-radius:30px;padding:40px 0 0 26px}
+  .carta .txt{padding-right:26px}
+  .carta .foto{margin-top:32px}
+  .faq summary{font-size:1.125rem;padding:22px 0}
+  .faq p{padding-right:16px}
+  .cierre{padding:104px 0 112px}
+  .chat{margin-top:40px}
+  .cierre .btn{width:100%;padding-inline:18px;font-size:1.125rem}
   .hdr__pedir{display:none}
-  .barra{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
-  .barra .btn{pointer-events:auto;box-shadow:0 2px 6px rgba(122,18,37,.25),0 10px 28px rgba(17,17,17,.2)}
-  .pie{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .barra{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 16px calc(14px + env(safe-area-inset-bottom));pointer-events:none;transition:opacity .35s var(--out),transform .5s var(--sale),visibility .35s}
+  .barra .btn{pointer-events:auto;box-shadow:0 4px 10px rgba(122,18,37,.3),0 16px 36px rgba(17,17,17,.32)}
+  .barra.fuera{opacity:0;visibility:hidden;transform:translateY(24px)}
+  .pie{padding-top:60px}
+  .pie::after{margin-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .barra-lista .pie::after{margin-bottom:-.14em}
 }
+
+/* ===== Movimiento ===== */
 @keyframes barra{from{opacity:0;transform:translateY(12px);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
+@keyframes entra{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes deriva{from{transform:translate3d(-5%,-3%,0) scale(1)}to{transform:translate3d(8%,6%,0) scale(1.14)}}
+@keyframes late{50%{box-shadow:0 0 0 9px rgba(199,154,62,0)}}
+@keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .lead,.hero .cta,.hero .chico{animation:entra 1s var(--sale) both}
+  .hero .lead{animation-delay:.09s}.hero .cta{animation-delay:.17s}.hero .chico{animation-delay:.24s}
+  .hero .escena,.hero .flota,.hero .relevo{animation:entra 1.3s .18s var(--sale) both}
+  .giro,.ficha{animation:aparece .9s .9s var(--out) both}.ficha--b{animation-delay:1.15s}
+  .giro i{animation:late 2.4s 2s ease-out infinite}
+  .cierre .luz::before,.h-venta .luz::before{animation:deriva 16s ease-in-out infinite alternate}
+  .cierre .luz::after,.h-taller .luz::before{animation:deriva 20s ease-in-out infinite alternate-reverse}
+  .mov [data-r]{opacity:0;transform:translateY(38px);transition:opacity .9s var(--out),transform 1.1s var(--sale);transition-delay:calc(var(--d,0)*90ms)}
+  .mov [data-r=foto]{transform:translateY(70px) scale(.95)}
+  .mov [data-r=globo]{transform:translateY(16px) scale(.72);transition-delay:.3s}
+  .mov [data-r].ya{opacity:1;transform:none}
+  .mov .mosaico svg *{stroke-dasharray:1;stroke-dashoffset:1}
+  .mov .mosaico .ya svg *{animation:traza 1.3s calc(.25s + var(--d,0)*90ms) var(--out) forwards}
   @supports (animation-timeline:scroll()){.barra .btn{animation:barra var(--out) both;animation-timeline:scroll();animation-range:220px 420px}}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{.barra{display:none!important}.hdr{position:static}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,*::details-content{transition:none!important;animation:none!important}.flota{--v:1}}
+@media print{.barra{display:none!important}.hdr,.panel{position:static}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18555345517"></script>
 <script src="/etiqueta-google.js?v=3" defer></script>
 </head>
-<body>
+<body class="p-taller">
 <header class="hdr">
   <div class="wrap">
     <a class="brand" href="/" aria-label="StorePhone por Neron, inicio">
@@ -233,101 +404,110 @@ section{padding:80px 0}
 </header>
 <main>
 <section class="h-taller hero">
+  <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
     <h1>El sistema para tu taller de reparación de celulares</h1>
     <p class="lead">Recibe el equipo, asígnalo a un técnico y entrégalo a tiempo. Sabes en qué va cada reparación sin andar preguntando.</p>
     <div class="cta">
-      <a class="btn btn--vino" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Probar gratis por WhatsApp</a>
-      <a class="btn btn--line" href="#planes">Ver precios</a>
+      <a class="btn btn--claro" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Probar gratis por WhatsApp</a>
+      <a class="btn btn--liga" href="#planes">Ver precios</a>
     </div>
     <p class="chico">30 días gratis. Después, desde $550 al mes con IVA.</p>
-    <div class="marco">
-      <picture>
+    <div class="escena" data-v="0.85,0.12">
+      <div class="pantalla"><picture>
         <source media="(max-width:600px)" srcset="/programa/paginas/taller-recibida.webp" width="900" height="1186">
         <img src="/programa/paginas/taller-lista.webp" width="1600" height="745" alt="Reparaciones en StorePhone, con folio, cliente, equipo y fecha de entrega" fetchpriority="high" decoding="async">
-      </picture>
+      </picture></div>
+      <div class="giro" aria-hidden="true"><i></i><span><small>Samsung Galaxy A54</small>Listo para entrega</span></div>
     </div>
   </div>
 </section>
 
-<section class="soft" id="estados">
+<section class="camino" id="estados">
   <div class="wrap">
-    <div class="intro">
+    <div class="intro" data-r>
       <h2>Cada equipo, en su lugar</h2>
       <p>Cambias el estado y todo el taller lo ve. Busca por cliente, folio o IMEI, o filtra por técnico y prioridad.</p>
     </div>
-    <ol class="ruta">
-      <li>Recibido</li><li>En diagnóstico</li><li>Esperando autorización</li><li>En espera de piezas</li><li>En reparación</li><li>En pruebas</li><li>Listo para entrega</li><li>Entregado</li>
-    </ol>
+    <div class="viaje" data-v="0.78,0.42,0.55">
+      <div class="orden" aria-hidden="true"><small>REP-00004</small>Samsung Galaxy A54</div>
+      <ol class="ruta">
+        <li data-paso>Recibido</li><li data-paso>En diagnóstico</li><li data-paso>Esperando autorización</li><li data-paso>En espera de piezas</li><li data-paso>En reparación</li><li data-paso>En pruebas</li><li data-paso>Listo para entrega</li><li data-paso>Entregado</li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section id="recepcion">
   <div class="wrap">
-    <div class="dos">
-      <div>
-        <h2>Al recibirlo, todo queda anotado</h2>
-        <p>Así no hay discusiones cuando el cliente regresa por su equipo.</p>
-        <ul class="lista">
-          <li>La falla, como la cuenta el cliente</li>
-          <li>Contraseña, PIN o patrón</li>
-          <li>Funda, cargador, SIM y lo que haya dejado</li>
-          <li>Fecha de entrega, o «espera pieza»</li>
-        </ul>
-        <p>Imprimes el ticket del cliente y la etiqueta del equipo, o mandas el ticket por WhatsApp.</p>
-      </div>
-      <div class="pieza solo-pc"><img src="/programa/paginas/taller-recibida.webp" width="900" height="1186" loading="lazy" decoding="async" alt="Reparación recibida: folio, cliente, equipo, fecha de entrega, anticipo y lo que resta"></div>
-    </div>
-    <div class="dos dos--inv">
-      <div>
-        <h2>Sabes qué cobras y por qué</h2>
-        <p>El diagnóstico, la mano de obra y cada refacción quedan en la misma orden, con el total y lo que falta por pagar.</p>
-        <p>Si la refacción es de tu inventario, se descuenta sola. Si la compraste para ese equipo, también la anotas.</p>
-      </div>
-      <div class="pieza pieza--ancha"><picture><source media="(max-width:600px)" srcset="/programa/paginas/taller-cobro-cel.webp" width="800" height="232"><img src="/programa/paginas/taller-cobro.webp" width="1200" height="747" loading="lazy" decoding="async" alt="Orden de reparación con el diagnóstico, el técnico y el precio estimado"></picture></div>
-    </div>
-    <div class="dos">
-      <div>
-        <h2>Al entregar, el dinero entra a tu caja</h2>
-        <p>Cobras lo que resta en efectivo, tarjeta, transferencia, pago mixto o dólares. Aparece en tu corte del día, junto con lo que vendiste.</p>
-      </div>
-      <div class="pieza"><img src="/programa/paginas/taller-pago.webp" width="900" height="1006" loading="lazy" decoding="async" alt="Pago registrado de una reparación, con saldo en ceros"></div>
+    <div class="intro" data-r><h2>De la mano del cliente a tu caja</h2></div>
+    <div class="pila">
+      <article class="panel panel--crema">
+        <div class="txt">
+          <h2>Al recibirlo, todo queda anotado</h2>
+          <ul class="lista">
+            <li>La falla, como la cuenta el cliente</li>
+            <li>Contraseña, PIN o patrón</li>
+            <li>Funda, cargador, SIM y lo que haya dejado</li>
+            <li>Fecha de entrega, o «espera pieza»</li>
+          </ul>
+          <p>Imprimes el ticket del cliente y la etiqueta del equipo, o mandas el ticket por WhatsApp.</p>
+        </div>
+        <div class="foto solo-pc" data-r="foto"><img src="/programa/paginas/taller-recibida.webp" width="900" height="1186" loading="lazy" decoding="async" alt="Reparación recibida: folio, cliente, equipo, fecha de entrega, anticipo y lo que resta"></div>
+      </article>
+      <article class="panel">
+        <div class="txt">
+          <h2>Sabes qué cobras y por qué</h2>
+          <p>El diagnóstico, la mano de obra y cada refacción quedan en la misma orden, con el total y lo que falta por pagar.</p>
+          <p>Si la refacción es de tu inventario, se descuenta sola. Si la compraste para ese equipo, también la anotas.</p>
+        </div>
+        <div class="foto foto--ancha" data-r="foto"><picture><source media="(max-width:600px)" srcset="/programa/paginas/taller-cobro-cel.webp" width="800" height="232"><img src="/programa/paginas/taller-cobro.webp" width="1200" height="747" loading="lazy" decoding="async" alt="Orden de reparación con el diagnóstico, el técnico y el precio estimado"></picture></div>
+      </article>
+      <article class="panel panel--vino">
+        <div class="txt">
+          <h2>Al entregar, el dinero entra a tu caja</h2>
+          <p>Cobras lo que resta en efectivo, tarjeta, transferencia, pago mixto o dólares. Aparece en tu corte del día, junto con lo que vendiste.</p>
+        </div>
+        <div class="foto" data-r="foto"><img src="/programa/paginas/taller-pago.webp" width="900" height="1006" loading="lazy" decoding="async" alt="Pago registrado de una reparación, con saldo en ceros"></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="soft" id="incluye">
+<section class="pegada" id="incluye">
   <div class="wrap">
-    <h2>Y si también vendes, ya lo tienes</h2>
-    <ul class="puntos">
-      <li><h3>Fundas, micas y equipos</h3><p>Vendes en la misma caja y tu inventario se actualiza.</p></li>
-      <li><h3>Garantías</h3><p>Garantías, cambios y devoluciones, con el historial de cada equipo.</p></li>
-      <li><h3>Acceso para tu técnico</h3><p>Cajero, técnico y gerente: cada quien entra con su usuario.</p></li>
-      <li><h3>Sin instalar nada</h3><p>En la computadora del mostrador, en la tablet o en tu celular.</p></li>
+    <div class="intro" data-r><h2>Y si también vendes, ya lo tienes</h2></div>
+    <ul class="mosaico">
+      <li data-r style="--d:0"><svg viewBox="0 0 34 34" aria-hidden="true"><path pathLength="1" d="M5 12l12-7 12 7v13l-12 7-12-7z"/><path pathLength="1" d="M5 12l12 7 12-7"/><path pathLength="1" d="M17 19v13"/></svg><h3>Fundas, micas y equipos</h3><p>Vendes en la misma caja y tu inventario se actualiza.</p></li>
+      <li data-r style="--d:1"><svg viewBox="0 0 34 34" aria-hidden="true"><path pathLength="1" d="M17 4l11 4v8c0 7-4.500 11.500-11 14-6.500-2.500-11-7-11-14V8z"/><path pathLength="1" d="M12 17l4 4 7-8"/></svg><h3>Garantías</h3><p>Garantías, cambios y devoluciones, con el historial de cada equipo.</p></li>
+      <li data-r style="--d:2"><svg viewBox="0 0 34 34" aria-hidden="true"><circle pathLength="1" cx="17" cy="11" r="6"/><path pathLength="1" d="M5 30c0-7 5-11 12-11s12 4 12 11"/></svg><h3>Acceso para tu técnico</h3><p>Cajero, técnico y gerente: cada quien entra con su usuario.</p></li>
+      <li data-r style="--d:3"><svg viewBox="0 0 34 34" aria-hidden="true"><path pathLength="1" d="M19 22H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v1"/><path pathLength="1" d="M9 28h10"/><rect pathLength="1" x="22" y="13" width="9" height="16" rx="2.500"/></svg><h3>Sin instalar nada</h3><p>En la computadora del mostrador, en la tablet o en tu celular.</p></li>
     </ul>
   </div>
 </section>
 
 <section id="planes">
   <div class="wrap">
-    <div class="intro">
+    <div class="intro" data-r>
       <h2>30 días gratis. Después, tú eliges</h2>
       <p>Las reparaciones, sus anticipos y las garantías vienen en todos los planes.</p>
     </div>
+    <div data-r>
     <ul class="planes">
       <li><h3>Normal</h3><b>$550 <small>al mes</small></b><p>2 usuarios y 1 sucursal.</p></li>
       <li><h3>Premium</h3><b>$750 <small>al mes</small></b><p>5 usuarios y 1 sucursal. Suma apartados, comisiones, reportes de ganancia y auditoría.</p></li>
       <li><h3>Pro</h3><b><small>desde</small> $1,250 <small>al mes</small></b><p>Usuarios ilimitados y 2 sucursales. Suma traspasos y a Neri, tu ayudante con IA.</p></li>
     </ul>
+    </div>
     <p class="chico">Precios con IVA incluido y sin plazo forzoso. <a href="/#planes">Compara todo lo que trae cada plan</a>.</p>
   </div>
 </section>
 
 
-<section class="soft" id="preguntas">
+<section class="dudas" id="preguntas">
   <div class="wrap">
     <h2>Antes de empezar en tu taller</h2>
-    <div class="faq">
+    <div class="faq" data-r>
       <details><summary>¿Las reparaciones vienen en el plan de $550?</summary><p>Sí. Recepción, estados, diagnóstico, refacciones y entrega vienen en todos los planes. El Normal trae 2 usuarios, por ejemplo tú y tu técnico.</p></details>
       <details><summary>¿Le puedo avisar al cliente por WhatsApp?</summary><p>Sí. Desde la orden abres WhatsApp con ese cliente, y también le puedes mandar su ticket.</p></details>
       <details><summary>¿Funciona sin internet?</summary><p>En parte. Sin conexión puedes abrir la caja y cobrar en efectivo, a precio normal, lo que no lleva IMEI. Lo demás espera a que vuelva la red.</p></details>
@@ -338,24 +518,36 @@ section{padding:80px 0}
 </section>
 
 <section class="cierre" id="cierre">
+  <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
-    <div><h2>Registra tu primera reparación</h2><p>Escríbenos, te damos de alta y lo pruebas 30 días gratis.</p></div>
-    <a class="btn btn--claro" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Probar gratis por WhatsApp</a>
+    <div data-r><h2>Registra tu primera reparación</h2><p>Nos escribes, te damos de alta y lo pruebas 30 días gratis.</p></div>
+    <div class="chat" data-r="globo"><p class="burbuja" data-mensaje>Hola, quiero probar StorePhone para mi taller de reparación</p></div>
+    <div data-r><a class="btn btn--claro" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Probar gratis por WhatsApp</a>
+    <p class="nota">Tu mensaje ya va escrito. Solo dale enviar.</p></div>
   </div>
 </section>
+
 
 </main>
 <footer class="pie">
   <div class="wrap">
-    <span>© 2026 Neron Fix · México</span>
-    <a href="/privacidad/">Aviso de privacidad</a>
-    <a href="https://www.instagram.com/neron_fix" rel="noopener">Instagram @neron_fix</a>
-    <a href="https://www.youtube.com/@neronfix" rel="noopener">YouTube</a>
+    <p class="marca"><img src="/logo-oficial-cabecera.png" alt="" width="132" height="102" loading="lazy">StorePhone, hecho en México por Neron Fix.</p>
+    <nav aria-label="Más de StorePhone">
+      <a href="/">Inicio</a>
+      <a href="/punto-de-venta-para-celulares/">Punto de venta</a>
+<a href="/cambiar-de-sistema/">Cambiar de sistema</a>
+      <a href="/#planes">Comparar planes</a>
+    </nav>
+    <nav aria-label="Contacto">
+      <a href="https://www.instagram.com/neron_fix" rel="noopener">Instagram @neron_fix</a>
+      <a href="https://www.youtube.com/@neronfix" rel="noopener">YouTube</a>
+      <a href="/privacidad/">Aviso de privacidad</a>
+    </nav>
   </div>
-  <div class="wrap"><a href="/punto-de-venta-para-celulares/">Punto de venta</a>
-<a href="/cambiar-de-sistema/">Cambiar de sistema</a></div>
+  <div class="wrap"><p class="fin">© 2026 Neron Fix · México</p></div>
 </footer>
 <div class="barra"><a class="btn btn--vino" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Probar gratis por WhatsApp</a></div>
+<script src="/servicios.js?v=1" defer></script>
 <script src="/medicion.js?v=2" defer></script>
 </body>
 </html>
