@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema para taller de reparación de celulares | Neron Fix</title>
+<meta name="description" content="Programa para talleres de celulares: recibe equipos, asigna al técnico, sigue cada reparación y cobra al entregar. 30 días gratis, después desde $550 al mes.">
+<link rel="canonical" href="https://www.neronfix.com/sistema-para-taller-de-celulares/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7a1225">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2026110102">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2026110102">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://www.neronfix.com/sistema-para-taller-de-celulares/">
+<meta property="og:title" content="Sistema para taller de reparación de celulares | Neron Fix">
+<meta property="og:description" content="Programa para talleres de celulares: recibe equipos, asigna al técnico, sigue cada reparación y cobra al entregar. 30 días gratis, después desde $550 al mes.">
+<meta property="og:image" content="https://www.neronfix.com/og-storephone.jpg?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StorePhone","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://www.neronfix.com/sistema-para-taller-de-celulares/","offers":{"@type":"Offer","price":"550","priceCurrency":"MXN"},"publisher":{"@type":"Organization","@id":"https://www.neronfix.com/#organizacion","name":"Neron Fix","url":"https://www.neronfix.com/"}}</script>
+<style>
+/* Páginas por servicio de StorePhone. Mismos colores y botones que la portada
+   (vino, dorado, negro y blanco); cada página cambia su portada y su orden. */
+:root{
+  --bg:#fff;--soft:#f7f5f3;--crema:#fbf6ec;--ink:#111;--ink2:#4f4744;--ink3:#6b625f;
+  --wine:#7a1225;--wine-osc:#5f0d1c;--wine-noche:#2a0910;--gold:#c79a3e;--gold-tx:#8a6620;
+  --line:#e8e1da;--out:cubic-bezier(.22,.61,.36,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:1.0625rem/1.55 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--wine)}
+img{display:block;max-width:100%;height:auto}
+p,li,td{text-wrap:pretty}
+ul,ol{list-style:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:6px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.125rem,6vw,3.625rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+h2{font-size:clamp(1.625rem,3.8vw,2.375rem);font-weight:700;letter-spacing:-.03em}
+h3{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+section{padding:80px 0}
+.soft{background:var(--soft)}
+.intro{max-width:620px}
+.intro p{color:var(--ink2);margin-top:12px}
+
+/* Cabecera */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{height:34px;width:auto}
+.brand span{font-weight:700;font-size:1.125rem;letter-spacing:-.02em}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a,.hdr__entrar{color:var(--ink2);text-decoration:none;font-size:.9375rem}
+.nav a:hover,.hdr__entrar:hover{color:var(--wine)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;text-align:center;transition:background-color .2s var(--out),box-shadow .2s var(--out),transform .12s var(--out)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none;fill:currentColor}
+.btn--vino{background:var(--wine);color:#fff;box-shadow:0 1px 2px rgba(122,18,37,.22),0 6px 18px rgba(122,18,37,.2)}
+.btn--vino:hover{background:var(--wine-osc)}
+.btn--line{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+.btn--line:hover{background:var(--soft);box-shadow:inset 0 0 0 1px var(--gold)}
+.btn--claro{background:#fff;color:var(--wine)}
+.btn--claro:hover{background:var(--crema)}
+.btn--borde{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
+.btn--borde:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.btn--sm{min-height:38px;padding:8px 16px;font-size:.9375rem;box-shadow:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chico{font-size:.9375rem;color:var(--ink3);margin-top:14px}
+
+/* Fotos del programa */
+.marco{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 1px 2px rgba(17,17,17,.05),0 24px 60px -18px rgba(42,9,16,.28)}
+.marco img{width:100%}
+.pieza{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 18px 46px -20px rgba(42,9,16,.3)}
+.pieza img{width:100%}
+
+/* Texto y foto, lado a lado */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.dos+.dos{margin-top:88px}
+.dos p{color:var(--ink2);margin-top:12px}
+.dos .pieza{max-width:420px;width:100%;justify-self:center}
+.dos .pieza--ancha{max-width:none}
+.dos--inv>:first-child{order:2}
+.lista{margin-top:20px}
+.lista li{position:relative;padding:11px 0 11px 24px;border-top:1px solid var(--line)}
+.lista li:last-child{border-bottom:1px solid var(--line)}
+.lista li::before{content:"";position:absolute;left:4px;top:20px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+
+/* Puntos cortos */
+.puntos{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:40px}
+.puntos li{border-top:2px solid var(--gold);padding-top:16px}
+.puntos p{color:var(--ink2);font-size:.96875rem;line-height:1.5;margin-top:6px}
+
+/* Precios */
+.planes{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
+.planes li{padding:28px 26px}
+.planes li+li{border-left:1px solid var(--line)}
+.planes b{display:block;font-size:2rem;letter-spacing:-.03em;line-height:1.1;margin:8px 0 10px;font-variant-numeric:tabular-nums}
+.planes b small{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--ink3)}
+.planes p{color:var(--ink2);font-size:.96875rem}
+
+/* Preguntas */
+.faq{max-width:760px;margin-top:28px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;margin:6px 6px 0 0;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s var(--out)}
+.faq details[open] summary::after{transform:translateY(4px) rotate(225deg)}
+.faq p{color:var(--ink2);padding:0 32px 20px 0}
+
+/* Cierre */
+.cierre{background:var(--wine);color:#fff}
+.cierre .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cierre p{color:rgba(255,255,255,.82);margin-top:10px}
+.cierre :focus-visible,.noche :focus-visible{outline-color:var(--gold)}
+
+/* Pie */
+.pie{padding:28px 0 32px;background:var(--ink);color:rgba(255,255,255,.7);font-size:.875rem}
+.pie .wrap{display:flex;flex-wrap:wrap;gap:10px 24px}
+.pie .wrap+.wrap{margin-top:14px}
+.pie a{color:var(--gold);text-decoration-color:rgba(199,154,62,.45);text-underline-offset:3px}
+.pie a:hover{color:#fff}
+.pie :focus-visible{outline-color:var(--gold)}
+.barra{display:none}
+
+/* ===== Talleres: portada clara, con el tablero de reparaciones ===== */
+.h-taller{padding:76px 0 0;text-align:center;background:radial-gradient(70% 55% at 50% 0%,rgba(122,18,37,.08),rgba(122,18,37,0) 70%),linear-gradient(#fff 72%,var(--soft) 72%)}
+.h-taller h1{max-width:800px;margin:0 auto}
+.h-taller .lead{font-size:clamp(1.0625rem,2.2vw,1.25rem);color:var(--ink2);max-width:620px;margin:18px auto 0;text-wrap:balance}
+.h-taller .cta{justify-content:center}
+.h-taller .marco{margin-top:52px;text-align:left}
+.ruta{display:grid;grid-template-columns:repeat(8,1fr);margin-top:44px}
+.ruta li{position:relative;padding:26px 10px 0 0;font-weight:600;font-size:.9375rem;line-height:1.3}
+.ruta li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
+.ruta li::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.ruta li:last-child::before{display:none}
+.ruta li:last-child::after{background:var(--wine);border-color:var(--wine)}
+
+/* ===== Punto de venta: portada oscura, con el cobro a un lado ===== */
+.h-venta{padding:72px 0 0;color:#fff;background:radial-gradient(60% 90% at 88% 10%,rgba(199,154,62,.2),rgba(199,154,62,0) 70%),linear-gradient(160deg,var(--wine-osc),var(--wine-noche) 70%);background-color:var(--wine-noche);overflow:hidden}
+.h-venta .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.h-venta .lead{font-size:clamp(1.0625rem,2.2vw,1.25rem);color:rgba(255,255,255,.82);max-width:520px;margin-top:18px}
+.h-venta .chico{color:rgba(255,255,255,.7)}
+.h-venta .foto{align-self:end;max-height:520px;overflow:hidden;border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -10px 60px rgba(0,0,0,.35)}
+.h-venta .txt{padding-bottom:72px}
+.aviso{border-bottom:1px solid var(--line);background:var(--crema);padding:16px 0;font-size:.96875rem;color:var(--ink2)}
+
+/* ===== Cambio de sistema: portada crema, a la izquierda, con los pasos ===== */
+.h-cambio{padding:84px 0 72px;background:var(--crema)}
+.h-cambio h1{max-width:820px}
+.h-cambio .lead{font-size:clamp(1.0625rem,2.2vw,1.3125rem);color:var(--ink2);max-width:600px;margin-top:20px}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px;counter-reset:p}
+.pasos li{counter-increment:p;border-top:1px solid #dccfb5;padding-top:18px}
+.pasos li::before{content:counter(p);display:block;font-size:2.25rem;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--wine);margin-bottom:14px}
+.pasos p{color:var(--ink2);font-size:.96875rem;margin-top:6px}
+.tabla{width:100%;border-collapse:collapse;margin-top:32px}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:18px 0;border-top:1px solid var(--line)}
+.tabla tr:last-child th,.tabla tr:last-child td{border-bottom:1px solid var(--line)}
+.tabla th{width:42%;padding-right:32px;font-weight:600}
+.tabla td{color:var(--ink2)}
+.tabla strong{color:var(--ink)}
+.noche{background:var(--ink);color:#fff}
+.noche .intro p{color:rgba(255,255,255,.72)}
+.noche .marco{border-color:rgba(255,255,255,.14);margin-top:40px}
+
+@media (max-width:900px){
+  .nav{display:none}.hdr__entrar{margin-left:auto}
+  .dos,.h-venta .wrap{gap:40px}
+  .puntos,.pasos{grid-template-columns:1fr 1fr}
+  .ruta{grid-template-columns:repeat(4,1fr);row-gap:28px}
+}
+@media (max-width:720px){
+  .dos,.h-venta .wrap{grid-template-columns:1fr}
+  .dos--inv>:first-child{order:0}
+  .dos+.dos{margin-top:64px}
+  .planes{grid-template-columns:1fr}
+  .planes li+li{border-left:0;border-top:1px solid var(--line)}
+  .h-venta .txt{padding-bottom:0}
+  .h-venta .foto{max-height:380px;margin:0 12px}
+}
+@media (max-width:600px){
+  .solo-pc{display:none}
+  section{padding:56px 0}
+  .h-taller{padding:40px 0 0}
+  .h-taller .marco{margin:36px auto 0;max-width:330px}
+  .h-venta{padding:44px 0 0}
+  .h-cambio{padding:48px 0 48px}
+  .cta{gap:10px;margin-top:22px}
+  .cta .btn{width:100%}
+  .puntos,.pasos{grid-template-columns:1fr;gap:24px}
+  .pasos{margin-top:40px}
+  .ruta{grid-template-columns:1fr;row-gap:0;margin-top:28px}
+  .ruta li{padding:0 0 22px 30px;font-size:1rem}
+  .ruta li::before{left:6px;right:auto;top:4px;bottom:-4px;width:2px;height:auto}
+  .ruta li::after{top:4px}
+  .tabla,.tabla tbody,.tabla tr,.tabla th,.tabla td{display:block;width:100%}
+  .tabla th{padding:16px 0 4px}
+  .tabla td{border-top:0;padding:0 0 16px}
+  .tabla tr:last-child th{border-bottom:0}
+  .hdr__pedir{display:none}
+  .barra{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+  .barra .btn{pointer-events:auto;box-shadow:0 2px 6px rgba(122,18,37,.25),0 10px 28px rgba(17,17,17,.2)}
+  .pie{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+@keyframes barra{from{opacity:0;transform:translateY(12px);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){.barra .btn{animation:barra var(--out) both;animation-timeline:scroll();animation-range:220px 420px}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.barra{display:none!important}.hdr{position:static}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18555345517"></script>
+<script src="/etiqueta-google.js?v=2" defer></script>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="StorePhone por Neron, inicio">
+      <img src="/logo-oficial-cabecera.png" alt="" width="132" height="102">
+      <span>StorePhone</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="#planes">Precios</a>
+    </nav>
+    <a class="hdr__entrar" href="https://storephone.neronfix.com" rel="noopener">Entrar</a>
+    <a class="btn btn--vino btn--sm hdr__pedir" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener">Probar gratis</a>
+  </div>
+</header>
+<main>
+<section class="h-taller hero">
+  <div class="wrap">
+    <h1>El sistema para tu taller de reparación de celulares</h1>
+    <p class="lead">Recibe el equipo, asígnalo a un técnico y entrégalo a tiempo. Sabes en qué va cada reparación sin andar preguntando.</p>
+    <div class="cta">
+      <a class="btn btn--vino" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Probar gratis por WhatsApp</a>
+      <a class="btn btn--line" href="#planes">Ver precios</a>
+    </div>
+    <p class="chico">30 días gratis. Después, desde $550 al mes con IVA.</p>
+    <div class="marco">
+      <picture>
+        <source media="(max-width:600px)" srcset="/programa/paginas/taller-recibida.webp" width="900" height="1186">
+        <img src="/programa/paginas/taller-lista.webp" width="1600" height="745" alt="Lista de reparaciones en StorePhone: folio, cliente, falla, fecha de entrega, estado y técnico" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="estados">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Cada equipo, en su lugar</h2>
+      <p>Cambias el estado y todo el taller lo ve. Busca por cliente, folio o IMEI, o filtra por técnico y prioridad.</p>
+    </div>
+    <ol class="ruta">
+      <li>Recibido</li><li>En diagnóstico</li><li>Esperando autorización</li><li>En espera de piezas</li><li>En reparación</li><li>En pruebas</li><li>Listo para entrega</li><li>Entregado</li>
+    </ol>
+  </div>
+</section>
+
+<section id="recepcion">
+  <div class="wrap">
+    <div class="dos">
+      <div>
+        <h2>Al recibirlo, todo queda anotado</h2>
+        <p>Así no hay discusiones cuando el cliente regresa por su equipo.</p>
+        <ul class="lista">
+          <li>La falla, como la cuenta el cliente</li>
+          <li>Contraseña, PIN o patrón</li>
+          <li>Funda, cargador, SIM y lo que haya dejado</li>
+          <li>Fecha de entrega, o «espera pieza»</li>
+        </ul>
+        <p>Imprimes el ticket del cliente y la etiqueta del equipo, o mandas el ticket por WhatsApp.</p>
+      </div>
+      <div class="pieza solo-pc"><img src="/programa/paginas/taller-recibida.webp" width="900" height="1186" loading="lazy" decoding="async" alt="Reparación recibida: folio, cliente, equipo, fecha de entrega, anticipo y lo que resta"></div>
+    </div>
+    <div class="dos dos--inv">
+      <div>
+        <h2>Sabes qué cobras y por qué</h2>
+        <p>El diagnóstico, la mano de obra y cada refacción quedan en la misma orden, con el total y lo que falta por pagar.</p>
+        <p>Si la refacción es de tu inventario, se descuenta sola. Si la compraste para ese equipo, también la anotas.</p>
+      </div>
+      <div class="pieza pieza--ancha"><img src="/programa/paginas/taller-cobro.webp" width="1200" height="747" loading="lazy" decoding="async" alt="Orden de reparación con la falla, el diagnóstico, la mano de obra y las refacciones"></div>
+    </div>
+    <div class="dos">
+      <div>
+        <h2>Al entregar, el dinero entra a tu caja</h2>
+        <p>Cobras lo que resta en efectivo, tarjeta, transferencia, pago mixto o dólares. Aparece en tu corte del día, junto con lo que vendiste.</p>
+      </div>
+      <div class="pieza"><img src="/programa/paginas/taller-pago.webp" width="900" height="1006" loading="lazy" decoding="async" alt="Pago registrado de una reparación, con saldo en ceros"></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="incluye">
+  <div class="wrap">
+    <h2>Y si también vendes, ya lo tienes</h2>
+    <ul class="puntos">
+      <li><h3>Fundas, micas y equipos</h3><p>Vendes en la misma caja y tu inventario se actualiza.</p></li>
+      <li><h3>Garantías</h3><p>Garantías, cambios y devoluciones, con el historial de cada equipo.</p></li>
+      <li><h3>Acceso para tu técnico</h3><p>Cajero, técnico y gerente: cada quien entra con su usuario.</p></li>
+      <li><h3>Sin instalar nada</h3><p>En la computadora del mostrador, en la tablet o en tu celular.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="planes">
+  <div class="wrap">
+    <div class="intro">
+      <h2>30 días gratis. Después, tú eliges</h2>
+      <p>Las reparaciones, sus anticipos y las garantías vienen en todos los planes.</p>
+    </div>
+    <ul class="planes">
+      <li><h3>Normal</h3><b>$550 <small>al mes</small></b><p>2 usuarios y 1 sucursal.</p></li>
+      <li><h3>Premium</h3><b>$750 <small>al mes</small></b><p>5 usuarios y 1 sucursal. Suma apartados, comisiones, reportes de ganancia y auditoría.</p></li>
+      <li><h3>Pro</h3><b><small>desde</small> $1,250 <small>al mes</small></b><p>Usuarios ilimitados y 2 sucursales. Suma traspasos y a Neri, tu ayudante con IA.</p></li>
+    </ul>
+    <p class="chico">Precios con IVA incluido y sin plazo forzoso. <a href="/#planes">Compara todo lo que trae cada plan</a>.</p>
+  </div>
+</section>
+
+
+<section class="soft" id="preguntas">
+  <div class="wrap">
+    <h2>Lo que nos preguntan los talleres</h2>
+    <div class="faq">
+      <details><summary>¿Las reparaciones vienen en el plan de $550?</summary><p>Sí. Recepción, estados, diagnóstico, refacciones y entrega vienen en todos los planes. El Normal trae 2 usuarios, por ejemplo tú y tu técnico.</p></details>
+      <details><summary>¿Le puedo avisar al cliente por WhatsApp?</summary><p>Sí. Desde la orden abres WhatsApp con ese cliente, y también le puedes mandar su ticket.</p></details>
+      <details><summary>¿Funciona sin internet?</summary><p>En parte. Sin conexión puedes abrir la caja y cobrar en efectivo, a precio normal, lo que no lleva IMEI. Lo demás espera a que vuelva la red.</p></details>
+      <details><summary>¿Hay plazo forzoso?</summary><p>No. Pagas mes con mes y sigues mientras te sirva.</p></details>
+      <details><summary>¿Desbloquea o libera celulares?</summary><p>No. StorePhone es el programa para administrar tu taller: órdenes, técnicos, cobros y garantías.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="cierre">
+  <div class="wrap">
+    <div><h2>Registra tu primera reparación</h2><p>Escríbenos, te damos de alta y lo pruebas 30 días gratis.</p></div>
+    <a class="btn btn--claro" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Probar gratis por WhatsApp</a>
+  </div>
+</section>
+
+</main>
+<footer class="pie">
+  <div class="wrap">
+    <span>© 2026 Neron Fix · México</span>
+    <a href="/privacidad/">Aviso de privacidad</a>
+    <a href="https://www.instagram.com/neron_fix" rel="noopener">Instagram @neron_fix</a>
+    <a href="https://www.youtube.com/@neronfix" rel="noopener">YouTube</a>
+  </div>
+  <div class="wrap"><a href="/punto-de-venta-para-celulares/">Punto de venta</a>
+<a href="/cambiar-de-sistema/">Cambiar de sistema</a></div>
+</footer>
+<div class="barra"><a class="btn btn--vino" href="https://wa.me/5216462875283?text=Hola%2C%20quiero%20probar%20StorePhone%20para%20mi%20taller%20de%20reparaci%C3%B3n" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Probar gratis por WhatsApp</a></div>
+<script src="/medicion.js?v=2" defer></script>
+</body>
+</html>

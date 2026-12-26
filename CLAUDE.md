@@ -120,6 +120,10 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   `GOOGLE_ADS` ni `ETIQUETA_WHATSAPP` de `medicion.js`: la conversión saldría DOBLE.** La prueba
   (`prueba-landing.mjs`) decide por lo que sirve la portada: sin etiqueta espera CSP normal y nada
   de Google; con etiqueta, la CSP con Google, y exige `medicion.js` sin IDs.
+- **Páginas por servicio (Joveth, 26/12/2026):** `/sistema-para-taller-de-celulares/`, `/punto-de-venta-para-celulares/` y
+  `/cambiar-de-sistema/`, una por grupo de anuncios de Google. Cada una con su enfoque, sus fotos (`/programa/paginas/`) y su
+  mensaje de WhatsApp: nunca copias casi iguales (Google las castiga). Los anticipos de REPARACIÓN vienen en todos los
+  planes (Joveth, 26/12/2026); los de apartados, desde Premium. No se promete pasar los datos de otro sistema.
 - `faq.html` y `contacto.html` ya no existen: `vercel.json` los redirige a `/`.
 
 ## Después de desplegar
