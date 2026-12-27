@@ -49,12 +49,6 @@
   function pide() { if (!corriendo) { corriendo = true; requestAnimationFrame(pinta) } }
   if (piezas.length) { window.addEventListener('scroll', pide, { passive: true }); window.addEventListener('resize', pide); corriendo = true; pinta(performance.now()) }
 
-  /* ── 1c. La barra de WhatsApp solo se guarda mientras se ve el botón del final: siempre hay uno a la mano ── */
-  var barra = document.querySelector('.barra'), final = document.querySelector('#empezar .cta a');
-  if (barra && final && 'IntersectionObserver' in window) new IntersectionObserver(function (l) {
-    barra.classList.toggle('fuera', l[l.length - 1].intersectionRatio >= 0.6);
-  }, { threshold: 0.6, rootMargin: '-62px 0px 0px 0px' }).observe(final);
-
   /* ── 2. Carruseles ── */
   function carrusel(pista, o) {
     if (!pista) return null;

@@ -58,7 +58,7 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
 - **Portada con el estilo de las páginas por servicio (Joveth, 26/12/2026: «me gustó el estilo de esas páginas»):**
   recorridos mayores a 12px y piezas con `data-v="inicio,fin"` que avanzan (`--v` de 0 a 1) según lo que se ha bajado.
   Sin JavaScript o con «reducir movimiento» se ve todo, completo y quieto. En celular siempre hay un botón de WhatsApp
-  a la vista: la barra solo se guarda mientras se ve el del final, y guardada no recibe toques. La página sigue corta:
+  a la vista: la barra NO se guarda en la portada, porque el botón del final abre la encuesta y ella es el único directo. La página sigue corta:
   el tope de alto de la prueba no se subió.
 - **Sin internet (StorePhone 1.20.0):** solo cobrar de contado lo que no lleva IMEI y
   abrir caja. Si la app cambia (paso B: IMEI sin red), se cambian la tarjeta y la

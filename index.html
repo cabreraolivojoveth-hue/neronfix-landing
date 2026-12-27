@@ -577,11 +577,7 @@ section{padding:45px 0}
 .pasos::before,.pasos::after{display:none}
 .pie{padding-top:48px}
 .pie::after{margin-bottom:calc(88px + env(safe-area-inset-bottom))}
-.barra{transition:opacity .35s var(--out),transform .5s var(--sale),visibility .35s}
-.barra .btn{box-shadow:0 4px 10px rgba(122,18,37,.3),0 16px 36px rgba(17,17,17,.32)}
-.barra.fuera{opacity:0;visibility:hidden;transform:translateY(24px)}
-/* guardada = tampoco recibe toques */
-.barra.fuera .btn{animation:none;visibility:inherit;pointer-events:none}
+.barra .btn{box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 4px 10px rgba(122,18,37,.3),0 16px 36px rgba(17,17,17,.32)}
 }
 @keyframes entra{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes deriva{from{transform:translate3d(-5%,-3%,0) scale(1)}to{transform:translate3d(8%,6%,0) scale(1.14)}}
