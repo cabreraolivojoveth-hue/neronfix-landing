@@ -101,17 +101,24 @@ section{padding:128px 0}
 .mov .pasos li:not(.on) b{background:#efe7da;color:var(--wine)}
 
 /* La lección abierta: sobre noche, para que el video sea lo único que se ve */
-.sala{position:relative;isolation:isolate;overflow:hidden;background:var(--noche);color:#fff;padding:72px 0 88px;scroll-margin-top:-16px}
+.sala{position:relative;isolation:isolate;overflow:hidden;background:var(--noche);color:#fff;padding:48px 0 88px;scroll-margin-top:-16px}
 .sala .luz::before{width:1100px;height:700px;left:50%;top:-6%;margin-left:-550px;background:radial-gradient(closest-side,rgba(199,154,62,.28),rgba(199,154,62,0))}
 .sala__marco{max-width:1040px;margin:0 auto;overflow:hidden;border-radius:22px;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 50px 120px -20px rgba(0,0,0,.8)}
 .sala__marco video{width:100%;height:100%;object-fit:contain}
+.modo{display:flex;gap:4px;width:min(100%,440px);margin:24px auto 0;padding:5px;border-radius:999px;background:rgba(255,255,255,.1)}
+.modo button{flex:1 1 0;min-height:48px;padding:6px 14px;border-radius:999px;font-weight:600;line-height:1.2;color:rgba(255,255,255,.82);transition:background-color .3s var(--out),color .3s var(--out)}
+.modo button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.modo button.toca{box-shadow:0 0 0 2.5px var(--gold-cl)}
+.modo small{display:block;font-weight:500;font-size:.8125rem;font-variant-numeric:tabular-nums}
 .sala__info{max-width:1040px;margin:32px auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start}
 .sala__n{font-weight:600;font-size:.9375rem;color:var(--gold-cl)}
 .sala h2{margin-top:4px;font-size:clamp(1.85rem,3.6vw,2.875rem)}
 .sala h2:focus{outline:none}
-.sala__caps{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 22px;color:rgba(255,255,255,.78);counter-reset:c}
-.sala__caps li{counter-increment:c}
-.sala__caps li::before{content:counter(c) ".\00a0";color:var(--gold-cl);font-weight:600}
+.sala__caps{margin:12px 0 0 -12px;display:flex;flex-wrap:wrap;gap:2px 4px}
+.sala__caps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;text-align:left;color:rgba(255,255,255,.82);transition:background-color .3s var(--out),color .3s var(--out)}
+.sala__caps button span{font-weight:600;font-size:.875rem;color:var(--gold-cl);font-variant-numeric:tabular-nums}
+.sala__caps button[aria-current]{background:rgba(255,255,255,.12);color:#fff}
+@media(hover:hover){.sala__caps button:hover{background:rgba(255,255,255,.12);color:#fff}}
 .sala__aviso{margin-top:16px;color:var(--gold-cl)}
 .sala__bot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 .sala :focus-visible{outline-color:var(--gold-cl)}
@@ -146,7 +153,7 @@ section{padding:128px 0}
 .lec--vista .lec__e{color:var(--wine);font-weight:600}
 .lec--abierta .lec__a{box-shadow:0 0 0 2.5px var(--wine)}
 .lec--espera .lec__a,.lec--espera .lec__a:hover{cursor:default;transform:none;box-shadow:none;background:var(--soft)}
-.lec--espera .lec__img img,.lec--espera .lec__a:hover .lec__img img{opacity:.3;transform:none}
+.lec--espera .lec__img{background:url(/logo-oficial-cabecera.png) 50%/auto 34% no-repeat,linear-gradient(135deg,#f3ece4,#e9dfd3)}
 
 /* Neri */
 .neri{position:relative;isolation:isolate;overflow:hidden;margin-top:128px;background:var(--noche);color:#fff}
@@ -214,6 +221,7 @@ section{padding:128px 0}
   .sala{padding:0 0 64px}
   .sala .wrap{padding:0}
   .sala__marco{border-radius:0;box-shadow:none}
+  .modo{width:auto;margin:16px 20px 0}
   .sala__info{margin-top:24px;padding:0 20px}
   .sala__bot .btn{flex:1 1 0;padding-inline:14px;font-size:1rem}
   .temario{padding-top:72px}
@@ -256,7 +264,7 @@ section{padding:128px 0}
 @media print{.hdr{position:static}.sala,.filtro,.cta{display:none!important}[data-r],.hero *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 </style>
 <script src="/servicios.js?v=2" defer></script>
-<script src="/capacitaciones/capacitaciones.js?v=1" defer></script>
+<script src="/capacitaciones/capacitaciones.js?v=3" defer></script>
 </head>
 <body>
 <header class="hdr">
@@ -267,7 +275,7 @@ section{padding:128px 0}
     </a>
     <nav class="nav" aria-label="Secciones">
       <a href="#temario">Temario</a>
-      <a href="#neri">Neri</a>
+      <a href="#con-neri">Neri</a>
     </nav>
     <a class="hdr__entrar" href="https://storephone.neronfix.com" rel="noopener">Entrar</a>
   </div>
@@ -277,12 +285,12 @@ section{padding:128px 0}
   <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
     <h1>Aprende StorePhone, paso a paso</h1>
-    <p class="lead" id="lead">Un video por cada parte del sistema, en orden. Para ti y para tu personal.</p>
+    <p class="lead" id="lead">Primero un video de un minuto para entender la idea. Después, el paso a paso completo.</p>
     <div class="cta">
       <a class="btn btn--vino" id="seguir" href="#temario">Empezar</a>
       <a class="btn btn--liga" href="#temario">Ver el temario</a>
     </div>
-    <p class="chico" id="cuanto">22 lecciones en 6 etapas</p>
+    <p class="chico" id="cuanto">29 lecciones en 6 etapas</p>
     <div class="escena" data-v="0.85,0.16">
       <a class="pantalla" id="portada" href="#temario" aria-label="Ver la primera lección">
         <img src="/videos/capacitacion/01-inicio.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
@@ -296,11 +304,15 @@ section{padding:128px 0}
   <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sala__marco"><video id="video" controls playsinline preload="metadata"></video></div>
+    <div class="modo" id="modo" role="group" aria-label="Qué video ver" hidden>
+      <button type="button" data-modo="rapido" aria-pressed="true">En un minuto</button>
+      <button type="button" data-modo="completo" aria-pressed="false">Paso a paso</button>
+    </div>
     <div class="sala__info">
       <div>
         <p class="sala__n" id="sala-n"></p>
         <h2 id="sala-t" tabindex="-1"></h2>
-        <ol class="sala__caps" id="sala-caps" aria-label="Lo que verás en este video"></ol>
+        <ol class="sala__caps" id="sala-caps" aria-label="Ir a una parte del video"></ol>
         <p class="sala__aviso" id="sala-aviso" role="status" hidden></p>
       </div>
       <div class="sala__bot">
@@ -318,12 +330,12 @@ section{padding:128px 0}
       <p>Ve las etapas en orden o entra directo a la que necesitas.</p>
     </div>
     <ol class="pasos" data-v="0.8,0.4">
-      <li data-paso><a href="#etapa-1"><b aria-hidden="true">1</b>Conoce tu sistema<small>3 lecciones</small></a></li>
-      <li data-paso><a href="#etapa-2"><b aria-hidden="true">2</b>Inventario y compras<small>4 lecciones</small></a></li>
-      <li data-paso><a href="#etapa-3"><b aria-hidden="true">3</b>Vende y cobra<small>5 lecciones</small></a></li>
+      <li data-paso><a href="#etapa-1"><b aria-hidden="true">1</b>Conoce tu sistema<small>6 lecciones</small></a></li>
+      <li data-paso><a href="#etapa-2"><b aria-hidden="true">2</b>Inventario y compras<small>5 lecciones</small></a></li>
+      <li data-paso><a href="#etapa-3"><b aria-hidden="true">3</b>Vende y cobra<small>7 lecciones</small></a></li>
       <li data-paso><a href="#etapa-4"><b aria-hidden="true">4</b>Tu dinero<small>3 lecciones</small></a></li>
       <li data-paso><a href="#etapa-5"><b aria-hidden="true">5</b>Después de la venta<small>2 lecciones</small></a></li>
-      <li data-paso><a href="#etapa-6"><b aria-hidden="true">6</b>Tu equipo de trabajo<small>5 lecciones</small></a></li>
+      <li data-paso><a href="#etapa-6"><b aria-hidden="true">6</b>Tu equipo de trabajo<small>6 lecciones</small></a></li>
     </ol>
   </div>
 </section>
@@ -345,7 +357,7 @@ section{padding:128px 0}
       <ol class="lecs">
         <li class="lec" data-video="01-inicio" data-personal="si" data-r style="--d:0">
           <a class="lec__a" href="#inicio" aria-describedby="e-inicio">
-            <span class="lec__img"><img src="/videos/capacitacion/01-inicio.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
               <span class="lec__n">Lección 1</span>
               <span class="lec__t">Inicio</span>
@@ -353,31 +365,61 @@ section{padding:128px 0}
               <span class="lec__e" id="e-inicio"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Tu utilidad</li><li>Accesos rápidos</li><li>Reportes del mes</li><li>Menú y barra de arriba</li></ol>
         </li>
-        <li class="lec" data-video="19-mi-negocio" data-personal="no" data-r style="--d:1">
-          <a class="lec__a" href="#mi-negocio" aria-describedby="e-mi-negocio">
-            <span class="lec__img"><img src="/videos/capacitacion/19-mi-negocio.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+        <li class="lec" data-video="24-neri" data-personal="no" data-r style="--d:1">
+          <a class="lec__a" href="#neri" aria-describedby="e-neri">
+            <span class="lec__img"></span>
             <span class="lec__txt">
               <span class="lec__n">Lección 2</span>
+              <span class="lec__t">Neri, tu asistente</span>
+              <span class="lec__p">Pregúntale cómo se hace algo y te guía en la pantalla.</span>
+              <span class="lec__e" id="e-neri"></span>
+            </span>
+          </a>
+        </li>
+        <li class="lec" data-video="19-mi-negocio" data-personal="no" data-r style="--d:2">
+          <a class="lec__a" href="#mi-negocio" aria-describedby="e-mi-negocio">
+            <span class="lec__img"></span>
+            <span class="lec__txt">
+              <span class="lec__n">Lección 3</span>
               <span class="lec__t">Mi negocio</span>
               <span class="lec__p">Los datos de tu tienda, tu perfil y tu contraseña.</span>
               <span class="lec__e" id="e-mi-negocio"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>El menú de tu cuenta</li><li>Datos del negocio</li><li>Mi perfil</li></ol>
         </li>
-        <li class="lec" data-video="18-configuracion" data-personal="no" data-r style="--d:2">
+        <li class="lec" data-video="18-configuracion" data-personal="no" data-r style="--d:0">
           <a class="lec__a" href="#configuracion" aria-describedby="e-configuracion">
-            <span class="lec__img"><img src="/videos/capacitacion/18-configuracion.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 3</span>
+              <span class="lec__n">Lección 4</span>
               <span class="lec__t">Configuración</span>
               <span class="lec__p">Tu ticket, tus catálogos y cómo trabaja tu tienda.</span>
               <span class="lec__e" id="e-configuracion"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Conoce Configuración</li><li>Tu ticket de venta</li><li>Productos y ventas</li><li>Catálogos y personas</li><li>Tu sistema</li></ol>
+        </li>
+        <li class="lec" data-video="27-impresion" data-personal="no" data-r style="--d:1">
+          <a class="lec__a" href="#impresion" aria-describedby="e-impresion">
+            <span class="lec__img"></span>
+            <span class="lec__txt">
+              <span class="lec__n">Lección 5</span>
+              <span class="lec__t">Impresora, etiquetas y cajón</span>
+              <span class="lec__p">Conecta tu impresora y prueba que todo salga bien.</span>
+              <span class="lec__e" id="e-impresion"></span>
+            </span>
+          </a>
+        </li>
+        <li class="lec" data-video="28-celular-y-sin-internet" data-personal="si" data-r style="--d:2">
+          <a class="lec__a" href="#celular-y-sin-internet" aria-describedby="e-celular-y-sin-internet">
+            <span class="lec__img"></span>
+            <span class="lec__txt">
+              <span class="lec__n">Lección 6</span>
+              <span class="lec__t">En tu celular y sin internet</span>
+              <span class="lec__p">Ponlo en tu celular y qué hacer si se va el internet.</span>
+              <span class="lec__e" id="e-celular-y-sin-internet"></span>
+            </span>
+          </a>
         </li>
       </ol>
     </section>
@@ -386,51 +428,58 @@ section{padding:128px 0}
       <ol class="lecs">
         <li class="lec" data-video="03-inventario" data-personal="si" data-r style="--d:0">
           <a class="lec__a" href="#inventario" aria-describedby="e-inventario">
-            <span class="lec__img"><img src="/videos/capacitacion/03-inventario.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 4</span>
+              <span class="lec__n">Lección 7</span>
               <span class="lec__t">Mi inventario</span>
               <span class="lec__p">Da de alta tus equipos con IMEI, edítalos y encuéntralos.</span>
               <span class="lec__e" id="e-inventario"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Conoce tu inventario</li><li>Da de alta un equipo</li><li>La ficha y editar</li></ol>
         </li>
         <li class="lec" data-video="04-compras" data-personal="no" data-r style="--d:1">
           <a class="lec__a" href="#compras" aria-describedby="e-compras">
-            <span class="lec__img"><img src="/videos/capacitacion/04-compras.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 5</span>
+              <span class="lec__n">Lección 8</span>
               <span class="lec__t">Compras</span>
               <span class="lec__p">Registra lo que compras, recíbelo y controla lo que debes.</span>
               <span class="lec__e" id="e-compras"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Conoce Compras</li><li>Tus proveedores</li><li>Registra una compra</li><li>Recibe y paga</li><li>Controla tus compras</li></ol>
         </li>
         <li class="lec" data-video="06-accesorios-de-entrega" data-personal="no" data-r style="--d:2">
           <a class="lec__a" href="#accesorios-de-entrega" aria-describedby="e-accesorios-de-entrega">
-            <span class="lec__img"><img src="/videos/capacitacion/06-accesorios-de-entrega.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 6</span>
+              <span class="lec__n">Lección 9</span>
               <span class="lec__t">Accesorios de entrega</span>
               <span class="lec__p">Lo que regalas o entregas con cada equipo.</span>
               <span class="lec__e" id="e-accesorios-de-entrega"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Para qué sirve</li><li>Los del inventario</li><li>Sin inventario</li><li>Kits de accesorios</li><li>En Inventario</li></ol>
         </li>
         <li class="lec" data-video="21-revision-de-equipos" data-personal="si" data-r style="--d:0">
           <a class="lec__a" href="#revision-de-equipos" aria-describedby="e-revision-de-equipos">
-            <span class="lec__img"><img src="/videos/capacitacion/21-revision-de-equipos.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 7</span>
+              <span class="lec__n">Lección 10</span>
               <span class="lec__t">Revisión de equipos</span>
               <span class="lec__p">Revisa un IMEI y prueba el equipo antes de comprarlo.</span>
               <span class="lec__e" id="e-revision-de-equipos"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Qué es y dónde está</li><li>Revisa un IMEI</li><li>Prueba el equipo</li><li>Después de revisar</li></ol>
+        </li>
+        <li class="lec" data-video="29-traspasos" data-personal="no" data-r style="--d:1">
+          <a class="lec__a" href="#traspasos" aria-describedby="e-traspasos">
+            <span class="lec__img"></span>
+            <span class="lec__txt">
+              <span class="lec__n">Lección 11</span>
+              <span class="lec__t">Traspasos</span>
+              <span class="lec__p">Manda equipos de una sucursal a otra.</span>
+              <span class="lec__e" id="e-traspasos"></span>
+            </span>
+          </a>
         </li>
       </ol>
     </section>
@@ -439,63 +488,80 @@ section{padding:128px 0}
       <ol class="lecs">
         <li class="lec" data-video="02-nueva-venta" data-personal="si" data-r style="--d:0">
           <a class="lec__a" href="#nueva-venta" aria-describedby="e-nueva-venta">
-            <span class="lec__img"><img src="/videos/capacitacion/02-nueva-venta.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 8</span>
+              <span class="lec__n">Lección 12</span>
               <span class="lec__t">Nueva venta</span>
               <span class="lec__p">Una venta completa, desde escoger el equipo hasta el ticket.</span>
               <span class="lec__e" id="e-nueva-venta"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Entra al punto de venta</li><li>Elige lo que vendes</li><li>El carrito</li><li>El cliente</li><li>Otros botones del resumen</li><li>Cobra la venta</li><li>Ticket y cierre</li></ol>
         </li>
-        <li class="lec" data-video="08-ventas" data-personal="si" data-r style="--d:1">
-          <a class="lec__a" href="#ventas" aria-describedby="e-ventas">
-            <span class="lec__img"><img src="/videos/capacitacion/08-ventas.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+        <li class="lec" data-video="25-equipo-a-cuenta" data-personal="si" data-r style="--d:1">
+          <a class="lec__a" href="#equipo-a-cuenta" aria-describedby="e-equipo-a-cuenta">
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 9</span>
+              <span class="lec__n">Lección 13</span>
+              <span class="lec__t">Equipo a cuenta</span>
+              <span class="lec__p">Recibe el equipo de tu cliente como parte del pago.</span>
+              <span class="lec__e" id="e-equipo-a-cuenta"></span>
+            </span>
+          </a>
+        </li>
+        <li class="lec" data-video="08-ventas" data-personal="si" data-r style="--d:2">
+          <a class="lec__a" href="#ventas" aria-describedby="e-ventas">
+            <span class="lec__img"></span>
+            <span class="lec__txt">
+              <span class="lec__n">Lección 14</span>
               <span class="lec__t">Ventas</span>
               <span class="lec__p">Encuentra una venta, reimprime su ticket o corrígela.</span>
               <span class="lec__e" id="e-ventas"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Tu lista de ventas</li><li>Busca y filtra</li><li>Venta rápida</li><li>Detalle de una venta</li><li>Ticket y más acciones</li><li>Corrige una venta</li></ol>
         </li>
-        <li class="lec" data-video="05-apartados" data-personal="si" data-r style="--d:2">
+        <li class="lec" data-video="05-apartados" data-personal="si" data-r style="--d:0">
           <a class="lec__a" href="#apartados" aria-describedby="e-apartados">
-            <span class="lec__img"><img src="/videos/capacitacion/05-apartados.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 10</span>
+              <span class="lec__n">Lección 15</span>
               <span class="lec__t">Apartados</span>
               <span class="lec__p">Aparta un equipo, recibe abonos y entrégalo.</span>
               <span class="lec__e" id="e-apartados"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Conoce Apartados</li><li>Aparta un teléfono</li><li>Abonos y entrega</li><li>Cancela y revisa</li></ol>
         </li>
-        <li class="lec" data-video="09-creditos" data-personal="si" data-r style="--d:0">
+        <li class="lec" data-video="09-creditos" data-personal="si" data-r style="--d:1">
           <a class="lec__a" href="#creditos" aria-describedby="e-creditos">
-            <span class="lec__img"><img src="/videos/capacitacion/09-creditos.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 11</span>
+              <span class="lec__n">Lección 16</span>
               <span class="lec__t">Créditos</span>
               <span class="lec__p">Quién te debe, cuánto y cómo registrar cada abono.</span>
               <span class="lec__e" id="e-creditos"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Conoce tus créditos</li><li>Cobra un abono</li><li>Revisa y corrige</li><li>Crédito nuevo y financieras</li></ol>
         </li>
-        <li class="lec" data-video="10-clientes" data-personal="si" data-r style="--d:1">
+        <li class="lec" data-video="10-clientes" data-personal="si" data-r style="--d:2">
           <a class="lec__a" href="#clientes" aria-describedby="e-clientes">
-            <span class="lec__img"><img src="/videos/capacitacion/10-clientes.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 12</span>
+              <span class="lec__n">Lección 17</span>
               <span class="lec__t">Clientes</span>
               <span class="lec__p">La ficha de cada cliente, con sus compras y sus notas.</span>
               <span class="lec__e" id="e-clientes"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Conoce la lista</li><li>Encuentra clientes</li><li>Da de alta un cliente</li><li>La ficha del cliente</li><li>Notas, equipos y etiquetas</li><li>Desactiva o elimina</li></ol>
+        </li>
+        <li class="lec" data-video="23-mis-catalogos" data-personal="no" data-r style="--d:0">
+          <a class="lec__a" href="#mis-catalogos" aria-describedby="e-mis-catalogos">
+            <span class="lec__img"></span>
+            <span class="lec__txt">
+              <span class="lec__n">Lección 18</span>
+              <span class="lec__t">Mis catálogos</span>
+              <span class="lec__p">Tus equipos en un enlace, para mandarlo a tus clientes.</span>
+              <span class="lec__e" id="e-mis-catalogos"></span>
+            </span>
+          </a>
         </li>
       </ol>
     </section>
@@ -504,39 +570,36 @@ section{padding:128px 0}
       <ol class="lecs">
         <li class="lec" data-video="07-caja" data-personal="si" data-r style="--d:0">
           <a class="lec__a" href="#caja" aria-describedby="e-caja">
-            <span class="lec__img"><img src="/videos/capacitacion/07-caja.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 13</span>
+              <span class="lec__n">Lección 19</span>
               <span class="lec__t">Caja</span>
               <span class="lec__p">Abre, registra entradas y salidas, y haz tu corte.</span>
               <span class="lec__e" id="e-caja"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Abre la caja</li><li>La caja abierta</li><li>Entradas y salidas</li><li>Movimientos</li><li>Cierra y haz el corte</li><li>Cortes anteriores</li></ol>
         </li>
         <li class="lec" data-video="13-ingresos-y-gastos" data-personal="no" data-r style="--d:1">
           <a class="lec__a" href="#ingresos-y-gastos" aria-describedby="e-ingresos-y-gastos">
-            <span class="lec__img"><img src="/videos/capacitacion/13-ingresos-y-gastos.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 14</span>
+              <span class="lec__n">Lección 20</span>
               <span class="lec__t">Ingresos y gastos</span>
               <span class="lec__p">La renta, la luz y todo lo que no es una venta.</span>
               <span class="lec__e" id="e-ingresos-y-gastos"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Tus ingresos</li><li>Registra un ingreso</li><li>Administra tus ingresos</li><li>Tus gastos</li></ol>
         </li>
         <li class="lec" data-video="17-reportes" data-personal="no" data-r style="--d:2">
           <a class="lec__a" href="#reportes" aria-describedby="e-reportes">
-            <span class="lec__img"><img src="/videos/capacitacion/17-reportes.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 15</span>
+              <span class="lec__n">Lección 21</span>
               <span class="lec__t">Reportes</span>
               <span class="lec__p">Tus números del mes, tus metas y tu análisis de ventas.</span>
               <span class="lec__e" id="e-reportes"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Tus indicadores</li><li>Mes y análisis</li><li>Metas e historial</li></ol>
         </li>
       </ol>
     </section>
@@ -545,27 +608,25 @@ section{padding:128px 0}
       <ol class="lecs">
         <li class="lec" data-video="12-garantias" data-personal="si" data-r style="--d:0">
           <a class="lec__a" href="#garantias" aria-describedby="e-garantias">
-            <span class="lec__img"><img src="/videos/capacitacion/12-garantias.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 16</span>
+              <span class="lec__n">Lección 22</span>
               <span class="lec__t">Garantías e incidencias</span>
               <span class="lec__p">Recibe una garantía y dale seguimiento hasta cerrarla.</span>
               <span class="lec__e" id="e-garantias"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Conoce las garantías</li><li>Atiende una garantía</li><li>Incidencias postventa</li></ol>
         </li>
         <li class="lec" data-video="11-reparaciones" data-personal="si" data-r style="--d:1">
           <a class="lec__a" href="#reparaciones" aria-describedby="e-reparaciones">
-            <span class="lec__img"><img src="/videos/capacitacion/11-reparaciones.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 17</span>
+              <span class="lec__n">Lección 23</span>
               <span class="lec__t">Reparaciones</span>
               <span class="lec__p">Desde que recibes el equipo hasta que lo entregas y cobras.</span>
               <span class="lec__e" id="e-reparaciones"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Conoce la lista</li><li>Recibe un equipo</li><li>Da seguimiento</li><li>Entrega y cobra</li></ol>
         </li>
       </ol>
     </section>
@@ -574,70 +635,76 @@ section{padding:128px 0}
       <ol class="lecs">
         <li class="lec" data-video="15-usuarios" data-personal="no" data-r style="--d:0">
           <a class="lec__a" href="#usuarios" aria-describedby="e-usuarios">
-            <span class="lec__img"><img src="/videos/capacitacion/15-usuarios.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 18</span>
+              <span class="lec__n">Lección 24</span>
               <span class="lec__t">Usuarios</span>
               <span class="lec__p">Invita a tu personal y decide qué ve cada quien.</span>
               <span class="lec__e" id="e-usuarios"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Invita a tu equipo</li><li>Cada persona de tu lista</li><li>Contraseña, baja y roles</li></ol>
         </li>
         <li class="lec" data-video="20-mis-ventas-y-mis-equipos" data-personal="si" data-r style="--d:1">
           <a class="lec__a" href="#mis-ventas-y-mis-equipos" aria-describedby="e-mis-ventas-y-mis-equipos">
-            <span class="lec__img"><img src="/videos/capacitacion/20-mis-ventas-y-mis-equipos.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 19</span>
+              <span class="lec__n">Lección 25</span>
               <span class="lec__t">Mis ventas y Mis equipos</span>
               <span class="lec__p">Lo que ve cada vendedor: sus ventas y sus comisiones.</span>
               <span class="lec__e" id="e-mis-ventas-y-mis-equipos"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Quién ve cada una</li><li>Mis ventas</li><li>Mis equipos</li></ol>
         </li>
-        <li class="lec" data-video="14-liquidaciones" data-personal="no" data-r style="--d:2">
-          <a class="lec__a" href="#liquidaciones" aria-describedby="e-liquidaciones">
-            <span class="lec__img"><img src="/videos/capacitacion/14-liquidaciones.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+        <li class="lec" data-video="26-comisiones" data-personal="no" data-r style="--d:2">
+          <a class="lec__a" href="#comisiones" aria-describedby="e-comisiones">
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 20</span>
+              <span class="lec__n">Lección 26</span>
+              <span class="lec__t">Comisiones</span>
+              <span class="lec__p">Cuánto gana cada vendedor y cómo llevar la cuenta.</span>
+              <span class="lec__e" id="e-comisiones"></span>
+            </span>
+          </a>
+        </li>
+        <li class="lec" data-video="14-liquidaciones" data-personal="no" data-r style="--d:0">
+          <a class="lec__a" href="#liquidaciones" aria-describedby="e-liquidaciones">
+            <span class="lec__img"></span>
+            <span class="lec__txt">
+              <span class="lec__n">Lección 27</span>
               <span class="lec__t">Liquidaciones</span>
               <span class="lec__p">Cuánto le toca a cada colaborador y cómo pagarle.</span>
               <span class="lec__e" id="e-liquidaciones"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Qué se le debe a cada quien</li><li>Paga y registra</li><li>Otras formas de pagar</li></ol>
         </li>
-        <li class="lec" data-video="16-auditoria" data-personal="no" data-r style="--d:0">
+        <li class="lec" data-video="16-auditoria" data-personal="no" data-r style="--d:1">
           <a class="lec__a" href="#auditoria" aria-describedby="e-auditoria">
-            <span class="lec__img"><img src="/videos/capacitacion/16-auditoria.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 21</span>
+              <span class="lec__n">Lección 28</span>
               <span class="lec__t">Auditoría</span>
               <span class="lec__p">Quién hizo qué en tu tienda, con día y hora.</span>
               <span class="lec__e" id="e-auditoria"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Qué registra la auditoría</li><li>Busca y filtra</li><li>Exporta y revisa</li></ol>
         </li>
-        <li class="lec" data-video="22-sucursales" data-personal="no" data-r style="--d:1">
+        <li class="lec" data-video="22-sucursales" data-personal="no" data-r style="--d:2">
           <a class="lec__a" href="#sucursales" aria-describedby="e-sucursales">
-            <span class="lec__img"><img src="/videos/capacitacion/22-sucursales.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 22</span>
+              <span class="lec__n">Lección 29</span>
               <span class="lec__t">Sucursales</span>
               <span class="lec__p">Agrega otra tienda y mira todas juntas.</span>
               <span class="lec__e" id="e-sucursales"></span>
             </span>
           </a>
-          <ol class="lec__caps" hidden><li>Agrega tu sucursal</li><li>El usuario de cada quien</li><li>Cambia de sucursal</li><li>Mira todas juntas</li></ol>
         </li>
       </ol>
     </section>
   </div>
 </section>
 
-<section class="neri" id="neri" aria-labelledby="neri-t">
+<section class="neri" id="con-neri" aria-labelledby="neri-t">
   <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
     <div data-r>

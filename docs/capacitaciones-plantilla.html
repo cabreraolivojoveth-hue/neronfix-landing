@@ -101,17 +101,24 @@ section{padding:128px 0}
 .mov .pasos li:not(.on) b{background:#efe7da;color:var(--wine)}
 
 /* La lección abierta: sobre noche, para que el video sea lo único que se ve */
-.sala{position:relative;isolation:isolate;overflow:hidden;background:var(--noche);color:#fff;padding:72px 0 88px;scroll-margin-top:-16px}
+.sala{position:relative;isolation:isolate;overflow:hidden;background:var(--noche);color:#fff;padding:48px 0 88px;scroll-margin-top:-16px}
 .sala .luz::before{width:1100px;height:700px;left:50%;top:-6%;margin-left:-550px;background:radial-gradient(closest-side,rgba(199,154,62,.28),rgba(199,154,62,0))}
 .sala__marco{max-width:1040px;margin:0 auto;overflow:hidden;border-radius:22px;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 50px 120px -20px rgba(0,0,0,.8)}
 .sala__marco video{width:100%;height:100%;object-fit:contain}
+.modo{display:flex;gap:4px;width:min(100%,440px);margin:24px auto 0;padding:5px;border-radius:999px;background:rgba(255,255,255,.1)}
+.modo button{flex:1 1 0;min-height:48px;padding:6px 14px;border-radius:999px;font-weight:600;line-height:1.2;color:rgba(255,255,255,.82);transition:background-color .3s var(--out),color .3s var(--out)}
+.modo button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.modo button.toca{box-shadow:0 0 0 2.5px var(--gold-cl)}
+.modo small{display:block;font-weight:500;font-size:.8125rem;font-variant-numeric:tabular-nums}
 .sala__info{max-width:1040px;margin:32px auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start}
 .sala__n{font-weight:600;font-size:.9375rem;color:var(--gold-cl)}
 .sala h2{margin-top:4px;font-size:clamp(1.85rem,3.6vw,2.875rem)}
 .sala h2:focus{outline:none}
-.sala__caps{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 22px;color:rgba(255,255,255,.78);counter-reset:c}
-.sala__caps li{counter-increment:c}
-.sala__caps li::before{content:counter(c) ".\00a0";color:var(--gold-cl);font-weight:600}
+.sala__caps{margin:12px 0 0 -12px;display:flex;flex-wrap:wrap;gap:2px 4px}
+.sala__caps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;text-align:left;color:rgba(255,255,255,.82);transition:background-color .3s var(--out),color .3s var(--out)}
+.sala__caps button span{font-weight:600;font-size:.875rem;color:var(--gold-cl);font-variant-numeric:tabular-nums}
+.sala__caps button[aria-current]{background:rgba(255,255,255,.12);color:#fff}
+@media(hover:hover){.sala__caps button:hover{background:rgba(255,255,255,.12);color:#fff}}
 .sala__aviso{margin-top:16px;color:var(--gold-cl)}
 .sala__bot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 .sala :focus-visible{outline-color:var(--gold-cl)}
@@ -146,7 +153,7 @@ section{padding:128px 0}
 .lec--vista .lec__e{color:var(--wine);font-weight:600}
 .lec--abierta .lec__a{box-shadow:0 0 0 2.5px var(--wine)}
 .lec--espera .lec__a,.lec--espera .lec__a:hover{cursor:default;transform:none;box-shadow:none;background:var(--soft)}
-.lec--espera .lec__img img,.lec--espera .lec__a:hover .lec__img img{opacity:.3;transform:none}
+.lec--espera .lec__img{background:url(/logo-oficial-cabecera.png) 50%/auto 34% no-repeat,linear-gradient(135deg,#f3ece4,#e9dfd3)}
 
 /* Neri */
 .neri{position:relative;isolation:isolate;overflow:hidden;margin-top:128px;background:var(--noche);color:#fff}
@@ -214,6 +221,7 @@ section{padding:128px 0}
   .sala{padding:0 0 64px}
   .sala .wrap{padding:0}
   .sala__marco{border-radius:0;box-shadow:none}
+  .modo{width:auto;margin:16px 20px 0}
   .sala__info{margin-top:24px;padding:0 20px}
   .sala__bot .btn{flex:1 1 0;padding-inline:14px;font-size:1rem}
   .temario{padding-top:72px}
@@ -256,7 +264,7 @@ section{padding:128px 0}
 @media print{.hdr{position:static}.sala,.filtro,.cta{display:none!important}[data-r],.hero *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 </style>
 <script src="/servicios.js?v=2" defer></script>
-<script src="/capacitaciones/capacitaciones.js?v=1" defer></script>
+<script src="/capacitaciones/capacitaciones.js?v=3" defer></script>
 </head>
 <body>
 <header class="hdr">
@@ -267,7 +275,7 @@ section{padding:128px 0}
     </a>
     <nav class="nav" aria-label="Secciones">
       <a href="#temario">Temario</a>
-      <a href="#neri">Neri</a>
+      <a href="#con-neri">Neri</a>
     </nav>
     <a class="hdr__entrar" href="https://storephone.neronfix.com" rel="noopener">Entrar</a>
   </div>
@@ -277,7 +285,7 @@ section{padding:128px 0}
   <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
     <h1>Aprende StorePhone, paso a paso</h1>
-    <p class="lead" id="lead">Un video por cada parte del sistema, en orden. Para ti y para tu personal.</p>
+    <p class="lead" id="lead">Primero un video de un minuto para entender la idea. Después, el paso a paso completo.</p>
     <div class="cta">
       <a class="btn btn--vino" id="seguir" href="#temario">Empezar</a>
       <a class="btn btn--liga" href="#temario">Ver el temario</a>
@@ -296,11 +304,15 @@ section{padding:128px 0}
   <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sala__marco"><video id="video" controls playsinline preload="metadata"></video></div>
+    <div class="modo" id="modo" role="group" aria-label="Qué video ver" hidden>
+      <button type="button" data-modo="rapido" aria-pressed="true">En un minuto</button>
+      <button type="button" data-modo="completo" aria-pressed="false">Paso a paso</button>
+    </div>
     <div class="sala__info">
       <div>
         <p class="sala__n" id="sala-n"></p>
         <h2 id="sala-t" tabindex="-1"></h2>
-        <ol class="sala__caps" id="sala-caps" aria-label="Lo que verás en este video"></ol>
+        <ol class="sala__caps" id="sala-caps" aria-label="Ir a una parte del video"></ol>
         <p class="sala__aviso" id="sala-aviso" role="status" hidden></p>
       </div>
       <div class="sala__bot">
@@ -337,7 +349,7 @@ section{padding:128px 0}
   </div>
 </section>
 
-<section class="neri" id="neri" aria-labelledby="neri-t">
+<section class="neri" id="con-neri" aria-labelledby="neri-t">
   <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
     <div data-r>
