@@ -57,9 +57,8 @@ ETAPAS = [
     ]),
     ('Tu equipo de trabajo', 'Quién entra, qué puede hacer y qué hizo.', [
         ('15-usuarios', 'Usuarios', 'Invita a tu personal y decide qué ve cada quien.', False, 'todos'),
-        ('20-mis-ventas-y-mis-equipos', 'Mis ventas y Mis equipos', 'Lo que ve cada vendedor: sus ventas y sus comisiones.', True, 'premium'),
+        ('20-mis-ventas-y-mis-equipos', 'Mis ventas', 'Lo que ve cada vendedor: sus ventas y sus comisiones.', True, 'premium'),
         ('26-comisiones', 'Comisiones', 'Cuánto gana cada vendedor y cómo llevar la cuenta.', False, 'premium'),
-        ('14-liquidaciones', 'Liquidaciones', 'Cuánto le toca a cada colaborador y cómo pagarle.', False, 'premium'),
         ('16-auditoria', 'Auditoría', 'Quién hizo qué en tu tienda, con día y hora.', False, 'premium'),
         ('22-sucursales', 'Sucursales', 'Agrega otra tienda y mira todas juntas.', False, 'pro'),
     ]),
@@ -75,7 +74,7 @@ for k, (titulo, sub, lecciones) in enumerate(ETAPAS, 1):
     filas = []
     for d, (vid, nombre, para, personal, plan) in enumerate(lecciones):
         n += 1
-        slug = vid.split('-', 1)[1]
+        slug = vid.split('-', 1)[1].replace('mis-ventas-y-mis-equipos', 'mis-ventas')  # el archivo conserva su nombre de antes
         filas.append(f'''
         <li class="lec" data-video="{vid}" data-personal="{'si' if personal else 'no'}" data-plan="{plan}"{f' data-nota="{e(NOTAS[vid])}"' if vid in NOTAS else ''} data-r style="--d:{d % 3}">
           <a class="lec__a" href="#{slug}" aria-describedby="e-{slug}">
