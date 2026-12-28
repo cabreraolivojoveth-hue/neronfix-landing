@@ -15,7 +15,9 @@
   });
   var video = $('video'), sala = $('sala'), modo = $('modo'), filtro = 'todo', abierta = null, viendo = '', salto = null, toque = false, noCargo = false;
 
-  function leeVistas() { try { var v = JSON.parse(localStorage.getItem(LLAVE) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  // «Mis ventas» se llamaba «Mis ventas y mis equipos»: quien ya la vio la conserva vista y su enlace guardado sigue abriendo.
+  function deHoy(s) { return String(s).replace(/^mis-ventas-y-mis-equipos(?=$|:)/, 'mis-ventas'); }
+  function leeVistas() { try { var v = JSON.parse(localStorage.getItem(LLAVE) || '[]'); return Array.isArray(v) ? v.map(deHoy) : []; } catch (e) { return []; } }
   var vistas = leeVistas();
   // Si solo está el de un minuto, se apunta aparte: cuando suba el paso a paso, la lección vuelve a quedar por ver.
   function soloRapido(l) { return l.slug + ':r'; }
@@ -113,7 +115,7 @@
     pinta();
   }
   function leccionDe(ancla) {
-    var s = ''; try { s = decodeURIComponent(ancla.slice(1)); } catch (e) { /* enlace mal copiado */ }
+    var s = ''; try { s = deHoy(decodeURIComponent(ancla.slice(1))); } catch (e) { /* enlace mal copiado */ }
     return lecciones.filter(function (x) { return x.slug === s; })[0];
   }
   function porLaLiga(tocar) {
