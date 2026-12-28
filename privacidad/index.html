@@ -4,87 +4,115 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aviso de privacidad | Neron Fix</title>
-<meta name="description" content="Aviso de privacidad de Neron Fix (StorePhone): qué datos se juntan, para qué se usan, la etiqueta de Google Ads y cómo pedir acceso, corrección o borrado.">
+<meta name="description" content="Aviso de privacidad integral de Neron Fix y StorePhone: qué datos se tratan, para qué, con quién se comparten, cookies, Neri y cómo ejercer tus derechos.">
 <link rel="canonical" href="https://www.neronfix.com/privacidad/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#7a1225">
+<meta name="theme-color" content="#faf4e8">
+<meta name="color-scheme" content="only light">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2026110102">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2026110102">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://www.neronfix.com/privacidad/">
 <meta property="og:title" content="Aviso de privacidad">
-<meta property="og:description" content="Cómo cuida Neron Fix tus datos.">
+<meta property="og:description" content="Cómo trata y protege Neron Fix los datos personales.">
 <meta property="og:image" content="https://www.neronfix.com/og-storephone.jpg">
 <style>
-/* Condiciones del programa de recomendación (Joveth, 02/11/2026). Mismos colores que
-   la portada: vino #7A1225, dorado #C79A3E (#8A6620 en texto sobre blanco, AA),
-   negro #111 y blanco. Sin scripts: es texto para leer. */
+/* Aviso de privacidad integral (Joveth, 28/12/2026): los colores y la letra de las páginas nuevas (crema, vino y dorado).
+   Es texto para leer: sin guiones propios. Siempre en claro, aunque el celular esté en oscuro. */
 :root{
-  --bg:#fff;--soft:#f7f5f3;--ink:#111;--ink2:#4f4744;--ink3:#6b625f;
+  color-scheme:only light;
+  --bg:#fff;--soft:#f6f3f0;--crema:#faf4e8;--ink:#141011;--ink2:#4f4744;--ink3:#6b625f;
   --wine:#7a1225;--wine-osc:#5f0d1c;--gold:#c79a3e;--gold-tx:#8a6620;
-  --line:#e8e1da;
-  --out:cubic-bezier(.22,.61,.36,1);
+  --line:#e8e1da;--sale:cubic-bezier(.16,1,.3,1);--out:cubic-bezier(.22,.61,.36,1);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font:1.0625rem/1.6 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-main{flex:1 0 auto}
-a{color:var(--wine)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:1.0625rem/1.65 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--wine);text-underline-offset:3px}
 img{display:block;max-width:100%;height:auto}
-p,li{text-wrap:pretty}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+p,li{text-wrap:pretty;overflow-wrap:break-word}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:6px}
 
-/* Cabecera (igual que la portada) */
-.hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
-@media (prefers-reduced-transparency:reduce){.hdr{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
-.hdr .wrap{display:flex;align-items:center;gap:20px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{height:34px;width:auto}
-.brand span{font-weight:700;font-size:1.125rem;letter-spacing:-.02em}
-.hdr__entrar{margin-left:auto;color:var(--ink2);text-decoration:none;font-size:.9375rem}
+/* Cabecera */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(250,244,232,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+@media (prefers-reduced-transparency:reduce){.hdr{background:var(--crema);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.hdr .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ink)}
+.brand img{height:32px;width:auto}
+.brand span{font-weight:700;font-size:1.125rem;letter-spacing:-.02em;white-space:nowrap}
+.hdr__entrar{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;color:var(--ink2);text-decoration:none;font-size:.9375rem;transition:color .2s}
 .hdr__entrar:hover{color:var(--wine)}
 
 /* Botón */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;text-align:center;transition:background-color .2s var(--out),transform .12s var(--out)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:1.0625rem;line-height:1.3;text-decoration:none;text-align:center;transition:background-color .25s var(--out),box-shadow .3s var(--out),transform .3s var(--sale)}
 .btn:active{transform:scale(.97)}
-.btn--vino{background:var(--wine);color:#fff;box-shadow:0 1px 2px rgba(122,18,37,.22),0 6px 18px rgba(122,18,37,.2)}
-.btn--vino:hover{background:var(--wine-osc)}
-.btn svg{width:20px;height:20px;flex:none;fill:currentColor}
+.btn--vino{background:var(--wine);color:#fff;box-shadow:0 10px 30px -8px rgba(122,18,37,.5)}
+.btn--vino:hover{background:var(--wine-osc);transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(122,18,37,.55)}
 
-/* Condiciones */
-.cond{padding:64px 0 72px;background:radial-gradient(70% 40% at 50% 0%,rgba(122,18,37,.07),rgba(122,18,37,0) 70%),var(--bg)}
-.cond .wrap{max-width:760px}
-.cond__sello{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-tx)}
-h1{margin-top:10px;font-size:clamp(2rem,5.6vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
-.puntos{list-style:none;counter-reset:punto;margin-top:36px;display:grid;gap:14px}
-.puntos li{counter-increment:punto;position:relative;padding:18px 20px 18px 64px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink2)}
-.puntos li::before{content:counter(punto);position:absolute;left:18px;top:16px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;font-size:.9375rem}
-.puntos strong{color:var(--ink)}
-.vigente{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:.9375rem}
-.dudas{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-.dudas p{color:var(--ink2)}
+/* Entrada */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:84px 0 76px;text-align:center;background:var(--crema)}
+.luz{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.luz::before,.luz::after{content:"";position:absolute;border-radius:50%}
+.luz::before{width:1000px;height:560px;left:50%;top:30%;margin-left:-500px;background:radial-gradient(closest-side,rgba(199,154,62,.32),rgba(199,154,62,0))}
+.luz::after{width:900px;height:520px;left:50%;top:-70%;margin-left:-450px;background:radial-gradient(closest-side,rgba(122,18,37,.13),rgba(122,18,37,0))}
+h1{font-size:clamp(2.4rem,6.4vw,4.5rem);font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balance}
+.hero p{margin:22px auto 0;max-width:620px;color:var(--ink2);font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.5;text-wrap:balance}
+.hero .vigente{margin-top:14px;font-size:.9375rem;color:var(--ink3)}
 
-/* Pie en negro (igual que la portada) */
-.pie{padding:28px 0 32px;background:var(--ink);color:rgba(255,255,255,.7);font-size:.875rem}
-.pie .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.pie a{color:var(--gold);text-decoration-color:rgba(199,154,62,.45);text-underline-offset:3px}
-.pie a:hover{color:#fff}
-.pie :focus-visible{outline-color:var(--gold)}
+/* El aviso: índice a un lado y texto */
+.aviso{display:grid;grid-template-columns:280px minmax(0,1fr);gap:72px;padding-top:80px;padding-bottom:104px}
+.indice{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 108px);overflow:auto;overscroll-behavior:contain;font-size:.9375rem;line-height:1.35}
+.indice h2{font-size:.9375rem;font-weight:600;color:var(--gold-tx)}
+.indice ol{margin-top:10px;list-style:none;counter-reset:i}
+.indice li{counter-increment:i}
+.indice a{display:grid;grid-template-columns:28px minmax(0,1fr);padding:7px 8px 7px 0;color:var(--ink2);text-decoration:none;transition:color .2s}
+.indice a::before{content:counter(i);color:var(--gold-tx);font-weight:600;font-variant-numeric:tabular-nums}
+.indice a:hover{color:var(--wine)}
+.texto{counter-reset:s;max-width:720px;color:var(--ink2)}
+.texto section{counter-increment:s;padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+.texto section:last-of-type{margin-bottom:0}
+.texto h2{font-size:clamp(1.5rem,2.6vw,1.9375rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--ink);text-wrap:balance}
+.texto h2::before{content:counter(s) ". ";color:var(--gold-tx)}
+.texto h3{margin-top:26px;font-size:1.125rem;font-weight:600;letter-spacing:-.012em;line-height:1.3;color:var(--ink)}
+.texto p{margin-top:16px}
+.texto h3+p{margin-top:8px}
+.texto ul,.texto ol{margin-top:14px;padding-left:22px}
+.texto li{margin-top:9px;padding-left:4px}
+.texto li::marker{color:var(--gold-tx);font-weight:600}
+.texto strong{color:var(--ink);font-weight:600}
+.final{margin-top:44px}
+.final .btn{margin-top:22px}
 
-@media (max-width:600px){
-  .cond{padding:36px 0 56px}
-  .puntos{margin-top:26px}
-  .puntos li{padding:16px 16px 16px 58px}
-  .puntos li::before{left:14px;top:14px}
-  .dudas .btn{width:100%}
+/* Pie */
+.pie{background:var(--crema);padding:36px 0 40px;font-size:.9375rem}
+.pie .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}
+.pie img{height:34px;width:auto;margin-right:4px}
+.pie a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none}
+.pie a:hover{color:var(--wine)}
+.pie .fin{margin-left:auto;color:var(--ink3)}
+
+@media (max-width:960px){
+  .aviso{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:52px;padding-bottom:80px}
+  .indice{position:static;max-height:none;overflow:visible;padding:22px 20px 14px;border-radius:22px;background:var(--soft)}
+  .indice a{min-height:44px;align-items:center}
+  .texto{max-width:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.hdr{position:static}.dudas .btn{display:none}}
-@media (prefers-contrast:more){:root{--ink2:#2e2725;--ink3:#3f3633;--line:#b9aea8}}
+@media (min-width:600px) and (max-width:960px){.indice ol{columns:2;column-gap:28px}.indice li{break-inside:avoid}}
+@media (max-width:600px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .hero{padding:56px 0 52px}
+  .texto section{padding-bottom:34px;margin-bottom:34px}
+  .final .btn{width:100%}
+  .pie .wrap{gap:2px 22px}
+  .pie .fin{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-contrast:more){:root{--ink2:#2e2725;--ink3:#3f3633;--gold-tx:#5c3f0b;--line:#b9aea8}}
+@media print{.hdr{position:static}.indice,.final .btn{display:none}.aviso{display:block;padding:24px 0}.texto{max-width:none}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18555345517"></script>
 <script src="/etiqueta-google.js?v=4" defer></script>
@@ -100,32 +128,370 @@ h1{margin-top:10px;font-size:clamp(2rem,5.6vw,3rem);font-weight:700;letter-spaci
   </div>
 </header>
 <main>
-<section class="cond">
+<div class="hero">
+  <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="cond__sello">Privacidad</p>
     <h1>Aviso de privacidad</h1>
-    <ol class="puntos">
-      <li><strong>Quién es responsable.</strong> NERON FIX, de Joveth Cabrera, en Ensenada, Baja California, México. Contacto: WhatsApp <span style="white-space:nowrap">646 287 5283</span>.</li>
-      <li><strong>Qué datos se juntan.</strong> Lo que tú nos escribes por WhatsApp (por ejemplo nombre de tu tienda, ciudad, correo y plan que te interesa). Además, una medición propia y sencilla de cuántas veces se toca un botón de WhatsApp o de crear cuenta: no guarda tu nombre ni tu teléfono. Y la etiqueta de Google Ads, que mide si nuestros anuncios funcionan y usa cookies de Google.</li>
-      <li><strong>Para qué se usan.</strong> Para contestarte y darte informes de StorePhone, y para medir y mejorar nuestros anuncios.</li>
-      <li><strong>Etiqueta de Google Ads.</strong> Este sitio usa la etiqueta de Google Ads para medir los anuncios. Google puede poner cookies en tu navegador. Puedes borrarlas o bloquearlas desde la configuración de tu navegador; el sitio funciona igual.</li>
-      <li><strong>No vendemos tus datos.</strong> No los vendemos ni los regalamos. Solo los ven quienes te atienden en Neron Fix y, en lo de los anuncios, Google.</li>
-      <li><strong>Tus derechos.</strong> Puedes pedir por WhatsApp que te mostremos, corrijamos o borremos tus datos. Escríbenos al número de arriba y lo atendemos.</li>
-    </ol>
-    <p class="vigente">Vigente desde el 10 de noviembre de 2026. Si cambia, lo avisamos en esta página.</p>
-    <div class="dudas">
-      <p>¿Dudas? Escríbenos por WhatsApp.</p>
-      <a class="btn btn--vino" href="https://wa.me/5216462875283" rel="noopener">Escribir por WhatsApp</a>
-    </div>
+    <p>Aviso integral de NERON FIX para este sitio, el sistema StorePhone y la atención que damos por WhatsApp.</p>
+    <p class="vigente">Vigente desde el 28 de diciembre de 2026</p>
   </div>
+</div>
+
+<div class="wrap aviso">
+<nav class="indice" aria-labelledby="indice-t">
+  <h2 id="indice-t">Contenido</h2>
+  <ol>
+    <li><a href="#responsable">Responsable y domicilio</a></li>
+    <li><a href="#alcance">A quién aplica este aviso</a></li>
+    <li><a href="#papeles">Cuándo somos responsables y cuándo encargados</a></li>
+    <li><a href="#datos">Datos personales que tratamos</a></li>
+    <li><a href="#clientes-de-tiendas">Datos de los clientes de cada tienda</a></li>
+    <li><a href="#sensibles">Datos financieros y datos sensibles</a></li>
+    <li><a href="#necesarias">Finalidades necesarias</a></li>
+    <li><a href="#secundarias">Finalidades que no son necesarias</a></li>
+    <li><a href="#consentimiento">Consentimiento</a></li>
+    <li><a href="#neri">Neri y la inteligencia artificial</a></li>
+    <li><a href="#imei">Revisión de IMEI</a></li>
+    <li><a href="#cookies">Cookies y etiqueta de Google Ads</a></li>
+    <li><a href="#terceros">Proveedores y terceros</a></li>
+    <li><a href="#transferencias">Transferencias de datos</a></li>
+    <li><a href="#publico">Catálogos, comprobantes y enlaces</a></li>
+    <li><a href="#seguridad">Dónde se guardan y cómo se protegen</a></li>
+    <li><a href="#conservacion">Cuánto tiempo se conservan</a></li>
+    <li><a href="#arco">Derechos ARCO</a></li>
+    <li><a href="#revocar">Revocar el consentimiento y limitar el uso</a></li>
+    <li><a href="#baja">Baja de la cuenta</a></li>
+    <li><a href="#menores">Menores de edad</a></li>
+    <li><a href="#usuario">Responsabilidades de quien usa StorePhone</a></li>
+    <li><a href="#cambios">Cambios a este aviso</a></li>
+    <li><a href="#autoridad">Autoridad y ley aplicable</a></li>
+    <li><a href="#definiciones">Definiciones</a></li>
+  </ol>
+</nav>
+
+<article class="texto">
+<section id="responsable">
+  <h2>Responsable y domicilio</h2>
+  <p>NERON FIX, a cargo de Joveth Cabrera, con domicilio en Ensenada, Baja California, México, es responsable del tratamiento de los datos personales que se describen en este aviso, de conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (en adelante, «la Ley»). NERON FIX desarrolla, opera y da soporte al sistema StorePhone.</p>
+  <p>El medio de contacto para cualquier asunto relacionado con datos personales, incluidas las solicitudes de acceso, rectificación, cancelación y oposición, es el WhatsApp <span style="white-space:nowrap">646 287 5283</span>. Joveth Cabrera es la persona designada para recibir y dar trámite a esas solicitudes.</p>
 </section>
+
+<section id="alcance">
+  <h2>A quién aplica este aviso</h2>
+  <p>Este aviso aplica a los datos personales de las siguientes personas:</p>
+  <ul>
+    <li><strong>Visitantes del sitio.</strong> Quienes entran a www.neronfix.com y a sus páginas, incluidas la de capacitaciones, la de datos para transferir y las páginas por servicio.</li>
+    <li><strong>Interesados.</strong> Quienes nos escriben para pedir informes, una demostración, una cotización o una cuenta de prueba.</li>
+    <li><strong>Titulares de una cuenta.</strong> Quienes registran un negocio en StorePhone o contratan un plan.</li>
+    <li><strong>Usuarios de una cuenta.</strong> Las personas que el titular da de alta en su negocio: administradores, encargados, cajeros, vendedores, técnicos y cualquier otro usuario.</li>
+    <li><strong>Clientes y proveedores de las tiendas.</strong> Las personas cuyos datos registra una tienda en StorePhone para venderles, darles crédito, reparar su equipo o comprarles mercancía. Para ellas aplica lo que se explica en los apartados 3 y 5.</li>
+    <li><strong>Visitantes de catálogos y comprobantes.</strong> Quienes abren el catálogo público de una tienda o un comprobante que la tienda les compartió por medio de un enlace.</li>
+  </ul>
+</section>
+
+<section id="papeles">
+  <h2>Cuándo somos responsables y cuándo encargados</h2>
+  <p>La Ley distingue entre quien decide para qué se usan los datos (responsable) y quien los trata por cuenta de otro (encargado). NERON FIX actúa en los dos papeles, según el caso:</p>
+  <ul>
+    <li><strong>Somos responsables</strong> de los datos de los visitantes del sitio, de los interesados, de los titulares de cada cuenta y de lo necesario para administrar el acceso de sus usuarios. Nosotros decidimos para qué se usan, dentro de lo que dice este aviso.</li>
+    <li><strong>Somos encargados</strong> de los datos que cada tienda registra sobre sus propios clientes, proveedores y empleados. En ese caso la responsable es la tienda: ella decide qué datos pide, para qué los usa y cuánto tiempo los necesita. Nosotros los guardamos y procesamos por su cuenta, para que el sistema funcione, y no los usamos para fines propios ni para ofrecer productos a esas personas.</li>
+  </ul>
+  <p>Cada tienda debe contar con su propio aviso de privacidad y ponerlo a disposición de sus clientes. Este aviso no lo sustituye.</p>
+</section>
+
+<section id="datos">
+  <h2>Datos personales que tratamos</h2>
+  <p>Tratamos los datos que usted nos da directamente, los que se generan al usar el sitio o el sistema y los que nos da el titular de una cuenta cuando registra a otras personas. No todos se piden a todas las personas: depende de cómo nos contacte y de las funciones que utilice.</p>
+  <h3>Al visitar el sitio</h3>
+  <p>Dirección IP, tipo de navegador y de aparato, página visitada, fecha y hora, y si la visita llegó desde un anuncio. Además hacemos una medición propia que cuenta cuántas veces se tocan los botones de WhatsApp y de crear cuenta; esa medición no guarda su nombre, su teléfono ni su correo. También se usan las cookies que se explican en el apartado 12.</p>
+  <h3>Al escribirnos</h3>
+  <p>Número de teléfono, nombre y foto de perfil que tenga visibles en WhatsApp, nombre y ubicación de su negocio, número de sucursales y de usuarios, plan que le interesa y el contenido de la conversación: mensajes, audios, fotografías, capturas de pantalla, videos y archivos que usted decida enviarnos.</p>
+  <h3>Al crear una cuenta</h3>
+  <p>Nombre de la tienda, nombre de quien la registra, correo electrónico, número de WhatsApp con su clave de país y contraseña. Para confirmar que el correo es suyo se envía un código. La contraseña se guarda transformada, de manera que nadie puede leerla, tampoco nosotros. Durante el registro puede aplicarse una verificación automática para comprobar que no se trata de un programa.</p>
+  <h3>Al dar de alta usuarios</h3>
+  <p>Nombre, correo electrónico, puesto, sucursal asignada, permisos, metas y comisiones de cada usuario, según lo que registre el titular de la cuenta.</p>
+  <h3>Al contratar y pagar</h3>
+  <p>Plan contratado, fechas de inicio y vencimiento, monto, forma de pago y los datos que aparezcan en el comprobante de transferencia que nos envíe: nombre del ordenante, banco, referencia, fecha y hora. Si solicita factura, también su RFC, nombre o razón social, régimen fiscal, código postal, uso del comprobante y correo. <strong>Nunca le pediremos su NIP, su clave de banca en línea ni el código de seguridad de su tarjeta.</strong> Si en algún caso se paga con una liga de cobro, los datos de la tarjeta los recibe directamente la empresa que procesa el pago.</p>
+  <h3>Al usar StorePhone</h3>
+  <p>El sistema guarda la información del negocio (inventario, ventas, compras, créditos, abonos, reparaciones, garantías, gastos, movimientos de caja y configuración) y un historial de quién hizo cada movimiento y cuándo. También registra fecha y hora de acceso, dirección IP, navegador, sistema operativo, sucursal en uso, versión del sistema y las fallas técnicas que ocurran, para poder corregirlas.</p>
+  <h3>Al pedir soporte</h3>
+  <p>La descripción del problema, la pantalla en la que ocurrió, datos técnicos del aparato y, solo si usted los agrega, capturas, fotografías o grabaciones de voz.</p>
+  <h3>Cámara, micrófono, fotografías y avisos</h3>
+  <p>StorePhone puede pedir permiso para usar la cámara (por ejemplo, para leer un código o un IMEI, fotografiar un producto o probar un equipo), el micrófono (para dictar, grabar un mensaje de soporte o probar un equipo) y los avisos del aparato. Cada permiso lo autoriza usted en su navegador y puede retirarlo ahí mismo cuando quiera. Sin ese permiso, solo deja de estar disponible la función que lo necesita.</p>
+</section>
+
+<section id="clientes-de-tiendas">
+  <h2>Datos de los clientes de cada tienda</h2>
+  <p>Al usar StorePhone, cada tienda puede registrar los siguientes datos de sus clientes y proveedores, bajo su propia responsabilidad:</p>
+  <ul>
+    <li>Nombre, teléfono, correo, domicilio, RFC y, de manera opcional, CURP.</li>
+    <li>Compras, apartados, créditos, abonos, saldos, fechas de pago, notas y comprobantes.</li>
+    <li>Marca, modelo, color, IMEI o número de serie de los equipos comprados, vendidos, recibidos a cuenta o en reparación.</li>
+    <li>En reparaciones: falla reportada, estado del equipo, fotografías y, si el cliente decide darla, la contraseña, el PIN o el patrón para desbloquearlo y poder probarlo.</li>
+    <li>Garantías, devoluciones y el historial de atención.</li>
+  </ul>
+  <p>Si usted es cliente de una tienda que usa StorePhone y quiere conocer, corregir o borrar sus datos, debe dirigirse primero a esa tienda, porque es la responsable. Si nos escribe a nosotros, le diremos cómo proceder y, cuando corresponda, daremos aviso a la tienda para que lo atienda. No entregamos a una tienda los datos de los clientes de otra.</p>
+  <p>Cuando sea necesario para resolver una falla, dar soporte o cumplir una instrucción de la tienda, el personal autorizado de NERON FIX puede consultar información de su cuenta, únicamente en la medida que ese trabajo lo requiera y con deber de confidencialidad.</p>
+</section>
+
+<section id="sensibles">
+  <h2>Datos financieros y datos sensibles</h2>
+  <p><strong>Datos financieros o patrimoniales.</strong> Los comprobantes de pago, los saldos y los créditos pertenecen a esta categoría. La Ley pide para ellos el consentimiento expreso del titular, salvo las excepciones que ella misma señala, como cuando son necesarios para cumplir las obligaciones de una relación jurídica entre el titular y el responsable. Usamos los datos de su comprobante solo para confirmar su pago, activar o renovar su plan y emitir su recibo o factura.</p>
+  <p><strong>Datos sensibles.</strong> NERON FIX no solicita datos sobre su salud, origen étnico, creencias religiosas, opiniones políticas, preferencia sexual, información genética ni datos biométricos. Le pedimos no incluirlos en mensajes, notas, fotografías ni archivos. Si detectamos que nos fueron enviados sin que hagan falta, los eliminaremos cuando sea posible.</p>
+  <p>Las tiendas tampoco deben capturar datos sensibles de sus clientes en los campos de notas del sistema.</p>
+</section>
+
+<section id="necesarias">
+  <h2>Finalidades necesarias</h2>
+  <p>Usamos los datos personales para las siguientes finalidades, que son necesarias para darle el servicio que nos pide o para cumplir obligaciones legales:</p>
+  <ol>
+    <li>Contestar sus mensajes y darle informes, cotizaciones y demostraciones.</li>
+    <li>Crear su cuenta, confirmar su correo y comprobar que quien entra es quien dice ser.</li>
+    <li>Operar StorePhone y guardar la información de su negocio.</li>
+    <li>Administrar los usuarios, las sucursales y los permisos que usted defina.</li>
+    <li>Activar, cobrar, renovar, cambiar o cancelar su plan, y emitir recibos o facturas.</li>
+    <li>Darle soporte, capacitación y seguimiento a las solicitudes que haga.</li>
+    <li>Enviarle avisos del servicio: códigos de acceso, bienvenida, vencimientos, fallas, mantenimientos y cambios importantes.</li>
+    <li>Enviar, cuando la tienda lo pida, tickets y comprobantes a sus clientes.</li>
+    <li>Hacer respaldos y recuperar información en caso de falla.</li>
+    <li>Prevenir fraudes, abusos, accesos no autorizados y usos indebidos de las cuentas de prueba.</li>
+    <li>Detectar y corregir errores del sistema.</li>
+    <li>Cumplir obligaciones fiscales, mercantiles y legales, y atender requerimientos de autoridad.</li>
+    <li>Ejercer o defender derechos en caso de una reclamación.</li>
+  </ol>
+  <p>Si usted no nos da los datos necesarios para estas finalidades, o pide que dejemos de usarlos, es posible que no podamos crear su cuenta, mantenerla activa o atender su solicitud.</p>
+</section>
+
+<section id="secundarias">
+  <h2>Finalidades que no son necesarias</h2>
+  <p>De manera adicional, podemos usar algunos datos para lo siguiente. Estas finalidades no son indispensables para el servicio y puede negarse a ellas sin que eso afecte su cuenta:</p>
+  <ol>
+    <li>Medir si nuestros anuncios funcionan y mejorar la publicidad.</li>
+    <li>Conocer, en números generales, qué páginas y funciones se usan más, para mejorarlas.</li>
+    <li>Informarle de funciones nuevas, promociones o planes que puedan servirle.</li>
+    <li>Pedirle su opinión sobre el servicio.</li>
+    <li>Publicar su opinión, el nombre de su negocio o su logotipo como referencia, <strong>solo si usted lo autoriza antes</strong>.</li>
+  </ol>
+  <p>Para negarse, envíe por el WhatsApp del apartado 1 el mensaje «No quiero que usen mis datos para promociones». Puede hacerlo desde ahora o en cualquier momento. Para la medición de anuncios también puede bloquear las cookies como se indica en el apartado 12.</p>
+</section>
+
+<section id="consentimiento">
+  <h2>Consentimiento</h2>
+  <p>Al poner este aviso a su disposición y continuar usando el sitio, crear una cuenta o enviarnos sus datos, sin manifestar oposición, se entiende que consiente su tratamiento en los términos de la Ley, que por regla general reconoce como válido el consentimiento tácito. Cuando la Ley exija consentimiento expreso, se lo pediremos.</p>
+  <p>No se requiere consentimiento en los casos que la propia Ley exceptúa, entre ellos cuando lo ordena una disposición legal, cuando los datos están en fuentes de acceso público, cuando se someten a un procedimiento para que no puedan asociarse a una persona, cuando se necesitan para cumplir obligaciones derivadas de una relación jurídica o cuando lo resuelve una autoridad competente.</p>
+  <p>Si usted nos da datos de otra persona, por ejemplo de un empleado o de un socio, declara que está autorizado para hacerlo y que le informó de este aviso.</p>
+</section>
+
+<section id="neri">
+  <h2>Neri y la inteligencia artificial</h2>
+  <p>Neri es la asistente de StorePhone. Algunas respuestas las da el propio sistema y otras se apoyan en un servicio de inteligencia artificial de la empresa Anthropic, con sede en Estados Unidos.</p>
+  <ul>
+    <li><strong>Qué se envía.</strong> La pregunta o instrucción que usted escribe y la información de su negocio necesaria para contestarla. Según lo que pregunte, puede incluir productos, existencias, precios, importes, fechas y nombres. Procuramos retirar teléfonos y otros datos de contacto antes de enviarla, aunque no siempre es posible detectarlos.</li>
+    <li><strong>Para qué se envía.</strong> Para obtener la respuesta o el resultado que usted pidió. NERON FIX no vende esa información ni la usa para hacer perfiles de sus clientes.</li>
+    <li><strong>Qué límites tiene.</strong> Neri solo consulta la información del negocio y de las sucursales a las que tiene acceso quien pregunta.</li>
+    <li><strong>Dictado por voz.</strong> En las cuentas que lo tienen activo, la grabación se convierte en texto en equipos propios de NERON FIX y no se guarda.</li>
+    <li><strong>Las respuestas pueden tener errores.</strong> Revise los datos importantes antes de tomar una decisión o de confirmar un movimiento. Neri no toma decisiones con efectos legales sobre las personas.</li>
+  </ul>
+  <p>El uso de Neri es voluntario. Le recomendamos no escribir en ella contraseñas, claves bancarias ni datos sensibles.</p>
+</section>
+
+<section id="imei">
+  <h2>Revisión de IMEI</h2>
+  <p>Cuando una tienda pide revisar un equipo, StorePhone consulta a un proveedor externo especializado. A ese proveedor se le envía únicamente el IMEI del equipo: no se le envía el nombre de la tienda, el del cliente ni el precio. El resultado se guarda en la cuenta de la tienda que hizo la consulta.</p>
+  <p>El resultado depende de la información que tenga el proveedor en ese momento. Quien consulta un IMEI debe tener una razón legítima para hacerlo, como comprar, vender, recibir a cuenta o reparar el equipo.</p>
+</section>
+
+<section id="cookies">
+  <h2>Cookies y etiqueta de Google Ads</h2>
+  <p>Las cookies son archivos pequeños que un sitio guarda en su navegador. También existen otras formas de guardar información en el aparato, como el almacenamiento local. En nuestros sitios se usan así:</p>
+  <ul>
+    <li><strong>Etiqueta de Google Ads.</strong> Este sitio usa la etiqueta de Google Ads para saber si nuestros anuncios funcionan. Google puede poner y leer cookies en su navegador, y recibir datos como su dirección IP, el tipo de aparato, la página que visitó y si tocó un botón para escribirnos o crear una cuenta. Google trata esa información conforme a sus propias políticas.</li>
+    <li><strong>Medición propia.</strong> Cuenta toques a los botones. No usa cookies y no guarda datos que lo identifiquen. Mientras la pestaña está abierta, el navegador recuerda si la visita llegó desde un anuncio.</li>
+    <li><strong>Avance en las capacitaciones.</strong> La página de capacitaciones guarda en su propio aparato qué lecciones ya vio. Esa información no se nos envía.</li>
+    <li><strong>Funcionamiento de StorePhone.</strong> El sistema guarda en su aparato la sesión iniciada, sus preferencias y la información necesaria para seguir trabajando cuando falla el internet. Sin esto, el sistema no puede funcionar.</li>
+  </ul>
+  <h3>Cómo desactivarlas</h3>
+  <p>Puede borrar o bloquear las cookies desde la configuración de su navegador, en el apartado de privacidad. Este sitio funciona igual sin las cookies de Google. Si borra los datos guardados de StorePhone, tendrá que iniciar sesión otra vez; antes de hacerlo, compruebe que no tenga movimientos pendientes de enviarse.</p>
+</section>
+
+<section id="terceros">
+  <h2>Proveedores y terceros</h2>
+  <p>Para dar el servicio nos apoyamos en los siguientes proveedores. Cada uno recibe solo lo que necesita para su función:</p>
+  <ul>
+    <li><strong>Cloudflare.</strong> Conecta nuestros sitios con internet, los protege de ataques y comprueba que quien se registra no sea un programa. Procesa la dirección IP y los datos que viajan entre su aparato y nuestros equipos.</li>
+    <li><strong>Google.</strong> Mide los anuncios, como se explica en el apartado 12. Los videos que publicamos en YouTube se rigen por las políticas de Google.</li>
+    <li><strong>WhatsApp.</strong> Es el medio por el que atendemos. Los mensajes viajan por la plataforma de Meta y se rigen también por sus políticas.</li>
+    <li><strong>Anthropic.</strong> Da el servicio de inteligencia artificial descrito en el apartado 10.</li>
+    <li><strong>Proveedor de revisión de IMEI.</strong> Recibe el IMEI que se consulta, como se explica en el apartado 11.</li>
+    <li><strong>Proveedor de correo electrónico.</strong> Entrega códigos, avisos y los comprobantes que se envían por correo.</li>
+    <li><strong>Servicios de avisos de Apple, Google y otros navegadores.</strong> Entregan los avisos en su aparato, si usted los activa.</li>
+    <li><strong>Facturapi y el Servicio de Administración Tributaria.</strong> Cuando una tienda tiene activa la facturación electrónica, reciben los datos fiscales y los conceptos de cada factura, además de los sellos digitales que cargue la tienda.</li>
+    <li><strong>Bancos y empresas de cobro.</strong> Procesan los pagos que usted nos hace.</li>
+  </ul>
+  <p>Algunos de estos proveedores tienen equipos fuera de México, por lo que ciertos datos pueden procesarse en otros países, entre ellos Estados Unidos.</p>
+</section>
+
+<section id="transferencias">
+  <h2>Transferencias de datos</h2>
+  <p><strong>No vendemos, rentamos ni regalamos datos personales.</strong> Los envíos a los proveedores del apartado anterior que trabajan por cuenta de NERON FIX no se consideran transferencias en los términos de la Ley.</p>
+  <p>Fuera de esos casos, solo compartiremos datos personales con terceros cuando usted lo autorice o cuando la Ley lo permita sin consentimiento, entre otros supuestos:</p>
+  <ul>
+    <li>Cuando lo prevea una ley o un tratado del que México sea parte.</li>
+    <li>Cuando sea necesario por un contrato celebrado o por celebrarse en interés del titular.</li>
+    <li>Cuando sea necesario o legalmente exigido para salvaguardar un interés público, o para la procuración o administración de justicia.</li>
+    <li>Cuando se precise para reconocer, ejercer o defender un derecho en un proceso judicial.</li>
+    <li>Cuando sea necesario para mantener o cumplir una relación jurídica entre el responsable y el titular.</li>
+  </ul>
+  <p>Si en el futuro hiciera falta una transferencia que requiera su consentimiento, se lo pediremos antes y podrá aceptarla o rechazarla. Si no está de acuerdo con que sus datos se transfieran, puede manifestarlo por el WhatsApp del apartado 1.</p>
+</section>
+
+<section id="publico">
+  <h2>Catálogos, comprobantes y enlaces</h2>
+  <p>StorePhone permite a cada tienda publicar un catálogo en internet y compartir comprobantes por medio de un enlace. Tome en cuenta lo siguiente:</p>
+  <ul>
+    <li>Lo que la tienda publica en su catálogo (nombre, logotipo, teléfono, dirección, productos, fotografías y precios) es visible para cualquier persona que tenga el enlace.</li>
+    <li>Un comprobante compartido por enlace puede verlo quien reciba ese enlace. Compártalo solo con la persona a la que corresponde.</li>
+    <li>La tienda decide qué publica y puede retirarlo cuando lo desee. Lo que otras personas ya hayan guardado o copiado queda fuera de nuestro control.</li>
+  </ul>
+  <p>Nuestros sitios contienen enlaces a páginas de terceros, como WhatsApp, YouTube, Instagram y consultas de compañías telefónicas. Este aviso no aplica a lo que hagan esos terceros; le recomendamos leer sus propios avisos.</p>
+</section>
+
+<section id="seguridad">
+  <h2>Dónde se guardan y cómo se protegen</h2>
+  <p>La información de StorePhone se guarda en equipos propios de NERON FIX ubicados en México. Mantenemos medidas de seguridad administrativas, técnicas y físicas para protegerla contra daño, pérdida, alteración, destrucción y uso, acceso o tratamiento no autorizado. Entre ellas:</p>
+  <ul>
+    <li>Conexión cifrada entre su aparato y nuestros sistemas.</li>
+    <li>Acceso con cuenta y contraseña, y permisos por usuario que define el titular de la cuenta.</li>
+    <li>Separación de la información de cada tienda, de manera que una no pueda consultar la de otra.</li>
+    <li>Historial de movimientos con la persona, la fecha y la hora.</li>
+    <li>Respaldos periódicos. Los actuales se guardan en discos propios; algunos respaldos anteriores permanecen cifrados en un servicio de almacenamiento en internet.</li>
+    <li>Vigilancia automática del funcionamiento de los sistemas y revisión de los cambios antes de publicarlos.</li>
+    <li>Acceso del personal limitado a lo necesario y obligación de confidencialidad, que continúa aun después de terminar la relación con nosotros.</li>
+  </ul>
+  <p>Ningún sistema conectado a internet es infalible, por lo que no podemos garantizar una seguridad absoluta. Si ocurriera una vulneración que afecte de forma significativa sus derechos patrimoniales o morales, se la informaremos de forma inmediata, para que pueda tomar las medidas correspondientes, por WhatsApp, por correo o dentro del sistema.</p>
+</section>
+
+<section id="conservacion">
+  <h2>Cuánto tiempo se conservan</h2>
+  <p>Conservamos los datos personales solo durante el tiempo necesario para las finalidades de este aviso y para cumplir las obligaciones legales que correspondan:</p>
+  <ul>
+    <li><strong>Datos de la cuenta y del negocio:</strong> mientras la cuenta exista. El vencimiento de un plan no borra por sí solo la información.</li>
+    <li><strong>Conversaciones y solicitudes de soporte:</strong> mientras sean útiles para atenderlo y dar seguimiento a lo que pidió.</li>
+    <li><strong>Pagos, recibos y facturas:</strong> durante los plazos que fijen las leyes fiscales y mercantiles.</li>
+    <li><strong>Datos relativos al incumplimiento de obligaciones contractuales:</strong> se eliminan una vez que transcurran setenta y dos meses contados a partir del incumplimiento, como lo señala la Ley.</li>
+    <li><strong>Respaldos:</strong> un dato eliminado del sistema puede permanecer un tiempo adicional en las copias de respaldo, hasta que estas se sustituyan o se eliminen. Durante ese tiempo no se usa para ninguna otra finalidad.</li>
+  </ul>
+  <p>Cuando los datos dejan de ser necesarios se suprimen, previo bloqueo en los casos en que proceda. El bloqueo consiste en conservarlos sin usarlos, con el único propósito de determinar posibles responsabilidades, hasta que se cumpla el plazo de prescripción.</p>
+</section>
+
+<section id="arco">
+  <h2>Derechos ARCO</h2>
+  <p>Usted, o su representante legal, puede ejercer en cualquier momento los derechos de acceso, rectificación, cancelación y oposición:</p>
+  <ul>
+    <li><strong>Acceso.</strong> Conocer qué datos personales suyos tenemos y cómo los tratamos.</li>
+    <li><strong>Rectificación.</strong> Pedir que se corrijan cuando sean inexactos, estén incompletos o no estén actualizados.</li>
+    <li><strong>Cancelación.</strong> Pedir que se eliminen. La cancelación da lugar a un periodo de bloqueo y, después, a la supresión de los datos.</li>
+    <li><strong>Oposición.</strong> Pedir, por una causa legítima, que dejen de usarse para ciertos fines, incluidos los tratamientos automatizados que produzcan efectos jurídicos no deseados o afecten de manera significativa sus intereses.</li>
+  </ul>
+  <h3>Cómo hacer la solicitud</h3>
+  <p>Envíe un mensaje al WhatsApp del <a href="#responsable">apartado 1</a> con lo siguiente:</p>
+  <ol>
+    <li>Su nombre completo y su domicilio, u otro medio para comunicarle la respuesta.</li>
+    <li>Un documento que acredite su identidad o, en su caso, la representación legal de quien hace la solicitud. Puede cubrir los datos que no sean necesarios para identificarlo.</li>
+    <li>La descripción clara y precisa de los datos sobre los que quiere ejercer su derecho. En las solicitudes de acceso no es indispensable.</li>
+    <li>El derecho que quiere ejercer o lo que solicita.</li>
+    <li>Cualquier dato que ayude a localizar la información, como el nombre de la tienda, el correo de la cuenta o la fecha aproximada en que nos escribió.</li>
+    <li>Si pide una rectificación, el cambio que debe hacerse y el documento que lo respalde.</li>
+  </ol>
+  <h3>Plazos</h3>
+  <p>Le comunicaremos la respuesta en un plazo máximo de veinte días contados desde la fecha en que recibimos su solicitud. Si procede, la haremos efectiva dentro de los quince días siguientes a la fecha en que le comuniquemos la respuesta. Ambos plazos pueden ampliarse una sola vez por un periodo igual, siempre que las circunstancias del caso lo justifiquen.</p>
+  <h3>Costo</h3>
+  <p>El ejercicio de estos derechos es gratuito. Solo podrán cobrarse los gastos justificados de envío o el costo de reproducción en copias u otros formatos. Si la misma persona repite su solicitud en un periodo menor a doce meses, puede aplicarse el costo que permite la Ley, salvo que existan cambios sustanciales a este aviso que motiven una nueva consulta.</p>
+  <h3>Cuándo puede negarse</h3>
+  <p>La Ley permite negar la solicitud, total o parcialmente, cuando quien la presenta no acredita ser el titular o su representante; cuando los datos no están en nuestro poder; cuando se lesionan los derechos de un tercero; cuando existe un impedimento legal o la resolución de una autoridad; y cuando la rectificación, cancelación u oposición ya se realizó. Tampoco procede la cancelación en los casos que la Ley señala, por ejemplo cuando los datos son necesarios para cumplir un contrato o una obligación legal. En todos los casos le informaremos el motivo por el mismo medio en que recibimos su solicitud.</p>
+</section>
+
+<section id="revocar">
+  <h2>Revocar el consentimiento y limitar el uso</h2>
+  <p>Puede revocar en cualquier momento el consentimiento que nos haya dado, sin efectos retroactivos, con el mismo procedimiento del apartado 18. En algunos casos no podremos dejar de usar los datos de inmediato, porque una obligación legal o contractual exige conservarlos. Además, revocar el consentimiento para las finalidades necesarias puede significar que ya no podamos prestarle el servicio.</p>
+  <p>Para limitar el uso o la divulgación de sus datos también puede:</p>
+  <ul>
+    <li>Pedirnos por WhatsApp que no le enviemos promociones ni novedades.</li>
+    <li>Bloquear o borrar las cookies, como se explica en el apartado 12.</li>
+    <li>Retirar los permisos de cámara, micrófono y avisos en su navegador o aparato.</li>
+    <li>Dejar de usar Neri o cualquier otra función opcional.</li>
+    <li>Pedir al titular de la cuenta que retire o corrija su usuario.</li>
+  </ul>
+</section>
+
+<section id="baja">
+  <h2>Baja de la cuenta</h2>
+  <p>Cada usuario puede eliminar su propia cuenta desde su perfil en StorePhone. El titular del negocio puede solicitar la baja desde el mismo lugar o por WhatsApp; antes de hacerla confirmamos con él la solicitud, porque también se cierra el negocio. Recomendamos descargar primero los reportes y comprobantes que necesite conservar.</p>
+  <p>La baja de un usuario no borra los movimientos que hizo dentro del negocio, como ventas o cortes de caja, porque forman parte de los registros de la tienda. La información que deba conservarse por ley, o que esté en respaldos, sigue las reglas del apartado 17.</p>
+</section>
+
+<section id="menores">
+  <h2>Menores de edad</h2>
+  <p>Este sitio y StorePhone están dirigidos a negocios y a personas mayores de dieciocho años. No recabamos de manera intencional datos de menores de edad. Si usted es madre, padre o tutor y sabe que un menor nos dio sus datos, escríbanos para eliminarlos.</p>
+  <p>Cuando una tienda atienda a un menor, le corresponde a ella obtener la autorización de quien ejerza la patria potestad o la tutela antes de registrar sus datos.</p>
+</section>
+
+<section id="usuario">
+  <h2>Responsabilidades de quien usa StorePhone</h2>
+  <ul>
+    <li>Dar datos verdaderos y mantenerlos actualizados.</li>
+    <li>Cuidar su contraseña, no compartirla y dar a cada persona su propio usuario.</li>
+    <li>Asignar solo los permisos que cada usuario necesita y retirar el acceso a quien deje de trabajar en el negocio.</li>
+    <li>Cerrar la sesión en aparatos compartidos y avisarnos de inmediato si sospecha que alguien entró sin permiso.</li>
+    <li>Informar a sus clientes, con su propio aviso de privacidad, qué datos les pide y para qué los usa.</li>
+    <li>Pedir solo los datos que en verdad necesita, y no usar el sistema para guardar información obtenida de forma ilícita.</li>
+    <li>Atender las solicitudes de acceso, rectificación, cancelación y oposición que le hagan sus clientes y empleados.</li>
+  </ul>
+</section>
+
+<section id="cambios">
+  <h2>Cambios a este aviso</h2>
+  <p>Podemos modificar este aviso por cambios en la ley, en nuestros servicios o en la forma de tratar los datos. La versión vigente siempre estará en www.neronfix.com/privacidad/, con su fecha en la parte de arriba. Si el cambio es importante, también lo avisaremos por WhatsApp, por correo o dentro de StorePhone.</p>
+  <p>Si un cambio incluye una finalidad nueva que requiera su consentimiento, se lo pediremos antes de usar sus datos para ese fin.</p>
+</section>
+
+<section id="autoridad">
+  <h2>Autoridad y ley aplicable</h2>
+  <p>Este aviso se rige por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, publicada en el Diario Oficial de la Federación el 20 de marzo de 2025, y por las demás disposiciones aplicables en los Estados Unidos Mexicanos.</p>
+  <p>Si considera que su derecho a la protección de datos personales fue vulnerado, o no está conforme con nuestra respuesta, puede presentar una solicitud de protección de datos ante la Secretaría Anticorrupción y Buen Gobierno, dentro de los quince días siguientes a la fecha en que le comuniquemos la respuesta. Si no recibió respuesta, puede presentarla a partir de que venza el plazo que teníamos para contestar. Le agradeceremos que antes nos escriba, para intentar resolverlo directamente.</p>
+</section>
+
+<section id="definiciones">
+  <h2>Definiciones</h2>
+  <ul>
+    <li><strong>Datos personales:</strong> cualquier información sobre una persona identificada o que pueda identificarse.</li>
+    <li><strong>Datos sensibles:</strong> los que afectan la esfera más íntima de la persona, o cuyo uso indebido puede dar origen a discriminación o a un riesgo grave.</li>
+    <li><strong>Titular:</strong> la persona a quien corresponden los datos.</li>
+    <li><strong>Responsable:</strong> quien decide sobre el tratamiento de los datos.</li>
+    <li><strong>Encargado:</strong> quien trata los datos por cuenta del responsable.</li>
+    <li><strong>Tratamiento:</strong> obtener, usar, registrar, organizar, conservar, consultar, comunicar, almacenar o eliminar datos personales, entre otras operaciones.</li>
+    <li><strong>Transferencia:</strong> comunicar datos a una persona distinta del titular, del responsable o del encargado.</li>
+    <li><strong>Derechos ARCO:</strong> los de acceso, rectificación, cancelación y oposición.</li>
+    <li><strong>Bloqueo:</strong> conservar los datos sin usarlos, solo para determinar posibles responsabilidades, hasta que se cumpla el plazo de prescripción.</li>
+    <li><strong>IMEI:</strong> el número que identifica a cada equipo celular.</li>
+  </ul>
+</section>
+
+<div class="final">
+  <p>¿Tiene alguna pregunta sobre este aviso o sobre sus datos? Escríbanos y le ayudamos.</p>
+  <a class="btn btn--vino" href="https://wa.me/5216462875283" rel="noopener">Escribir por WhatsApp</a>
+</div>
+</article>
+</div>
 </main>
 <footer class="pie">
   <div class="wrap">
-    <span>© 2026 Neron Fix · México</span>
-    <a href="/privacidad/">Aviso de privacidad</a>
+    <img src="/logo-oficial-cabecera.png" alt="Neron" width="132" height="102" loading="lazy">
     <a href="/">Conoce StorePhone</a>
-    <a href="https://www.youtube.com/@neronfix" target="_blank" rel="noopener">Síguenos en YouTube</a>
+    <a href="/capacitaciones/">Capacitaciones</a>
+    <a href="/privacidad/">Aviso de privacidad</a>
+    <a href="https://www.youtube.com/@neronfix" target="_blank" rel="noopener">YouTube</a>
+    <span class="fin">© 2026 Neron Fix · México</span>
   </div>
 </footer>
 </body>
