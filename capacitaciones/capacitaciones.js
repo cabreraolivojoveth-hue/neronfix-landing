@@ -84,9 +84,18 @@
     video.src = BASE + archivo + '.mp4?v=' + d.v;
     if (tocar) reproduce();
   }
+  /* En qué plan viene la función, debajo del video: por eso puede no salirle a alguien (Joveth, 28/12/2026). */
+  var PLANES = { todos: ['Viene en todos los planes.', 'los permisos de tu cuenta'], premium: ['Viene en los planes Premium y Pro.', 'tu plan en Configuración, o los permisos de tu cuenta'], pro: ['Viene en el plan Pro.', 'tu plan en Configuración, o los permisos de tu cuenta'] };
+  function planDe(l) {
+    var clave = l.li.getAttribute('data-plan'), p = PLANES[clave], nota = l.li.getAttribute('data-nota');
+    $('sala-plan').className = 'plan plan--' + clave;
+    $('sala-plan').textContent = l.li.querySelector('.plan').textContent;
+    $('sala-plan-txt').textContent = p[0] + (nota ? ' ' + nota : '') + ' ¿No te aparece? Revisa ' + p[1] + '.';
+  }
   function abre(l, tocar) {
     abierta = l;
     $('sala-t').textContent = l.titulo;
+    planDe(l);
     modo.hidden = !(l.rapido && l.completo);
     pon(l.rapido ? 'rapido' : 'completo', tocar);
     sala.hidden = false;

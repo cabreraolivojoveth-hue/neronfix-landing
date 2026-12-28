@@ -13,48 +13,54 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 
-# (id del video, nombre, para qué sirve, ¿lo necesita también el personal?)
+# En qué plan viene cada función: la oferta de la portada («Comparar qué incluye cada plan») y decisiones/DECISIONES.md
+# «Qué incluye cada plan». Si cambia allá, cambia aquí (Joveth, 28/12/2026: que cada video diga en qué plan viene).
+PLANES = {'todos': 'Todos los planes', 'premium': 'Desde Premium', 'pro': 'Plan Pro'}
+NOTAS = {'15-usuarios': 'Los permisos a tu medida vienen desde Premium.',
+         '21-revision-de-equipos': 'Las consultas por IMEI usan saldo, que se compra aparte.'}
+
+# (id del video, nombre, para qué sirve, ¿lo necesita también el personal?, plan)
 ETAPAS = [
     ('Conoce tu sistema', 'Lo primero: ubicarte y dejar tus datos listos.', [
-        ('01-inicio', 'Inicio', 'Qué te dice la primera pantalla y cómo llegar a todo.', True),
-        ('24-neri', 'Neri, tu asistente', 'Pregúntale cómo se hace algo y te guía en la pantalla.', False),
-        ('19-mi-negocio', 'Mi negocio', 'Los datos de tu tienda, tu perfil y tu contraseña.', False),
-        ('18-configuracion', 'Configuración', 'Tu ticket, tus catálogos y cómo trabaja tu tienda.', False),
-        ('27-impresion', 'Impresora, etiquetas y cajón', 'Conecta tu impresora y prueba que todo salga bien.', False),
-        ('28-celular-y-sin-internet', 'En tu celular y sin internet', 'Ponlo en tu celular y qué hacer si se va el internet.', True),
+        ('01-inicio', 'Inicio', 'Qué te dice la primera pantalla y cómo llegar a todo.', True, 'todos'),
+        ('24-neri', 'Neri, tu asistente', 'Pregúntale cómo se hace algo y te guía en la pantalla.', False, 'pro'),
+        ('19-mi-negocio', 'Mi negocio', 'Los datos de tu tienda, tu perfil y tu contraseña.', False, 'todos'),
+        ('18-configuracion', 'Configuración', 'Tu ticket, tus catálogos y cómo trabaja tu tienda.', False, 'todos'),
+        ('27-impresion', 'Impresora, etiquetas y cajón', 'Conecta tu impresora y prueba que todo salga bien.', False, 'todos'),
+        ('28-celular-y-sin-internet', 'En tu celular y sin internet', 'Ponlo en tu celular y qué hacer si se va el internet.', True, 'todos'),
     ]),
     ('Inventario y compras', 'Lo que tienes para vender y a quién se lo compraste.', [
-        ('03-inventario', 'Mi inventario', 'Da de alta tus equipos con IMEI, edítalos y encuéntralos.', True),
-        ('04-compras', 'Compras', 'Registra lo que compras, recíbelo y controla lo que debes.', False),
-        ('06-accesorios-de-entrega', 'Accesorios de entrega', 'Lo que regalas o entregas con cada equipo.', False),
-        ('21-revision-de-equipos', 'Revisión de equipos', 'Revisa un IMEI y prueba el equipo antes de comprarlo.', True),
-        ('29-traspasos', 'Traspasos', 'Manda equipos de una sucursal a otra.', False),
+        ('03-inventario', 'Mi inventario', 'Da de alta tus equipos con IMEI, edítalos y encuéntralos.', True, 'todos'),
+        ('04-compras', 'Compras', 'Registra lo que compras, recíbelo y controla lo que debes.', False, 'todos'),
+        ('06-accesorios-de-entrega', 'Accesorios de entrega', 'Lo que regalas o entregas con cada equipo.', False, 'todos'),
+        ('21-revision-de-equipos', 'Revisión de equipos', 'Revisa un IMEI y prueba el equipo antes de comprarlo.', True, 'todos'),
+        ('29-traspasos', 'Traspasos', 'Manda equipos de una sucursal a otra.', False, 'pro'),
     ]),
     ('Vende y cobra', 'El trabajo de todos los días en el mostrador.', [
-        ('02-nueva-venta', 'Nueva venta', 'Una venta completa, desde escoger el equipo hasta el ticket.', True),
-        ('25-equipo-a-cuenta', 'Equipo a cuenta', 'Recibe el equipo de tu cliente como parte del pago.', True),
-        ('08-ventas', 'Ventas', 'Encuentra una venta, reimprime su ticket o corrígela.', True),
-        ('05-apartados', 'Apartados', 'Aparta un equipo, recibe abonos y entrégalo.', True),
-        ('09-creditos', 'Créditos', 'Quién te debe, cuánto y cómo registrar cada abono.', True),
-        ('10-clientes', 'Clientes', 'La ficha de cada cliente, con sus compras y sus notas.', True),
-        ('23-mis-catalogos', 'Mis catálogos', 'Tus equipos en un enlace, para mandarlo a tus clientes.', False),
+        ('02-nueva-venta', 'Nueva venta', 'Una venta completa, desde escoger el equipo hasta el ticket.', True, 'todos'),
+        ('25-equipo-a-cuenta', 'Equipo a cuenta', 'Recibe el equipo de tu cliente como parte del pago.', True, 'premium'),
+        ('08-ventas', 'Ventas', 'Encuentra una venta, reimprime su ticket o corrígela.', True, 'todos'),
+        ('05-apartados', 'Apartados', 'Aparta un equipo, recibe abonos y entrégalo.', True, 'premium'),
+        ('09-creditos', 'Créditos', 'Quién te debe, cuánto y cómo registrar cada abono.', True, 'todos'),
+        ('10-clientes', 'Clientes', 'La ficha de cada cliente, con sus compras y sus notas.', True, 'todos'),
+        ('23-mis-catalogos', 'Mis catálogos', 'Tus equipos en un enlace, para mandarlo a tus clientes.', False, 'todos'),
     ]),
     ('Tu dinero', 'Lo que entra, lo que sale y lo que ganas.', [
-        ('07-caja', 'Caja', 'Abre, registra entradas y salidas, y haz tu corte.', True),
-        ('13-ingresos-y-gastos', 'Ingresos y gastos', 'La renta, la luz y todo lo que no es una venta.', False),
-        ('17-reportes', 'Reportes', 'Tus números del mes, tus metas y tu análisis de ventas.', False),
+        ('07-caja', 'Caja', 'Abre, registra entradas y salidas, y haz tu corte.', True, 'todos'),
+        ('13-ingresos-y-gastos', 'Ingresos y gastos', 'La renta, la luz y todo lo que no es una venta.', False, 'todos'),
+        ('17-reportes', 'Reportes', 'Tus números del mes, tus metas y tu análisis de ventas.', False, 'premium'),
     ]),
     ('Después de la venta', 'Cuando un equipo regresa o llega a reparación.', [
-        ('12-garantias', 'Garantías e incidencias', 'Recibe una garantía y dale seguimiento hasta cerrarla.', True),
-        ('11-reparaciones', 'Reparaciones', 'Desde que recibes el equipo hasta que lo entregas y cobras.', True),
+        ('12-garantias', 'Garantías e incidencias', 'Recibe una garantía y dale seguimiento hasta cerrarla.', True, 'todos'),
+        ('11-reparaciones', 'Reparaciones', 'Desde que recibes el equipo hasta que lo entregas y cobras.', True, 'todos'),
     ]),
     ('Tu equipo de trabajo', 'Quién entra, qué puede hacer y qué hizo.', [
-        ('15-usuarios', 'Usuarios', 'Invita a tu personal y decide qué ve cada quien.', False),
-        ('20-mis-ventas-y-mis-equipos', 'Mis ventas y Mis equipos', 'Lo que ve cada vendedor: sus ventas y sus comisiones.', True),
-        ('26-comisiones', 'Comisiones', 'Cuánto gana cada vendedor y cómo llevar la cuenta.', False),
-        ('14-liquidaciones', 'Liquidaciones', 'Cuánto le toca a cada colaborador y cómo pagarle.', False),
-        ('16-auditoria', 'Auditoría', 'Quién hizo qué en tu tienda, con día y hora.', False),
-        ('22-sucursales', 'Sucursales', 'Agrega otra tienda y mira todas juntas.', False),
+        ('15-usuarios', 'Usuarios', 'Invita a tu personal y decide qué ve cada quien.', False, 'todos'),
+        ('20-mis-ventas-y-mis-equipos', 'Mis ventas y Mis equipos', 'Lo que ve cada vendedor: sus ventas y sus comisiones.', True, 'premium'),
+        ('26-comisiones', 'Comisiones', 'Cuánto gana cada vendedor y cómo llevar la cuenta.', False, 'premium'),
+        ('14-liquidaciones', 'Liquidaciones', 'Cuánto le toca a cada colaborador y cómo pagarle.', False, 'premium'),
+        ('16-auditoria', 'Auditoría', 'Quién hizo qué en tu tienda, con día y hora.', False, 'premium'),
+        ('22-sucursales', 'Sucursales', 'Agrega otra tienda y mira todas juntas.', False, 'pro'),
     ]),
 ]
 
@@ -66,15 +72,15 @@ n = 0
 secciones, camino = [], []
 for k, (titulo, sub, lecciones) in enumerate(ETAPAS, 1):
     filas = []
-    for d, (vid, nombre, para, personal) in enumerate(lecciones):
+    for d, (vid, nombre, para, personal, plan) in enumerate(lecciones):
         n += 1
         slug = vid.split('-', 1)[1]
         filas.append(f'''
-        <li class="lec" data-video="{vid}" data-personal="{'si' if personal else 'no'}" data-r style="--d:{d % 3}">
+        <li class="lec" data-video="{vid}" data-personal="{'si' if personal else 'no'}" data-plan="{plan}"{f' data-nota="{e(NOTAS[vid])}"' if vid in NOTAS else ''} data-r style="--d:{d % 3}">
           <a class="lec__a" href="#{slug}" aria-describedby="e-{slug}">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección {n}</span>
+              <span class="lec__n">Lección {n} <span class="plan plan--{plan}">{PLANES[plan]}</span></span>
               <span class="lec__t">{e(nombre)}</span>
               <span class="lec__p">{e(para)}</span>
               <span class="lec__e" id="e-{slug}"></span>

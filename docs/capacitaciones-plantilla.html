@@ -114,6 +114,7 @@ section{padding:128px 0}
 .sala__n{font-weight:600;font-size:.9375rem;color:var(--gold-cl)}
 .sala h2{margin-top:4px;font-size:clamp(1.85rem,3.6vw,2.875rem)}
 .sala h2:focus{outline:none}
+.sala__plan{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:rgba(255,255,255,.78)}
 .sala__caps{margin:12px 0 0 -12px;display:flex;flex-wrap:wrap;gap:2px 4px}
 .sala__caps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;text-align:left;color:rgba(255,255,255,.82);transition:background-color .3s var(--out),color .3s var(--out)}
 .sala__caps button span{font-weight:600;font-size:.875rem;color:var(--gold-cl);font-variant-numeric:tabular-nums}
@@ -128,6 +129,7 @@ section{padding:128px 0}
 .temario__cab{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:end;justify-content:space-between}
 .avance{flex:0 1 320px;font-weight:500;color:var(--ink2)}
 .avance__barra{margin-top:10px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.temario .liga{color:var(--wine);font-weight:600;text-underline-offset:3px}
 .avance__barra i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--wine));transform:scaleX(0);transform-origin:0 0;transition:transform .8s var(--sale)}
 .filtro{display:inline-flex;gap:4px;margin-top:40px;padding:5px;border-radius:999px;background:var(--soft)}
 .filtro button{min-height:46px;padding:8px 22px;border-radius:999px;font-weight:600;color:var(--ink2);transition:background-color .3s var(--out),color .3s var(--out),box-shadow .3s var(--out)}
@@ -147,7 +149,12 @@ section{padding:128px 0}
 .lec__txt{display:block;padding:22px 24px 26px}
 .lec__txt>span{display:block}
 .lec__n{font-size:.875rem;font-weight:600;color:var(--gold-tx)}
-.lec__t{margin-top:2px;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.plan{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:.8125rem;line-height:1.35;letter-spacing:0;white-space:nowrap}
+.plan--todos{background:#e8dfd6;color:var(--ink2)}
+.plan--premium{background:#f1dcae;color:#5c3f0b}
+.plan--pro{background:var(--wine);color:#fff}
+.lec__n{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.lec__t{margin-top:8px;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .lec__p{margin-top:8px;color:var(--ink2);font-size:1rem;line-height:1.45}
 .lec__e{margin-top:12px;color:var(--ink3);font-size:.9375rem;font-variant-numeric:tabular-nums}
 .lec--vista .lec__e{color:var(--wine);font-weight:600}
@@ -264,7 +271,7 @@ section{padding:128px 0}
 @media print{.hdr{position:static}.sala,.filtro,.cta{display:none!important}[data-r],.hero *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 </style>
 <script src="/servicios.js?v=2" defer></script>
-<script src="/capacitaciones/capacitaciones.js?v=3" defer></script>
+<script src="/capacitaciones/capacitaciones.js?v=4" defer></script>
 </head>
 <body>
 <header class="hdr">
@@ -312,6 +319,7 @@ section{padding:128px 0}
       <div>
         <p class="sala__n" id="sala-n"></p>
         <h2 id="sala-t" tabindex="-1"></h2>
+        <p class="sala__plan"><span class="plan" id="sala-plan"></span><span id="sala-plan-txt"></span></p>
         <ol class="sala__caps" id="sala-caps" aria-label="Ir a una parte del video"></ol>
         <p class="sala__aviso" id="sala-aviso" role="status" hidden></p>
       </div>
@@ -337,7 +345,7 @@ section{padding:128px 0}
 <section class="temario" id="temario">
   <div class="wrap">
     <div class="temario__cab">
-      <div class="intro" data-r><h2>Temario</h2><p>Si no ves un módulo en tu tienda, depende de tu plan o de los permisos de tu cuenta.</p></div>
+      <div class="intro" data-r><h2>Temario</h2><p>Cada lección dice en qué plan viene. Si algo no te aparece en tu tienda, revisa tu plan o los permisos de tu cuenta. <a class="liga" href="/#planes">Ver qué trae cada plan</a></p></div>
       <div class="avance" id="avance" hidden><span id="avance-txt" role="status"></span><div class="avance__barra" aria-hidden="true"><i id="avance-barra"></i></div></div>
     </div>
     <noscript><p class="chico">Para ver los videos, activa JavaScript en tu navegador.</p></noscript>
@@ -354,7 +362,7 @@ section{padding:128px 0}
   <div class="wrap">
     <div data-r>
       <h2 id="neri-t">Y dentro del sistema, Neri te guía</h2>
-      <p>Con la cuenta del dueño, pregúntale cómo hacer algo y toca «Guiarme en pantalla». Te va señalando cada botón, en tu propia tienda.</p>
+      <p>Con la cuenta del dueño, pregúntale cómo hacer algo y toca «Guiarme en pantalla». Te va señalando cada botón, en tu propia tienda. Viene en el plan Pro.</p>
     </div>
     <div class="charla">
       <div class="burbuja burbuja--yo" data-r="globo" style="--d:1">¿Cómo agrego un empleado?</div>

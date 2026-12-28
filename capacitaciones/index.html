@@ -114,6 +114,7 @@ section{padding:128px 0}
 .sala__n{font-weight:600;font-size:.9375rem;color:var(--gold-cl)}
 .sala h2{margin-top:4px;font-size:clamp(1.85rem,3.6vw,2.875rem)}
 .sala h2:focus{outline:none}
+.sala__plan{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:rgba(255,255,255,.78)}
 .sala__caps{margin:12px 0 0 -12px;display:flex;flex-wrap:wrap;gap:2px 4px}
 .sala__caps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;text-align:left;color:rgba(255,255,255,.82);transition:background-color .3s var(--out),color .3s var(--out)}
 .sala__caps button span{font-weight:600;font-size:.875rem;color:var(--gold-cl);font-variant-numeric:tabular-nums}
@@ -128,6 +129,7 @@ section{padding:128px 0}
 .temario__cab{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:end;justify-content:space-between}
 .avance{flex:0 1 320px;font-weight:500;color:var(--ink2)}
 .avance__barra{margin-top:10px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.temario .liga{color:var(--wine);font-weight:600;text-underline-offset:3px}
 .avance__barra i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--wine));transform:scaleX(0);transform-origin:0 0;transition:transform .8s var(--sale)}
 .filtro{display:inline-flex;gap:4px;margin-top:40px;padding:5px;border-radius:999px;background:var(--soft)}
 .filtro button{min-height:46px;padding:8px 22px;border-radius:999px;font-weight:600;color:var(--ink2);transition:background-color .3s var(--out),color .3s var(--out),box-shadow .3s var(--out)}
@@ -147,7 +149,12 @@ section{padding:128px 0}
 .lec__txt{display:block;padding:22px 24px 26px}
 .lec__txt>span{display:block}
 .lec__n{font-size:.875rem;font-weight:600;color:var(--gold-tx)}
-.lec__t{margin-top:2px;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.plan{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:.8125rem;line-height:1.35;letter-spacing:0;white-space:nowrap}
+.plan--todos{background:#e8dfd6;color:var(--ink2)}
+.plan--premium{background:#f1dcae;color:#5c3f0b}
+.plan--pro{background:var(--wine);color:#fff}
+.lec__n{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.lec__t{margin-top:8px;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .lec__p{margin-top:8px;color:var(--ink2);font-size:1rem;line-height:1.45}
 .lec__e{margin-top:12px;color:var(--ink3);font-size:.9375rem;font-variant-numeric:tabular-nums}
 .lec--vista .lec__e{color:var(--wine);font-weight:600}
@@ -264,7 +271,7 @@ section{padding:128px 0}
 @media print{.hdr{position:static}.sala,.filtro,.cta{display:none!important}[data-r],.hero *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 </style>
 <script src="/servicios.js?v=2" defer></script>
-<script src="/capacitaciones/capacitaciones.js?v=3" defer></script>
+<script src="/capacitaciones/capacitaciones.js?v=4" defer></script>
 </head>
 <body>
 <header class="hdr">
@@ -312,6 +319,7 @@ section{padding:128px 0}
       <div>
         <p class="sala__n" id="sala-n"></p>
         <h2 id="sala-t" tabindex="-1"></h2>
+        <p class="sala__plan"><span class="plan" id="sala-plan"></span><span id="sala-plan-txt"></span></p>
         <ol class="sala__caps" id="sala-caps" aria-label="Ir a una parte del video"></ol>
         <p class="sala__aviso" id="sala-aviso" role="status" hidden></p>
       </div>
@@ -343,7 +351,7 @@ section{padding:128px 0}
 <section class="temario" id="temario">
   <div class="wrap">
     <div class="temario__cab">
-      <div class="intro" data-r><h2>Temario</h2><p>Si no ves un módulo en tu tienda, depende de tu plan o de los permisos de tu cuenta.</p></div>
+      <div class="intro" data-r><h2>Temario</h2><p>Cada lección dice en qué plan viene. Si algo no te aparece en tu tienda, revisa tu plan o los permisos de tu cuenta. <a class="liga" href="/#planes">Ver qué trae cada plan</a></p></div>
       <div class="avance" id="avance" hidden><span id="avance-txt" role="status"></span><div class="avance__barra" aria-hidden="true"><i id="avance-barra"></i></div></div>
     </div>
     <noscript><p class="chico">Para ver los videos, activa JavaScript en tu navegador.</p></noscript>
@@ -355,66 +363,66 @@ section{padding:128px 0}
     <section class="etapa" id="etapa-1" aria-labelledby="et1">
       <div class="etapa__cab" data-r><span class="etapa__n" aria-hidden="true">1</span><div><h2 id="et1">Conoce tu sistema</h2><p>Lo primero: ubicarte y dejar tus datos listos.</p></div></div>
       <ol class="lecs">
-        <li class="lec" data-video="01-inicio" data-personal="si" data-r style="--d:0">
+        <li class="lec" data-video="01-inicio" data-personal="si" data-plan="todos" data-r style="--d:0">
           <a class="lec__a" href="#inicio" aria-describedby="e-inicio">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 1</span>
+              <span class="lec__n">Lección 1 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Inicio</span>
               <span class="lec__p">Qué te dice la primera pantalla y cómo llegar a todo.</span>
               <span class="lec__e" id="e-inicio"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="24-neri" data-personal="no" data-r style="--d:1">
+        <li class="lec" data-video="24-neri" data-personal="no" data-plan="pro" data-r style="--d:1">
           <a class="lec__a" href="#neri" aria-describedby="e-neri">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 2</span>
+              <span class="lec__n">Lección 2 <span class="plan plan--pro">Plan Pro</span></span>
               <span class="lec__t">Neri, tu asistente</span>
               <span class="lec__p">Pregúntale cómo se hace algo y te guía en la pantalla.</span>
               <span class="lec__e" id="e-neri"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="19-mi-negocio" data-personal="no" data-r style="--d:2">
+        <li class="lec" data-video="19-mi-negocio" data-personal="no" data-plan="todos" data-r style="--d:2">
           <a class="lec__a" href="#mi-negocio" aria-describedby="e-mi-negocio">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 3</span>
+              <span class="lec__n">Lección 3 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Mi negocio</span>
               <span class="lec__p">Los datos de tu tienda, tu perfil y tu contraseña.</span>
               <span class="lec__e" id="e-mi-negocio"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="18-configuracion" data-personal="no" data-r style="--d:0">
+        <li class="lec" data-video="18-configuracion" data-personal="no" data-plan="todos" data-r style="--d:0">
           <a class="lec__a" href="#configuracion" aria-describedby="e-configuracion">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 4</span>
+              <span class="lec__n">Lección 4 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Configuración</span>
               <span class="lec__p">Tu ticket, tus catálogos y cómo trabaja tu tienda.</span>
               <span class="lec__e" id="e-configuracion"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="27-impresion" data-personal="no" data-r style="--d:1">
+        <li class="lec" data-video="27-impresion" data-personal="no" data-plan="todos" data-r style="--d:1">
           <a class="lec__a" href="#impresion" aria-describedby="e-impresion">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 5</span>
+              <span class="lec__n">Lección 5 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Impresora, etiquetas y cajón</span>
               <span class="lec__p">Conecta tu impresora y prueba que todo salga bien.</span>
               <span class="lec__e" id="e-impresion"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="28-celular-y-sin-internet" data-personal="si" data-r style="--d:2">
+        <li class="lec" data-video="28-celular-y-sin-internet" data-personal="si" data-plan="todos" data-r style="--d:2">
           <a class="lec__a" href="#celular-y-sin-internet" aria-describedby="e-celular-y-sin-internet">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 6</span>
+              <span class="lec__n">Lección 6 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">En tu celular y sin internet</span>
               <span class="lec__p">Ponlo en tu celular y qué hacer si se va el internet.</span>
               <span class="lec__e" id="e-celular-y-sin-internet"></span>
@@ -426,55 +434,55 @@ section{padding:128px 0}
     <section class="etapa" id="etapa-2" aria-labelledby="et2">
       <div class="etapa__cab" data-r><span class="etapa__n" aria-hidden="true">2</span><div><h2 id="et2">Inventario y compras</h2><p>Lo que tienes para vender y a quién se lo compraste.</p></div></div>
       <ol class="lecs">
-        <li class="lec" data-video="03-inventario" data-personal="si" data-r style="--d:0">
+        <li class="lec" data-video="03-inventario" data-personal="si" data-plan="todos" data-r style="--d:0">
           <a class="lec__a" href="#inventario" aria-describedby="e-inventario">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 7</span>
+              <span class="lec__n">Lección 7 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Mi inventario</span>
               <span class="lec__p">Da de alta tus equipos con IMEI, edítalos y encuéntralos.</span>
               <span class="lec__e" id="e-inventario"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="04-compras" data-personal="no" data-r style="--d:1">
+        <li class="lec" data-video="04-compras" data-personal="no" data-plan="todos" data-r style="--d:1">
           <a class="lec__a" href="#compras" aria-describedby="e-compras">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 8</span>
+              <span class="lec__n">Lección 8 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Compras</span>
               <span class="lec__p">Registra lo que compras, recíbelo y controla lo que debes.</span>
               <span class="lec__e" id="e-compras"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="06-accesorios-de-entrega" data-personal="no" data-r style="--d:2">
+        <li class="lec" data-video="06-accesorios-de-entrega" data-personal="no" data-plan="todos" data-r style="--d:2">
           <a class="lec__a" href="#accesorios-de-entrega" aria-describedby="e-accesorios-de-entrega">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 9</span>
+              <span class="lec__n">Lección 9 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Accesorios de entrega</span>
               <span class="lec__p">Lo que regalas o entregas con cada equipo.</span>
               <span class="lec__e" id="e-accesorios-de-entrega"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="21-revision-de-equipos" data-personal="si" data-r style="--d:0">
+        <li class="lec" data-video="21-revision-de-equipos" data-personal="si" data-plan="todos" data-nota="Las consultas por IMEI usan saldo, que se compra aparte." data-r style="--d:0">
           <a class="lec__a" href="#revision-de-equipos" aria-describedby="e-revision-de-equipos">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 10</span>
+              <span class="lec__n">Lección 10 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Revisión de equipos</span>
               <span class="lec__p">Revisa un IMEI y prueba el equipo antes de comprarlo.</span>
               <span class="lec__e" id="e-revision-de-equipos"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="29-traspasos" data-personal="no" data-r style="--d:1">
+        <li class="lec" data-video="29-traspasos" data-personal="no" data-plan="pro" data-r style="--d:1">
           <a class="lec__a" href="#traspasos" aria-describedby="e-traspasos">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 11</span>
+              <span class="lec__n">Lección 11 <span class="plan plan--pro">Plan Pro</span></span>
               <span class="lec__t">Traspasos</span>
               <span class="lec__p">Manda equipos de una sucursal a otra.</span>
               <span class="lec__e" id="e-traspasos"></span>
@@ -486,77 +494,77 @@ section{padding:128px 0}
     <section class="etapa" id="etapa-3" aria-labelledby="et3">
       <div class="etapa__cab" data-r><span class="etapa__n" aria-hidden="true">3</span><div><h2 id="et3">Vende y cobra</h2><p>El trabajo de todos los días en el mostrador.</p></div></div>
       <ol class="lecs">
-        <li class="lec" data-video="02-nueva-venta" data-personal="si" data-r style="--d:0">
+        <li class="lec" data-video="02-nueva-venta" data-personal="si" data-plan="todos" data-r style="--d:0">
           <a class="lec__a" href="#nueva-venta" aria-describedby="e-nueva-venta">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 12</span>
+              <span class="lec__n">Lección 12 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Nueva venta</span>
               <span class="lec__p">Una venta completa, desde escoger el equipo hasta el ticket.</span>
               <span class="lec__e" id="e-nueva-venta"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="25-equipo-a-cuenta" data-personal="si" data-r style="--d:1">
+        <li class="lec" data-video="25-equipo-a-cuenta" data-personal="si" data-plan="premium" data-r style="--d:1">
           <a class="lec__a" href="#equipo-a-cuenta" aria-describedby="e-equipo-a-cuenta">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 13</span>
+              <span class="lec__n">Lección 13 <span class="plan plan--premium">Desde Premium</span></span>
               <span class="lec__t">Equipo a cuenta</span>
               <span class="lec__p">Recibe el equipo de tu cliente como parte del pago.</span>
               <span class="lec__e" id="e-equipo-a-cuenta"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="08-ventas" data-personal="si" data-r style="--d:2">
+        <li class="lec" data-video="08-ventas" data-personal="si" data-plan="todos" data-r style="--d:2">
           <a class="lec__a" href="#ventas" aria-describedby="e-ventas">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 14</span>
+              <span class="lec__n">Lección 14 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Ventas</span>
               <span class="lec__p">Encuentra una venta, reimprime su ticket o corrígela.</span>
               <span class="lec__e" id="e-ventas"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="05-apartados" data-personal="si" data-r style="--d:0">
+        <li class="lec" data-video="05-apartados" data-personal="si" data-plan="premium" data-r style="--d:0">
           <a class="lec__a" href="#apartados" aria-describedby="e-apartados">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 15</span>
+              <span class="lec__n">Lección 15 <span class="plan plan--premium">Desde Premium</span></span>
               <span class="lec__t">Apartados</span>
               <span class="lec__p">Aparta un equipo, recibe abonos y entrégalo.</span>
               <span class="lec__e" id="e-apartados"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="09-creditos" data-personal="si" data-r style="--d:1">
+        <li class="lec" data-video="09-creditos" data-personal="si" data-plan="todos" data-r style="--d:1">
           <a class="lec__a" href="#creditos" aria-describedby="e-creditos">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 16</span>
+              <span class="lec__n">Lección 16 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Créditos</span>
               <span class="lec__p">Quién te debe, cuánto y cómo registrar cada abono.</span>
               <span class="lec__e" id="e-creditos"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="10-clientes" data-personal="si" data-r style="--d:2">
+        <li class="lec" data-video="10-clientes" data-personal="si" data-plan="todos" data-r style="--d:2">
           <a class="lec__a" href="#clientes" aria-describedby="e-clientes">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 17</span>
+              <span class="lec__n">Lección 17 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Clientes</span>
               <span class="lec__p">La ficha de cada cliente, con sus compras y sus notas.</span>
               <span class="lec__e" id="e-clientes"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="23-mis-catalogos" data-personal="no" data-r style="--d:0">
+        <li class="lec" data-video="23-mis-catalogos" data-personal="no" data-plan="todos" data-r style="--d:0">
           <a class="lec__a" href="#mis-catalogos" aria-describedby="e-mis-catalogos">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 18</span>
+              <span class="lec__n">Lección 18 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Mis catálogos</span>
               <span class="lec__p">Tus equipos en un enlace, para mandarlo a tus clientes.</span>
               <span class="lec__e" id="e-mis-catalogos"></span>
@@ -568,33 +576,33 @@ section{padding:128px 0}
     <section class="etapa" id="etapa-4" aria-labelledby="et4">
       <div class="etapa__cab" data-r><span class="etapa__n" aria-hidden="true">4</span><div><h2 id="et4">Tu dinero</h2><p>Lo que entra, lo que sale y lo que ganas.</p></div></div>
       <ol class="lecs">
-        <li class="lec" data-video="07-caja" data-personal="si" data-r style="--d:0">
+        <li class="lec" data-video="07-caja" data-personal="si" data-plan="todos" data-r style="--d:0">
           <a class="lec__a" href="#caja" aria-describedby="e-caja">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 19</span>
+              <span class="lec__n">Lección 19 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Caja</span>
               <span class="lec__p">Abre, registra entradas y salidas, y haz tu corte.</span>
               <span class="lec__e" id="e-caja"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="13-ingresos-y-gastos" data-personal="no" data-r style="--d:1">
+        <li class="lec" data-video="13-ingresos-y-gastos" data-personal="no" data-plan="todos" data-r style="--d:1">
           <a class="lec__a" href="#ingresos-y-gastos" aria-describedby="e-ingresos-y-gastos">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 20</span>
+              <span class="lec__n">Lección 20 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Ingresos y gastos</span>
               <span class="lec__p">La renta, la luz y todo lo que no es una venta.</span>
               <span class="lec__e" id="e-ingresos-y-gastos"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="17-reportes" data-personal="no" data-r style="--d:2">
+        <li class="lec" data-video="17-reportes" data-personal="no" data-plan="premium" data-r style="--d:2">
           <a class="lec__a" href="#reportes" aria-describedby="e-reportes">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 21</span>
+              <span class="lec__n">Lección 21 <span class="plan plan--premium">Desde Premium</span></span>
               <span class="lec__t">Reportes</span>
               <span class="lec__p">Tus números del mes, tus metas y tu análisis de ventas.</span>
               <span class="lec__e" id="e-reportes"></span>
@@ -606,22 +614,22 @@ section{padding:128px 0}
     <section class="etapa" id="etapa-5" aria-labelledby="et5">
       <div class="etapa__cab" data-r><span class="etapa__n" aria-hidden="true">5</span><div><h2 id="et5">Después de la venta</h2><p>Cuando un equipo regresa o llega a reparación.</p></div></div>
       <ol class="lecs">
-        <li class="lec" data-video="12-garantias" data-personal="si" data-r style="--d:0">
+        <li class="lec" data-video="12-garantias" data-personal="si" data-plan="todos" data-r style="--d:0">
           <a class="lec__a" href="#garantias" aria-describedby="e-garantias">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 22</span>
+              <span class="lec__n">Lección 22 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Garantías e incidencias</span>
               <span class="lec__p">Recibe una garantía y dale seguimiento hasta cerrarla.</span>
               <span class="lec__e" id="e-garantias"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="11-reparaciones" data-personal="si" data-r style="--d:1">
+        <li class="lec" data-video="11-reparaciones" data-personal="si" data-plan="todos" data-r style="--d:1">
           <a class="lec__a" href="#reparaciones" aria-describedby="e-reparaciones">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 23</span>
+              <span class="lec__n">Lección 23 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Reparaciones</span>
               <span class="lec__p">Desde que recibes el equipo hasta que lo entregas y cobras.</span>
               <span class="lec__e" id="e-reparaciones"></span>
@@ -633,66 +641,66 @@ section{padding:128px 0}
     <section class="etapa" id="etapa-6" aria-labelledby="et6">
       <div class="etapa__cab" data-r><span class="etapa__n" aria-hidden="true">6</span><div><h2 id="et6">Tu equipo de trabajo</h2><p>Quién entra, qué puede hacer y qué hizo.</p></div></div>
       <ol class="lecs">
-        <li class="lec" data-video="15-usuarios" data-personal="no" data-r style="--d:0">
+        <li class="lec" data-video="15-usuarios" data-personal="no" data-plan="todos" data-nota="Los permisos a tu medida vienen desde Premium." data-r style="--d:0">
           <a class="lec__a" href="#usuarios" aria-describedby="e-usuarios">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 24</span>
+              <span class="lec__n">Lección 24 <span class="plan plan--todos">Todos los planes</span></span>
               <span class="lec__t">Usuarios</span>
               <span class="lec__p">Invita a tu personal y decide qué ve cada quien.</span>
               <span class="lec__e" id="e-usuarios"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="20-mis-ventas-y-mis-equipos" data-personal="si" data-r style="--d:1">
+        <li class="lec" data-video="20-mis-ventas-y-mis-equipos" data-personal="si" data-plan="premium" data-r style="--d:1">
           <a class="lec__a" href="#mis-ventas-y-mis-equipos" aria-describedby="e-mis-ventas-y-mis-equipos">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 25</span>
+              <span class="lec__n">Lección 25 <span class="plan plan--premium">Desde Premium</span></span>
               <span class="lec__t">Mis ventas y Mis equipos</span>
               <span class="lec__p">Lo que ve cada vendedor: sus ventas y sus comisiones.</span>
               <span class="lec__e" id="e-mis-ventas-y-mis-equipos"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="26-comisiones" data-personal="no" data-r style="--d:2">
+        <li class="lec" data-video="26-comisiones" data-personal="no" data-plan="premium" data-r style="--d:2">
           <a class="lec__a" href="#comisiones" aria-describedby="e-comisiones">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 26</span>
+              <span class="lec__n">Lección 26 <span class="plan plan--premium">Desde Premium</span></span>
               <span class="lec__t">Comisiones</span>
               <span class="lec__p">Cuánto gana cada vendedor y cómo llevar la cuenta.</span>
               <span class="lec__e" id="e-comisiones"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="14-liquidaciones" data-personal="no" data-r style="--d:0">
+        <li class="lec" data-video="14-liquidaciones" data-personal="no" data-plan="premium" data-r style="--d:0">
           <a class="lec__a" href="#liquidaciones" aria-describedby="e-liquidaciones">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 27</span>
+              <span class="lec__n">Lección 27 <span class="plan plan--premium">Desde Premium</span></span>
               <span class="lec__t">Liquidaciones</span>
               <span class="lec__p">Cuánto le toca a cada colaborador y cómo pagarle.</span>
               <span class="lec__e" id="e-liquidaciones"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="16-auditoria" data-personal="no" data-r style="--d:1">
+        <li class="lec" data-video="16-auditoria" data-personal="no" data-plan="premium" data-r style="--d:1">
           <a class="lec__a" href="#auditoria" aria-describedby="e-auditoria">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 28</span>
+              <span class="lec__n">Lección 28 <span class="plan plan--premium">Desde Premium</span></span>
               <span class="lec__t">Auditoría</span>
               <span class="lec__p">Quién hizo qué en tu tienda, con día y hora.</span>
               <span class="lec__e" id="e-auditoria"></span>
             </span>
           </a>
         </li>
-        <li class="lec" data-video="22-sucursales" data-personal="no" data-r style="--d:2">
+        <li class="lec" data-video="22-sucursales" data-personal="no" data-plan="pro" data-r style="--d:2">
           <a class="lec__a" href="#sucursales" aria-describedby="e-sucursales">
             <span class="lec__img"></span>
             <span class="lec__txt">
-              <span class="lec__n">Lección 29</span>
+              <span class="lec__n">Lección 29 <span class="plan plan--pro">Plan Pro</span></span>
               <span class="lec__t">Sucursales</span>
               <span class="lec__p">Agrega otra tienda y mira todas juntas.</span>
               <span class="lec__e" id="e-sucursales"></span>
@@ -709,7 +717,7 @@ section{padding:128px 0}
   <div class="wrap">
     <div data-r>
       <h2 id="neri-t">Y dentro del sistema, Neri te guía</h2>
-      <p>Con la cuenta del dueño, pregúntale cómo hacer algo y toca «Guiarme en pantalla». Te va señalando cada botón, en tu propia tienda.</p>
+      <p>Con la cuenta del dueño, pregúntale cómo hacer algo y toca «Guiarme en pantalla». Te va señalando cada botón, en tu propia tienda. Viene en el plan Pro.</p>
     </div>
     <div class="charla">
       <div class="burbuja burbuja--yo" data-r="globo" style="--d:1">¿Cómo agrego un empleado?</div>
