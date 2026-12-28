@@ -18,12 +18,16 @@
 
   if (!('IntersectionObserver' in window)) return
 
-  // La barra de WhatsApp solo se guarda mientras el botón del final está a la vista: siempre hay uno a la mano
-  var barra = document.querySelector('.barra'), final = document.querySelector('#cierre a[href*="wa.me/"]')
-  if (barra && final) {
-    new IntersectionObserver(function (l) {
-      barra.classList.toggle('fuera', l[l.length - 1].intersectionRatio >= 0.6)
-    }, { threshold: 0.6, rootMargin: '-60px 0px 0px 0px' }).observe(final)
+  // La barra solo se guarda mientras los botones del final (crear la cuenta y WhatsApp) están a la vista: siempre hay uno de cada uno a la mano
+  var barra = document.querySelector('.barra')
+  var finales = [].slice.call(document.querySelectorAll('#cierre a[href*="wa.me/"],#cierre a[href*="/registro"]'))
+  if (barra && finales.length) {
+    var vistos = finales.map(function () { return false })
+    var ojo = new IntersectionObserver(function (l) {
+      l.forEach(function (e) { vistos[finales.indexOf(e.target)] = e.intersectionRatio >= 0.6 })
+      barra.classList.toggle('fuera', vistos.every(Boolean))
+    }, { threshold: 0.6, rootMargin: '-60px 0px 0px 0px' })
+    finales.forEach(function (f) { ojo.observe(f) })
   }
 
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)')

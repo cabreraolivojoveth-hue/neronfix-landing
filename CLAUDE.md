@@ -89,7 +89,7 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   en `decisiones/DECISIONES.md` «2026-11-19 · Qué incluye cada plan»: Normal lo básico, Premium
   comisionistas/apartados/roles a tu gusto/Auditoría/reportes, Pro sucursales/traspasos/Neri. La app
   aún NO limita funciones por plan (solo usuarios y sucursales): nunca escribir «se bloquea». La
-  prueba gratis trae todo abierto. Las páginas por ciudad dicen el plan de cada función.
+  cuenta que uno crea trae Premium 30 días; Pro se arma con nosotros y su prueba trae todo abierto. Las páginas por ciudad dicen el plan de cada función.
 - **Solo lo que el programa hace HOY (Joveth, 19/11/2026):** nada de tienda en línea, cupones,
   contratos (tampoco de confidencialidad), firmas de reparación, facturación, consignación (solo un
   negocio la tiene), dominio propio, soporte prioritario ni respaldo diario sin comprobar. Cada
@@ -100,15 +100,15 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   en la pregunta «¿Cuánto cuesta?» y en el JSON-LD: si cambian, se cambian en los
   tres; la prueba (`neron-landing/pruebas/prueba-landing.mjs`) vigila que
   coincidan, y que las preguntas del JSON-LD sean idénticas a las visibles.
-- **Alta cerrada:** el alta es por invitación y pasa por WhatsApp 646 287 5283. Los botones
-  generales (cabecera, portada, barra flotante) abren WhatsApp con «Hola, quiero acceso a
-  StorePhone»; los botones de PLAN abren la mini encuesta (abajo). Nada de «crear cuenta»
-  ni «sin tarjeta». `storephone.neronfix.com` solo se liga como «Entrar».
+- **Alta abierta (27/12/2026, Joveth):** «Crear mi cuenta gratis» es el botón principal y lleva a
+  `https://storephone.neronfix.com/registro`; WhatsApp 646 287 5283 es la segunda opción, y la única en Pro
+  y «a la medida». La prueba es de 30 días, sin tarjeta y con lo de Premium (5 usuarios, 1 sucursal): no
+  decir «todo abierto» fuera de Pro. Si se cambia `medicion.js` o `etiqueta-google.js`, se sube su `?v=`.
 - **Prueba gratuita (Joveth, 10/11/2026):** SÍ se dice «gratis», pero solo en el formato aprobado:
   primer mes gratis (30 días); después empieza a correr el plan normal (letra chica con su
   precio con IVA); «si no te gusta, no estás obligado a quedarte»; atención directa con los
   programadores. Precio del plan TACHADO con «Gratis» en grande. NADA de 10% de descuento ni
-  otras promesas («sin tarjeta», «cancela cuando quieras»). Los botones de plan dicen «Probar
+  otras promesas («cancela cuando quieras»). Los botones de plan dicen «Probar
   gratis 30 días» y abren la MINI ENCUESTA de 6 pasos (`encuesta.js`: plan, tienda, ciudad,
   sucursales, correo, resumen) que arma el mensaje de WhatsApp «Hola, quiero mi prueba gratuita
   (30 días) de StorePhone…»; no guarda nada en servidor. La prueba es
