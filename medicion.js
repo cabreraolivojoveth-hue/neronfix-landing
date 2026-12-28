@@ -1,6 +1,6 @@
 /* Medición de StorePhone (06/11/2026). Chico, propio y diferido.
 
-   1) MARCA PROPIA (prendida): cada toque a un botón de WhatsApp manda una marca vacía
+   1) MARCA PROPIA (prendida): cada toque a un botón de WhatsApp o de «Crear mi cuenta gratis» manda una marca vacía
       a nuestro servidor: POST /clic?d=<botón>&p=<página>&a=<1 llegó por anuncio · 0 no ·
       p prueba>. Esta marca no usa cookies ni datos de la persona ni nada de fuera.
 
@@ -59,8 +59,9 @@
     // clic normal = botón principal; el de en medio llega como auxclick (abrir en otra pestaña).
     // Así un navegador que mande los dos no cuenta doble.
     if (ev.type === 'click' ? ev.button !== 0 : ev.button !== 1) return
-    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"]') : null
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"],a[href$="storephone.neronfix.com/registro"]') : null
     if (!a) return
+    if (/\/registro$/.test(a.getAttribute('href') || '')) { marca('registro'); return } // 27/12/2026: «Crear mi cuenta gratis»
     if (a.hasAttribute('data-encuesta')) return // abre la encuesta, no WhatsApp: se cuenta con 'encuesta:inicio'
     marca(donde(a))
     if (conGoogle) window.gtag('event', 'conversion', { send_to: GOOGLE_ADS + '/' + ETIQUETA_WHATSAPP, transport_type: 'beacon' })

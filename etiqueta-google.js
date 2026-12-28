@@ -1,7 +1,8 @@
 /* Etiqueta de Google Ads + origen del anuncio (ACUERDO #9, 10/11/2026).
    Va en el <head> de todas las paginas (diferida). Hace tres cosas:
    1) Deja lista la etiqueta de Google (gtag.js se carga aparte, async, desde el <head>).
-   2) Cada clic a wa.me/5216462875283 manda la conversion de «clic en WhatsApp». NO se manda en /pagos/
+   2) Cada clic a wa.me/5216462875283 o a «Crear mi cuenta gratis» (27/12/2026: es el boton principal y, sin esto, el
+      anuncio dejaria de saber que funciona) manda la conversion de «clic en WhatsApp». NO se manda en /pagos/
       (ahi escriben clientes que ya pagan). El enlace abre igual: aqui no se frena ni se retrasa nada.
    3) Detecta de donde llego la persona (anuncio de Google/YouTube, Instagram/Facebook, utm_source),
       lo guarda en sessionStorage (vale para toda la visita) y lo pone en el mensaje de WhatsApp.
@@ -88,7 +89,7 @@
   function toque(ev) {
     try {
       if (ev.type === 'click' ? ev.button !== 0 : ev.button !== 1) return
-      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/' + NUMERO + '"]') : null
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/' + NUMERO + '"],a[href$="storephone.neronfix.com/registro"]') : null
       if (!a) return
       // data-encuesta: el clic normal (boton 0 sin ctrl/meta/shift; alt+clic tampoco abre WhatsApp, lo mismo que encuesta.js) abre la encuesta, no WhatsApp: no cuenta.
       // Con ctrl/meta/shift o con el boton de en medio el enlace SI abre WhatsApp: cuenta.
