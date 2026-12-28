@@ -13,7 +13,7 @@
       titulo: li.querySelector('.lec__t').textContent, estado: li.querySelector('.lec__e'),
       personal: li.getAttribute('data-personal') === 'si', dato: null, rapido: null, completo: null };
   });
-  var video = $('video'), sala = $('sala'), modo = $('modo'), filtro = 'todo', abierta = null, viendo = '', salto = null;
+  var video = $('video'), sala = $('sala'), modo = $('modo'), filtro = 'todo', abierta = null, viendo = '', salto = null, toque = false, noCargo = false;
 
   function leeVistas() { try { var v = JSON.parse(localStorage.getItem(LLAVE) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   var vistas = leeVistas();
@@ -39,7 +39,7 @@
       l.li.classList.toggle('lec--abierta', l === abierta);
       l.li.classList.toggle('lec--espera', !l.dato);
       if (l.dato) { l.a.removeAttribute('aria-disabled'); l.estado.textContent = (esVista(l) ? 'Vista · ' : '') + duran(l); }
-      else { l.a.setAttribute('aria-disabled', 'true'); l.estado.textContent = 'Estamos preparando este video'; }
+      else { l.a.setAttribute('aria-disabled', 'true'); l.estado.textContent = noCargo ? 'Este video no cargó' : 'Estamos preparando este video'; }
     });
     [].forEach.call(document.querySelectorAll('.etapa'), function (s) { s.hidden = !s.querySelector('.lec:not([hidden])'); });
     $('avance-txt').textContent = hechas + ' de ' + curso.length + ' lecciones vistas';
@@ -119,8 +119,8 @@
   function porLaLiga(tocar) {
     var l = leccionDe(location.hash);
     if (!location.hash) { cierra(); return; } // «Atrás» hasta la entrada: se cierra la lección y calla el video
-    if (!l) return; // «Temario» o una etapa: la lección abierta se queda como está
-    if (l.dato && l === abierta) { if (!$('sala-aviso').hidden) pon(viendo, tocar); sala.scrollIntoView({ block: 'start' }); } // si había fallado, se intenta otra vez
+    if (!l) { if (!tocar) video.pause(); return; } // «Temario» o una etapa: la lección abierta se queda como está; con «Atrás» se calla
+    if (l.dato && l === abierta) { if (!$('sala-aviso').hidden) pon(viendo, tocar); else if (tocar) reproduce(); sala.scrollIntoView({ block: 'start' }); } // si había fallado, se intenta otra vez
     else if (l.dato) abre(l, tocar);
     else { cierra(); l.li.scrollIntoView({ block: 'center' }); }
   }
@@ -130,13 +130,15 @@
     if (!a) return;
     if (a.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); return; }
     // La misma lección otra vez: la dirección no cambia y el navegador no avisa.
-    if (a.getAttribute('href') === location.hash && leccionDe(location.hash)) { ev.preventDefault(); porLaLiga(true); }
+    if (a.getAttribute('href') !== location.hash) toque = true;
+    else if (leccionDe(location.hash)) { ev.preventDefault(); porLaLiga(true); }
   });
-  window.addEventListener('hashchange', function () { porLaLiga(true); });
+  // Con «Atrás» la dirección cambia sin que nadie toque un enlace: se muestra la lección, pero no se pone a sonar sola.
+  window.addEventListener('hashchange', function () { var t = toque; toque = false; porLaLiga(t); });
   $('vista').addEventListener('click', function () { if (abierta) marca(abierta, !esVista(abierta)); });
   modo.addEventListener('click', function (ev) { var b = ev.target.closest('button'), cual = b && b.getAttribute('data-modo');
     if (!cual || !abierta) return;
-    if (cual === viendo) reproduce(); else pon(cual, true);
+    if (cual === viendo && $('sala-aviso').hidden) reproduce(); else pon(cual, true); // si había fallado, se carga otra vez
   });
   $('sala-caps').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
@@ -182,7 +184,7 @@
   }
 
   function partes(c) { return Array.isArray(c) ? c.filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string' && x[1] >= 0 && x[1] % 1 === 0; }) : []; }
-  function sinVideos(porque) { $('lead').textContent = porque; pinta(); }
+  function sinVideos(porque, falla) { noCargo = !!falla; $('lead').textContent = porque; pinta(); }
   fetch(BASE + 'lista.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     var hay = 0;
     lecciones.forEach(function (l) {
@@ -199,5 +201,5 @@
     var min = lecciones.reduce(function (s, l) { [l.completo, l.rapido].forEach(function (x) { if (x) { var t = x.dur.split(':'); s += Number(t[0]) * 60 + Number(t[1]); } }); return s; }, 0) / 60;
     $('cuanto').textContent += ' · ' + (min >= 90 ? 'unas ' + Math.round(min / 60) + ' horas' : Math.round(min) + ' minutos') + ' en total';
     pinta(); porLaLiga(false);
-  }).catch(function () { sinVideos('Los videos no cargaron. Revisa tu internet y vuelve a abrir esta página.'); });
+  }).catch(function () { sinVideos('Los videos no cargaron. Revisa tu internet y vuelve a abrir esta página.', true); });
 })();
