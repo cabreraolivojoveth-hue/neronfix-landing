@@ -74,6 +74,12 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   mismo `@id`. `/llms.txt` lo dice para las IAs. Ninguna palabra de otros giros en nada servido
   (la prueba lo vigila). Los sistemas de clientes (autos., estetica., terapias., one.,
   storephone.) mandan `X-Robots-Tag: noindex` desde su servidor.
+- **NeronFix Capacitaciones (Joveth, 28/12/2026): `/capacitaciones/`**, el curso en video para clientes y su personal
+  (22 lecciones, 6 etapas). No sale en buscadores ni se enlaza desde la portada: se manda por WhatsApp.
+  `capacitaciones/index.html` se GENERA (no se edita a mano): `docs/capacitaciones-plantilla.html` + el temario de
+  `docs/capacitaciones-generar.py` + los guiones de los videos. Los videos (1080p) y sus portadas NO van en git: viven en
+  `neron-landing/datos/videos/capacitacion/` con `lista.json`, que dice cuáles están al día. El que no esté en la lista sale
+  «Estamos actualizando este video» y no se abre: **si StorePhone cambia una pantalla, se quita de la lista hasta rehacerlo.**
 - **El contenido vive en `index.html`, escrito en el HTML** (sin scripts), para
   que los buscadores lo lean tal cual. Ya no hay `assets/`: lo viejo está en git.
 - **Qué va primero (Joveth, 24/12/2026):** hasta arriba «Tu catálogo en internet» (incluido en todos los
