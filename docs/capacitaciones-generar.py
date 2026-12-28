@@ -16,7 +16,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 # En qué plan viene cada función: la oferta de la portada («Comparar qué incluye cada plan») y decisiones/DECISIONES.md
 # «Qué incluye cada plan». Si cambia allá, cambia aquí (Joveth, 28/12/2026: que cada video diga en qué plan viene).
 PLANES = {'todos': 'Todos los planes', 'premium': 'Desde Premium', 'pro': 'Plan Pro'}
-NOTAS = {'15-usuarios': 'Los permisos a tu medida vienen desde Premium.',
+NOTAS = {'01-inicio': 'Los reportes de ganancia vienen desde Premium.',
+         '15-usuarios': 'Los permisos a tu medida vienen desde Premium.',
          '21-revision-de-equipos': 'Las consultas por IMEI usan saldo, que se compra aparte.'}
 
 # (id del video, nombre, para qué sirve, ¿lo necesita también el personal?, plan)

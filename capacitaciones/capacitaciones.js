@@ -13,14 +13,16 @@
       titulo: li.querySelector('.lec__t').textContent, estado: li.querySelector('.lec__e'),
       personal: li.getAttribute('data-personal') === 'si', dato: null, rapido: null, completo: null };
   });
-  var video = $('video'), sala = $('sala'), modo = $('modo'), filtro = 'todo', abierta = null, viendo = '';
+  var video = $('video'), sala = $('sala'), modo = $('modo'), filtro = 'todo', abierta = null, viendo = '', salto = null;
 
   function leeVistas() { try { var v = JSON.parse(localStorage.getItem(LLAVE) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   var vistas = leeVistas();
-  function esVista(l) { return vistas.indexOf(l.slug) >= 0; }
+  // Si solo está el de un minuto, se apunta aparte: cuando suba el paso a paso, la lección vuelve a quedar por ver.
+  function soloRapido(l) { return l.slug + ':r'; }
+  function esVista(l) { return vistas.indexOf(l.slug) >= 0 || (!l.completo && vistas.indexOf(soloRapido(l)) >= 0); }
   function marca(l, si) {
-    vistas = vistas.filter(function (s) { return s !== l.slug; });
-    if (si) vistas.push(l.slug);
+    vistas = vistas.filter(function (s) { return s !== l.slug && s !== soloRapido(l); });
+    if (si) vistas.push(l.completo ? l.slug : soloRapido(l));
     try { localStorage.setItem(LLAVE, JSON.stringify(vistas)); } catch (e) { /* modo privado: solo dura esta visita */ }
     pinta();
   }
@@ -73,7 +75,7 @@
   /* Pone uno de los dos videos de la lección abierta. */
   function pon(cual, tocar) {
     var l = abierta, d = l[cual], archivo = (cual === 'rapido' ? 'r' : '') + l.video;
-    viendo = cual;
+    viendo = cual; salto = null;
     $('sala-aviso').hidden = true;
     $('sala-n').textContent = 'Lección ' + l.n + ' · ' + (cual === 'rapido' ? 'En un minuto' : 'Paso a paso') + ' · ' + d.dur + ' min';
     capitulos(cual === 'completo' ? d.caps : []);
@@ -110,11 +112,16 @@
     document.title = 'NeronFix Capacitaciones — aprende StorePhone paso a paso';
     pinta();
   }
+  function leccionDe(ancla) {
+    var s = ''; try { s = decodeURIComponent(ancla.slice(1)); } catch (e) { /* enlace mal copiado */ }
+    return lecciones.filter(function (x) { return x.slug === s; })[0];
+  }
   function porLaLiga(tocar) {
-    var s = decodeURIComponent(location.hash.slice(1));
-    var l = lecciones.filter(function (x) { return x.slug === s; })[0];
+    var l = leccionDe(location.hash);
+    if (!location.hash) { cierra(); return; } // «Atrás» hasta la entrada: se cierra la lección y calla el video
     if (!l) return; // «Temario» o una etapa: la lección abierta se queda como está
-    if (l.dato) { if (l !== abierta) abre(l, tocar); else sala.scrollIntoView({ block: 'start' }); }
+    if (l.dato && l === abierta) { if (!$('sala-aviso').hidden) pon(viendo, tocar); sala.scrollIntoView({ block: 'start' }); } // si había fallado, se intenta otra vez
+    else if (l.dato) abre(l, tocar);
     else { cierra(); l.li.scrollIntoView({ block: 'center' }); }
   }
 
@@ -123,7 +130,7 @@
     if (!a) return;
     if (a.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); return; }
     // La misma lección otra vez: la dirección no cambia y el navegador no avisa.
-    if (a.getAttribute('href') === location.hash) { ev.preventDefault(); porLaLiga(true); }
+    if (a.getAttribute('href') === location.hash && leccionDe(location.hash)) { ev.preventDefault(); porLaLiga(true); }
   });
   window.addEventListener('hashchange', function () { porLaLiga(true); });
   $('vista').addEventListener('click', function () { if (abierta) marca(abierta, !esVista(abierta)); });
@@ -134,11 +141,11 @@
   $('sala-caps').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
     var s = Number(b.getAttribute('data-s'));
-    if (video.readyState) video.currentTime = s;
-    else video.addEventListener('loadedmetadata', function () { video.currentTime = s; }, { once: true });
+    if (video.readyState) video.currentTime = s; else salto = s; // todavía carga: salta en cuanto se pueda
     reproduce();
     sala.scrollIntoView({ block: 'start' });
   });
+  video.addEventListener('loadedmetadata', function () { if (salto !== null) { video.currentTime = salto; salto = null; } });
   video.addEventListener('timeupdate', function () {
     var ya = null, t = video.currentTime + .3;
     [].forEach.call($('sala-caps').querySelectorAll('button'), function (b) { if (Number(b.getAttribute('data-s')) <= t) ya = b; b.removeAttribute('aria-current'); });
@@ -175,9 +182,7 @@
   }
 
   function partes(c) { return Array.isArray(c) ? c.filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string' && x[1] >= 0 && x[1] % 1 === 0; }) : []; }
-  function sinVideos() {
-    $('lead').textContent = 'Los videos no cargaron. Revisa tu internet y vuelve a abrir esta página.';
-  }
+  function sinVideos(porque) { $('lead').textContent = porque; pinta(); }
   fetch(BASE + 'lista.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     var hay = 0;
     lecciones.forEach(function (l) {
@@ -189,10 +194,10 @@
       img.alt = ''; img.width = 640; img.height = 360; img.loading = 'lazy'; img.decoding = 'async';
       img.src = foto(l); l.li.querySelector('.lec__img').appendChild(img);
     });
-    if (!hay) { sinVideos(); return; }
+    if (!hay) { sinVideos('Estamos preparando los videos. Vuelve a abrir esta página más tarde.'); return; }
     $('avance').hidden = false; $('filtro').hidden = false;
     var min = lecciones.reduce(function (s, l) { [l.completo, l.rapido].forEach(function (x) { if (x) { var t = x.dur.split(':'); s += Number(t[0]) * 60 + Number(t[1]); } }); return s; }, 0) / 60;
     $('cuanto').textContent += ' · ' + (min >= 90 ? 'unas ' + Math.round(min / 60) + ' horas' : Math.round(min) + ' minutos') + ' en total';
     pinta(); porLaLiga(false);
-  }).catch(sinVideos);
+  }).catch(function () { sinVideos('Los videos no cargaron. Revisa tu internet y vuelve a abrir esta página.'); });
 })();

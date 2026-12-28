@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://www.neronfix.com/og-storephone.jpg?v=2">
 <style>
 /* NeronFix Capacitaciones (Joveth, 28/12/2026): el mismo estilo y movimiento de las páginas por servicio.
-   Su entrada es crema; los videos se ven sobre noche y cierra en vino. El movimiento lo pone /servicios.js (.mov)
+   Todo claro: la entrada, los videos y Neri van en crema o blanco, y cierra en vino. El movimiento lo pone /servicios.js (.mov)
    y sin él todo se ve completo. Esta página la escribe docs/capacitaciones-generar.py. */
 :root{
   --bg:#fff;--soft:#f6f3f0;--crema:#faf4e8;--ink:#141011;--ink2:#4f4744;--ink3:#6b625f;
@@ -65,8 +65,8 @@ section{padding:128px 0}
 .btn--vino:hover{background:var(--wine-osc);transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(122,18,37,.55)}
 .btn--claro{background:#fff;color:var(--wine);box-shadow:0 14px 40px -12px rgba(0,0,0,.55)}
 .btn--claro:hover{background:var(--crema);transform:translateY(-2px)}
-.btn--borde{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34)}
-.btn--borde:hover{background:rgba(255,255,255,.08)}
+.btn--borde{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(122,18,37,.28)}
+.btn--borde:hover{background:rgba(122,18,37,.06)}
 .btn--liga{padding-inline:14px;color:var(--ink)}
 .btn--liga::after{content:"";width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s var(--sale)}
 .btn--liga:hover::after{transform:rotate(45deg) translate(2px,2px)}
@@ -100,29 +100,29 @@ section{padding:128px 0}
 .pasos small{display:block;margin-top:4px;font-weight:400;font-size:.9375rem;letter-spacing:0;color:var(--ink3)}
 .mov .pasos li:not(.on) b{background:#efe7da;color:var(--wine)}
 
-/* La lección abierta: sobre noche, para que el video sea lo único que se ve */
-.sala{position:relative;isolation:isolate;overflow:hidden;background:var(--noche);color:#fff;padding:48px 0 88px;scroll-margin-top:-16px}
-.sala .luz::before{width:1100px;height:700px;left:50%;top:-6%;margin-left:-550px;background:radial-gradient(closest-side,rgba(199,154,62,.28),rgba(199,154,62,0))}
-.sala__marco{max-width:1040px;margin:0 auto;overflow:hidden;border-radius:22px;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 50px 120px -20px rgba(0,0,0,.8)}
+/* La lección abierta */
+.sala{position:relative;isolation:isolate;overflow:hidden;background:#fff;padding:48px 0 88px;scroll-margin-top:-16px}
+.sala .luz::before{width:1100px;height:700px;left:50%;top:-6%;margin-left:-550px;background:radial-gradient(closest-side,rgba(199,154,62,.24),rgba(199,154,62,0))}
+.sala__marco{max-width:1040px;margin:0 auto;overflow:hidden;border-radius:22px;background:#ece5de;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(122,18,37,.08),0 50px 100px -28px rgba(74,50,10,.5)}
 .sala__marco video{width:100%;height:100%;object-fit:contain}
-.modo{display:flex;gap:4px;width:min(100%,440px);margin:24px auto 0;padding:5px;border-radius:999px;background:rgba(255,255,255,.1)}
-.modo button{flex:1 1 0;min-height:48px;padding:6px 14px;border-radius:999px;font-weight:600;line-height:1.2;color:rgba(255,255,255,.82);transition:background-color .3s var(--out),color .3s var(--out)}
-.modo button[aria-pressed="true"]{background:#fff;color:var(--ink)}
-.modo button.toca{box-shadow:0 0 0 2.5px var(--gold-cl)}
+.modo{display:flex;gap:4px;width:min(100%,440px);margin:24px auto 0;padding:5px;border-radius:999px;background:#efe7da}
+.modo button{flex:1 1 0;min-height:48px;padding:6px 14px;border-radius:999px;font-weight:600;line-height:1.2;color:var(--ink2);transition:background-color .3s var(--out),color .3s var(--out)}
+.modo button[aria-pressed="true"]{background:var(--wine);color:#fff}
+.modo button.toca{box-shadow:0 0 0 2.5px var(--wine)}
 .modo small{display:block;font-weight:500;font-size:.8125rem;font-variant-numeric:tabular-nums}
 .sala__info{max-width:1040px;margin:32px auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start}
-.sala__n{font-weight:600;font-size:.9375rem;color:var(--gold-cl)}
+.sala__n{font-weight:600;font-size:.9375rem;color:var(--gold-tx)}
 .sala h2{margin-top:4px;font-size:clamp(1.85rem,3.6vw,2.875rem)}
 .sala h2:focus{outline:none}
-.sala__plan{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:rgba(255,255,255,.78)}
+.sala__plan{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:var(--ink2)}
 .sala__caps{margin:12px 0 0 -12px;display:flex;flex-wrap:wrap;gap:2px 4px}
-.sala__caps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;text-align:left;color:rgba(255,255,255,.82);transition:background-color .3s var(--out),color .3s var(--out)}
-.sala__caps button span{font-weight:600;font-size:.875rem;color:var(--gold-cl);font-variant-numeric:tabular-nums}
-.sala__caps button[aria-current]{background:rgba(255,255,255,.12);color:#fff}
-@media(hover:hover){.sala__caps button:hover{background:rgba(255,255,255,.12);color:#fff}}
-.sala__aviso{margin-top:16px;color:var(--gold-cl)}
+.sala__caps button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;text-align:left;color:var(--ink2);transition:background-color .3s var(--out),color .3s var(--out)}
+.sala__caps button span{font-weight:600;font-size:.875rem;color:var(--gold-tx);font-variant-numeric:tabular-nums}
+.sala__caps button[aria-current]{background:#f4e8cd;color:var(--ink)}
+.sala__caps button[aria-current] span{color:#5c3f0b}
+@media(hover:hover){.sala__caps button:hover{background:#f4e8cd;color:var(--ink)}}
+.sala__aviso{margin-top:16px;color:var(--wine);font-weight:600}
 .sala__bot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.sala :focus-visible{outline-color:var(--gold-cl)}
 
 /* Temario */
 .temario{padding-top:96px}
@@ -163,14 +163,14 @@ section{padding:128px 0}
 .lec--espera .lec__img{background:url(/logo-oficial-cabecera.png) 50%/auto 34% no-repeat,linear-gradient(135deg,#f3ece4,#e9dfd3)}
 
 /* Neri */
-.neri{position:relative;isolation:isolate;overflow:hidden;margin-top:128px;background:var(--noche);color:#fff}
+.neri{position:relative;isolation:isolate;overflow:hidden;margin-top:128px;background:var(--crema)}
 .neri .luz::before{width:1000px;height:760px;right:-260px;top:-180px;background:radial-gradient(closest-side,rgba(199,154,62,.32),rgba(199,154,62,0))}
-.neri .luz::after{width:900px;height:700px;left:-340px;bottom:-380px;background:radial-gradient(closest-side,rgba(122,18,37,.8),rgba(122,18,37,0))}
+.neri .luz::after{width:900px;height:700px;left:-340px;bottom:-380px;background:radial-gradient(closest-side,rgba(122,18,37,.13),rgba(122,18,37,0))}
 .neri .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-.neri p{margin-top:20px;font-size:1.1875rem;line-height:1.5;color:rgba(255,255,255,.78)}
+.neri p{margin-top:20px;font-size:1.1875rem;line-height:1.5;color:var(--ink2)}
 .charla{display:grid;gap:14px}
-.burbuja{max-width:88%;padding:18px 22px;border-radius:24px;font-size:1.0625rem;line-height:1.4;font-weight:500;box-shadow:0 34px 70px -22px rgba(0,0,0,.6)}
-.burbuja--yo{justify-self:end;background:var(--gold-cl);color:#241603;border-bottom-right-radius:6px;transform-origin:100% 100%}
+.burbuja{max-width:88%;padding:18px 22px;border-radius:24px;font-size:1.0625rem;line-height:1.4;font-weight:500;box-shadow:0 30px 60px -28px rgba(74,50,10,.5)}
+.burbuja--yo{justify-self:end;background:var(--wine);color:#fff;border-bottom-right-radius:6px;transform-origin:100% 100%}
 .burbuja--neri{background:#fff;color:var(--ink);border-bottom-left-radius:6px;transform-origin:0 100%}
 .burbuja--neri b{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;padding:8px 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:1rem}
 
@@ -181,7 +181,7 @@ section{padding:128px 0}
 .cierre h2{font-size:clamp(2.5rem,7.4vw,5.5rem);line-height:.98;letter-spacing:-.05em;max-width:900px;margin:0 auto}
 .cierre p{color:rgba(255,255,255,.86);margin:22px auto 0;font-size:1.1875rem;max-width:560px}
 .cierre .btn{margin-top:40px;min-height:62px;padding:18px 36px;font-size:1.1875rem}
-.cierre :focus-visible,.neri :focus-visible{outline-color:var(--gold-cl)}
+.cierre :focus-visible{outline-color:var(--gold-cl)}
 
 /* Pie */
 .pie{position:relative;overflow:hidden;padding:72px 0 0;background:var(--noche);color:rgba(255,255,255,.7);font-size:.9375rem}
@@ -271,7 +271,7 @@ section{padding:128px 0}
 @media print{.hdr{position:static}.sala,.filtro,.cta{display:none!important}[data-r],.hero *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 </style>
 <script src="/servicios.js?v=2" defer></script>
-<script src="/capacitaciones/capacitaciones.js?v=4" defer></script>
+<script src="/capacitaciones/capacitaciones.js?v=5" defer></script>
 </head>
 <body>
 <header class="hdr">
@@ -325,7 +325,7 @@ section{padding:128px 0}
       </div>
       <div class="sala__bot">
         <button type="button" class="btn btn--borde" id="vista"></button>
-        <a class="btn btn--claro" id="siguiente" href="#temario">Siguiente lección</a>
+        <a class="btn btn--vino" id="siguiente" href="#temario">Siguiente lección</a>
       </div>
     </div>
   </div>
