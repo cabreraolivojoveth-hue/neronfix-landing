@@ -27,15 +27,20 @@ ETAPAS = [
         ('24-neri', 'Neri, tu asistente', 'Pregúntale cómo se hace algo y te guía en la pantalla.', False, 'pro'),
         ('19-mi-negocio', 'Mi negocio', 'Los datos de tu tienda, tu perfil y tu contraseña.', False, 'todos'),
         ('18-configuracion', 'Configuración', 'Tu ticket, tus catálogos y cómo trabaja tu tienda.', False, 'todos'),
+        ('30-estilo-del-sistema', 'Tu estilo', 'Pon el programa claro, oscuro o con los colores de tu tienda.', False, 'todos'),
         ('27-impresion', 'Impresora, etiquetas y cajón', 'Conecta tu impresora y prueba que todo salga bien.', False, 'todos'),
+        ('31-dictado-por-voz', 'Dictado por voz', 'Toca el micrófono, habla y el programa escribe por ti.', True, 'todos'),
         ('28-celular-y-sin-internet', 'En tu celular y sin internet', 'Ponlo en tu celular y qué hacer si se va el internet.', True, 'todos'),
     ]),
     ('Inventario y compras', 'Lo que tienes para vender y a quién se lo compraste.', [
         ('03-inventario', 'Mi inventario', 'Da de alta tus equipos con IMEI, edítalos y encuéntralos.', True, 'todos'),
+        ('33-contar-inventario', 'Contar inventario', 'Escanea lo que hay y entérate qué falta y qué sobra.', True, 'todos'),
         ('04-compras', 'Compras', 'Registra lo que compras, recíbelo y controla lo que debes.', False, 'todos'),
         ('06-accesorios-de-entrega', 'Accesorios de entrega', 'Lo que regalas o entregas con cada equipo.', False, 'todos'),
         ('21-revision-de-equipos', 'Revisión de equipos', 'Revisa un IMEI y prueba el equipo antes de comprarlo.', True, 'todos'),
+        ('34-historia-por-imei', 'Historia por IMEI', 'Todo lo que ha pasado con un equipo, desde que lo compraste.', False, 'todos'),
         ('29-traspasos', 'Traspasos', 'Manda equipos de una sucursal a otra.', False, 'pro'),
+        ('35-pedir-a-otra-sucursal', 'Pedir a otra sucursal', 'Si no lo tienes, pídeselo a tu otra tienda desde la venta.', True, 'pro'),
     ]),
     ('Vende y cobra', 'El trabajo de todos los días en el mostrador.', [
         ('02-nueva-venta', 'Nueva venta', 'Una venta completa, desde escoger el equipo hasta el ticket.', True, 'todos'),
@@ -53,6 +58,7 @@ ETAPAS = [
     ]),
     ('Después de la venta', 'Cuando un equipo regresa o llega a reparación.', [
         ('12-garantias', 'Garantías e incidencias', 'Recibe una garantía y dale seguimiento hasta cerrarla.', True, 'todos'),
+        ('32-regresar-a-proveedor', 'Regresar a tu proveedor', 'Mándale el equipo que falló y sigue en qué quedó.', False, 'todos'),
         ('11-reparaciones', 'Reparaciones', 'Desde que recibes el equipo hasta que lo entregas y cobras.', True, 'todos'),
     ]),
     ('Tu equipo de trabajo', 'Quién entra, qué puede hacer y qué hizo.', [

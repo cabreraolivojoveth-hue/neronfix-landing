@@ -75,7 +75,7 @@ publicaron `ec882f9` y `831c464` y la guardia e-protocolo lo marcó «FUERA DEL 
   (la prueba lo vigila). Los sistemas de clientes (autos., estetica., terapias., one.,
   storephone.) mandan `X-Robots-Tag: noindex` desde su servidor.
 - **NeronFix Capacitaciones (Joveth, 28/12/2026): `/capacitaciones/`**, el curso en video para clientes y su personal
-  (28 lecciones, 6 etapas). No sale en buscadores ni se enlaza desde la portada: se manda por WhatsApp.
+  (34 lecciones, 6 etapas; el temario vive en `docs/capacitaciones-generar.py`, nunca en el HTML a mano). No sale en buscadores ni se enlaza desde la portada: se manda por WhatsApp.
   Cada lección lleva DOS videos: «En un minuto» (la idea; archivo `r<id>`) y «Paso a paso» (completo; archivo `<id>`, con
   sus partes para saltar). `capacitaciones/index.html` se GENERA (no se edita a mano): `docs/capacitaciones-plantilla.html`
   + el temario de `docs/capacitaciones-generar.py`. Los videos (1080p) y sus portadas NO van en git: viven en
