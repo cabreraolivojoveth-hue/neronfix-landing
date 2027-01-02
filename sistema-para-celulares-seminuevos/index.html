@@ -131,6 +131,7 @@ section{padding:128px 0}
 .h-semi .ficha{box-shadow:0 22px 44px -16px rgba(74,50,10,.5)}
 .h-semi .ficha--b b{color:var(--wine)}
 @media (min-width:1181px){.h-semi .ficha--a{top:65%}}
+@media (max-width:1180px){.h-semi .flota{padding-top:34px}.h-semi .ficha--a{top:-22px}}
 
 /* Cambio de sistema: crema, StorePhone se desliza encima de lo de hoy */
 .h-cambio{padding:88px 0 112px;background:var(--crema)}
@@ -463,7 +464,7 @@ section{padding:128px 0}
       <article class="panel panel--crema">
         <div class="txt">
           <h2>Revísalo antes de pagarlo</h2>
-          <p>Escribe el IMEI y mira si está reportado y si tiene iCloud. Después prueba pantalla, cámaras y bocina con un código QR.</p>
+          <p>Escribe el IMEI y mira si está reportado y, en un iPhone, si tiene iCloud. Después prueba pantalla, cámaras y bocina con un código QR.</p>
           <p class="chico">La prueba con QR es gratis. La revisión por IMEI usa saldo de chequeos.</p>
         </div>
         <div class="foto" data-r="foto"><img src="/programa/paginas/semi-revision.webp" width="900" height="1022" loading="lazy" decoding="async" alt="Revisión por IMEI de un Samsung Galaxy S23: no comprar, está reportado como robado o perdido"></div>
@@ -479,14 +480,14 @@ section{padding:128px 0}
       <article class="panel panel--vino">
         <div class="txt">
           <h2>Lo que le metes también cuenta</h2>
-          <p>Lo recibes en $5,500 y le cambias la batería. StorePhone suma ese gasto: el equipo te costó $5,950.</p>
+          <p>Lo recibes en $5,500 y le cambias la pantalla. StorePhone suma ese gasto: el equipo te costó $6,450.</p>
           <ul class="lista">
             <li>Pantalla, batería o limpieza</li>
             <li>Cada gasto, en su equipo</li>
             <li>El costo real antes de poner precio</li>
           </ul>
         </div>
-        <div class="foto foto--ancha" data-r="foto"><picture><source media="(max-width:600px)" srcset="/programa/paginas/semi-costo-cel.webp" width="900" height="336"><img src="/programa/paginas/semi-costo.webp" width="1100" height="408" loading="lazy" decoding="async" alt="Gasto de batería nueva sumado: el costo real del equipo recibido es de $5,950"></picture></div>
+        <div class="foto foto--ancha" data-r="foto"><picture><source media="(max-width:600px)" srcset="/programa/paginas/semi-costo-cel.webp" width="900" height="336"><img src="/programa/paginas/semi-costo.webp" width="1100" height="408" loading="lazy" decoding="async" alt="Costo real del equipo recibido: $6,450, los $5,500 de la toma más sus gastos"></picture></div>
       </article>
     </div>
   </div>
@@ -510,7 +511,7 @@ section{padding:128px 0}
       <li data-r style="--d:0"><svg viewBox="0 0 34 34" aria-hidden="true"><circle pathLength="1" cx="17" cy="17" r="13"/><path pathLength="1" d="M4 17h26"/><path pathLength="1" d="M17 4c4 4 5.500 8 5.500 13S21 26 17 30c-4-4-5.500-8-5.500-13S13 8 17 4z"/></svg><h3>Catálogo en internet</h3><p>Un link con tus equipos, su batería y su precio. Lo que vendes se quita solo.</p></li>
       <li data-r style="--d:1"><svg viewBox="0 0 34 34" aria-hidden="true"><path pathLength="1" d="M17 3.500l11 4v8.500c0 7-4.600 12-11 14.500-6.400-2.500-11-7.500-11-14.500V7.500z"/><path pathLength="1" d="M12 17l3.700 3.700L22.500 14"/></svg><h3>Garantías</h3><p>Pones los días y las condiciones. Salen en el ticket.</p></li>
       <li data-r style="--d:2"><svg viewBox="0 0 34 34" aria-hidden="true"><path pathLength="1" d="M5.500 11A13 13 0 1 1 4 17"/><path pathLength="1" d="M5 4.500V11h6.500"/><path pathLength="1" d="M17 10v7.500l5 3"/></svg><h3>Historia por IMEI</h3><p>Cuándo entró, cuándo se vendió y si regresó.</p></li>
-      <li data-r style="--d:3"><svg viewBox="0 0 34 34" aria-hidden="true"><rect pathLength="1" x="4" y="7" width="26" height="23" rx="4"/><path pathLength="1" d="M4 14h26"/><path pathLength="1" d="M11 3v7"/><path pathLength="1" d="M23 3v7"/><path pathLength="1" d="M12 22l4 4 7-7"/></svg><h3>Créditos y PayJoy</h3><p>Quién te debe, cuánto y cuándo le toca pagar.</p></li>
+      <li data-r style="--d:3"><svg viewBox="0 0 34 34" aria-hidden="true"><rect pathLength="1" x="4" y="7" width="26" height="23" rx="4"/><path pathLength="1" d="M4 14h26"/><path pathLength="1" d="M11 3v7"/><path pathLength="1" d="M23 3v7"/><path pathLength="1" d="M12 22l4 4 7-7"/></svg><h3>Créditos y PayJoy</h3><p>Quién te debe y cuándo le toca pagar. Con PayJoy, cuánto te deben depositar.</p></li>
     </ul>
   </div>
 </section>
@@ -524,7 +525,7 @@ section{padding:128px 0}
     <div data-r>
     <ul class="planes">
       <li><h3>Normal</h3><b>$550 <small>al mes</small></b><p>2 usuarios y 1 sucursal.</p></li>
-      <li><h3>Premium</h3><b>$750 <small>al mes</small></b><p>5 usuarios y 1 sucursal. Suma apartados, comisiones, reportes de ganancia y auditoría.</p></li>
+      <li><h3>Premium</h3><b>$750 <small>al mes</small></b><p>5 usuarios y 1 sucursal. Suma equipo a cuenta, apartados, comisiones, reportes de ganancia y auditoría.</p></li>
       <li><h3>Pro</h3><b><small>desde</small> $1,250 <small>al mes</small></b><p>Usuarios ilimitados y 2 sucursales. Suma traspasos y a Neri, tu ayudante con IA.</p></li>
     </ul>
     </div>
@@ -566,6 +567,7 @@ section{padding:128px 0}
       <a href="/">Inicio</a>
       <a href="/sistema-para-taller-de-celulares/">Para talleres</a>
       <a href="/punto-de-venta-para-celulares/">Punto de venta</a>
+      <a href="/cambiar-de-sistema/">Cambiar de sistema</a>
       <a href="/#planes">Comparar planes</a>
     </nav>
     <nav aria-label="Contacto">
